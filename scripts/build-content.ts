@@ -9,8 +9,9 @@
 import { mkdirSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs'
 import {
   CONTENT_PACK_FORMAT, auditContentPack, buildSearchIndex, earthFrame, serializeContentPack, validateContentPack,
-  type Claim, type ContentEntity, type ContentEvent, type ContentPack, type SearchDocument, type SourceRecord, type WorldFrame,
+  type Claim, type ClaimLink, type ContentEntity, type ContentEvent, type ContentPack, type Placement, type RelativeTime, type SearchDocument, type SourceRecord, type WorldFrame,
 } from '@dajiaohuang/orbcraft/content'
+import { registry } from './lib/profile'
 
 interface L { en: string; zh?: string }
 interface Work { id: string; en: string; zh: string; written: string; published: string; venue: string; text: string }
@@ -54,6 +55,14 @@ for (const e of entities) {
 for (const ev of events) for (const p of ev.places) if (!placeIds.has(p)) problems.push(`${ev.id}: unknown place ${p}`)
 
 // Years before 1950 for Orbcraft's time axis.
+// "Ten thousand years before the story": kept as said (orbcraft.model relative time), anchored on the story's present;
+// the stored bounds above are its reading (the amount give or take half the stated range).
+function relative(when: EventIn['when']): { relative?: RelativeTime } {
+  // An open older end ("when the world was young") has no relative reading with these bounds: kept as an interval.
+  if (when.agoOlder === undefined || when.open) return {}
+  const younger = when.agoYounger ?? when.agoOlder
+  return { relative: { anchor: { value: bp(when.present!) }, direction: 'before', amount: (when.agoOlder + younger) / 2, approx: when.approx ? 'about' : 'exact', tolerance: (when.agoOlder - younger) / 2, ...(when.label ? { wording: when.label } : {}) } }
+}
 const bp = (year: number) => 1950 - year
 function interval(when: EventIn['when']): { older: number; younger: number } {
   if (when.agoOlder !== undefined) return { older: bp(when.present! - when.agoOlder), younger: bp(when.present! - (when.agoYounger ?? when.agoOlder)) }
@@ -70,21 +79,34 @@ const sources: SourceRecord[] = [
   { id: 'src-site', title: 'Lovecraft atlas: placements and the Dreamlands sheet', authors: 'lovecraft-atlas', year: 2026, license: 'Site content' },
 ]
 const claims: Claim[] = []
-const claim = (id: string, subject: string, statement: L, nature: Claim['nature'], sourceId: string, locator?: string, confidence: Claim['confidence'] = 'high'): string => {
-  claims.push({ id, subject, statement, nature, confidence, links: [{ sourceId, relation: 'supports', ...(locator ? { locator } : {}) } as Claim['links'][number]] })
+// `quote` is the passage of the story a fact rests on (at most 40 words, scripts/check-content.ts).
+const claim = (id: string, subject: string, statement: L, nature: Claim['nature'], sourceId: string, quote?: string, confidence: Claim['confidence'] = 'high'): string => {
+  const link: ClaimLink = { sourceId, relation: 'supports', ...(quote ? { quote } : {}) }
+  claims.push({ id, subject, statement, nature, confidence, links: [link] })
   return id
 }
+// A claim whose statement is the story's own words (English only by nature: not a missing translation).
+const quoted = (id: string, subject: string, quote: string, nature: Claim['nature'], sourceId: string): string => {
+  claims.push({ id, subject, statement: { en: `“${quote}”` }, nature, confidence: 'high', verbatim: true, links: [{ sourceId, relation: 'supports' }] })
+  return id
+}
+// How a position was arrived at (orbcraft.model placements): real places are measured (US Census, Natural Earth);
+// a story place is stated by the text, inferred from its directions, or the site's own choice (schematic).
+const PLACEMENT: Record<Place['basis'], Placement['basis']> = { stated: 'stated', derived: 'inferred', assumed: 'schematic', unplaced: 'unverified' }
 const packEntities: ContentEntity[] = []
 for (const p of places) {
   const ids: string[] = []
-  p.evidence.forEach((e, i) => ids.push(claim(`c-${p.id}-q${i}`, ref('place', p.id), { en: `“${e.quote}”` }, 'editorial', `work-${e.work}`)))
+  p.evidence.forEach((e, i) => ids.push(quoted(`c-${p.id}-q${i}`, ref('place', p.id), e.quote, 'editorial', `work-${e.work}`)))
   if (p.layer === 'fictional' || p.basis === 'assumed') ids.push(claim(`c-${p.id}-placement`, ref('place', p.id), p.note, 'illustrative', 'src-site', undefined, p.basis === 'stated' ? 'high' : p.basis === 'derived' ? 'medium' : 'low'))
   else ids.push(claim(`c-${p.id}-geo`, ref('place', p.id), { en: `Position from ${p.source ?? 'US Census town polygon'}`, zh: `坐标来源：${p.source ?? '美国人口普查镇界多边形'}` }, 'scientific', p.census ? 'src-census-cb' : 'src-natural-earth'))
   for (const f of texts.get(p.id)?.facts ?? []) ids.push(claim(`c-${p.id}-f${ids.length}`, ref('place', p.id), { en: f.en, zh: f.zh }, 'editorial', `work-${f.work}`, f.quote))
   const t = texts.get(p.id)
   packEntities.push({
     id: p.id, ref: ref('place', p.id), type: 'place', name: p.name, summary: t?.summary, body: t?.body,
-    ...(p.point ? { places: [{ kind: 'place' as const, position: p.point, frame: p.plane === 'earth' ? earthFrame.id : 'dreamlands', claims: ids.slice(-1) }] } : {}),
+    ...(p.point ? { places: [{
+      kind: 'place' as const, position: p.point, frame: p.plane === 'earth' ? earthFrame.id : 'dreamlands', claims: ids.slice(-1),
+      placement: { basis: p.layer === 'real' ? 'measured' : PLACEMENT[p.basis], note: p.note, claims: ids.slice(-1) },
+    }] } : {}),
     attributes: { kind: p.type, plane: p.plane, layer: p.layer, basis: p.basis, works: p.works.join(' ') }, claims: ids,
   })
 }
@@ -101,8 +123,8 @@ const packEvents: ContentEvent[] = events.map(ev => {
   const span = interval(ev.when)
   return {
     id: ev.id, ref: ref('event', ev.id), kind: ev.kind, title: ev.title, summary: ev.note,
-    time: { ...span, basis: ev.basis ?? 'fictional', qualifier: ev.when.approx ? 'approximate' : undefined, openOlder: ev.when.open || undefined, ...(ev.when.date ? { dates: [ev.when.date] } : {}) } as ContentEvent['time'],
-    claims: [claim(`c-ev-${ev.id}`, ref('event', ev.id), { en: `“${ev.quote}”` }, ev.basis === 'historical' ? 'scientific' : 'editorial', `work-${ev.work}`)],
+    time: { ...span, basis: ev.basis ?? 'fictional', qualifier: ev.when.approx ? 'approximate' : undefined, openOlder: ev.when.open || undefined, ...(ev.when.date ? { dates: [ev.when.date] } : {}), ...relative(ev.when) } as ContentEvent['time'],
+    claims: [quoted(`c-ev-${ev.id}`, ref('event', ev.id), ev.quote, ev.basis === 'historical' ? 'scientific' : 'editorial', `work-${ev.work}`)],
   }
 })
 const dreamFrame: WorldFrame = { id: 'dreamlands', label: { en: 'The Dreamlands sheet', zh: '梦境平面图' }, shape: 'plane', extent: [-100, -70, 70, 75], unit: 'site unit', nature: 'illustrative' }
@@ -112,8 +134,10 @@ const pack: ContentPack = {
   title: { en: 'Atlas of the early Lovecraft', zh: '早期洛夫克拉夫特图集' },
   frames: [earthFrame, dreamFrame], sources, claims, entities: packEntities, events: packEvents,
 }
-for (const p of validateContentPack(pack)) problems.push(`pack: ${JSON.stringify(p)}`)
-const audit = auditContentPack(pack, { maxIssuesPerCode: 5 })
+// Validated and audited with a closed registry: the core and model profiles (placements, quotations) and the site's
+// vocabulary (scripts/lib/profile.ts).
+for (const p of validateContentPack(pack, { registry })) problems.push(`pack: ${JSON.stringify(p)}`)
+const audit = auditContentPack(pack, { maxIssuesPerCode: 5, registry })
 mkdirSync('public/data', { recursive: true })
 writeFileSync('public/data/lovecraft-atlas.pack.json', serializeContentPack(pack))
 
