@@ -1,12 +1,11 @@
 // Tests of what the build delivers: the geodata decode to what they claim, search and the timeline work in both
 // languages, and the three natures of statement stay apart.
 import { describe, expect, test } from 'bun:test'
-import { gunzipSync } from 'node:zlib'
 import { registry } from '../scripts/lib/profile'
 import { readFileSync } from 'node:fs'
 import { checkRegionTopology, createTimeIndex, decodeRecordLayers, decodeRecords, decodeRegionTopology, searchContent, topologyToLayers, validateContentPack, parseContentPack, type SearchIndex } from '@dajiaohuang/orbcraft/content'
 
-const bin = (name: string) => gunzipSync(readFileSync(`src/generated/${name}`))
+const bin = (name: string) => new Uint8Array(readFileSync(`src/generated/${name}`))
 const index = JSON.parse(readFileSync('src/generated/index.json', 'utf8'))
 
 describe('real geography', () => {

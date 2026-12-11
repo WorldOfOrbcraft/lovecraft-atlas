@@ -4,7 +4,6 @@
 // refinement (refineRegionLayer, refineSegment), so the same seed rebuilds the same shapes.
 //   src/generated/fiction.bin  orbcraft.records/v1 region layers 'fiction' (earth) and 'dream' (plane)
 //   src/generated/lines.bin    orbcraft.records/v1 rivers and roads of both, with their plane
-import { gzipSync } from 'node:zlib'
 import { writeFileSync } from 'node:fs'
 import type { LineString, Polygon, Position } from 'geojson'
 import { encodeRecordLayers, encodeRecords, refineRegionLayer, refineSegment, type Region, type RegionLayer } from '@dajiaohuang/orbcraft/content'
@@ -75,7 +74,7 @@ const round = (layer: RegionLayer, f: number): RegionLayer => ({
   regions: layer.regions.map(r => ({ ...r, geometry: { type: 'Polygon', coordinates: (r.geometry as Polygon).coordinates.map(ring => ring.map(([x, y]) => [Math.round(x! * f) / f, Math.round(y! * f) / f])) } })),
 })
 const regions = encodeRecordLayers([round(earthRefined.layer, 1e5), round(dreamRefined.layer, 1e3)])
-writeFileSync(`${OUT}/fiction.bin`, gzipSync(regions, { level: 9 }))
+writeFileSync(`${OUT}/fiction.bin`, regions)
 console.log(`fiction.bin: earth ${earthRefined.stats.verticesBefore} → ${earthRefined.stats.verticesAfter} vertices, dream ${dreamRefined.stats.verticesBefore} → ${dreamRefined.stats.verticesAfter}; ${regions.length} B`)
 
 // Lines: rivers and the Aylesbury pike, refined the same way.
@@ -97,5 +96,5 @@ const lines: LineRecord[] = [
   { id: 'river-ai', plane: 'dream', kind: 'river', name: { en: 'Ai', zh: '艾河' }, geometry: line([[47, 16], [42, 12], [38, 9], [35, 6], [33.5, 2]], 0.4, 0.3, 'ai', 1e3) },
 ]
 const lineBytes = encodeRecords(lines)
-writeFileSync(`${OUT}/lines.bin`, gzipSync(lineBytes, { level: 9 }))
+writeFileSync(`${OUT}/lines.bin`, lineBytes)
 console.log(`lines.bin: ${lines.length} lines, ${lines.reduce((s, l) => s + l.geometry.coordinates.length, 0)} points; ${lineBytes.length} B`)

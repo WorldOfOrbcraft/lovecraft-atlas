@@ -1,10 +1,13 @@
 // The site kit's configuration (@dajiaohuang/orbcraft/site, `orbcraft-site`): vercel.json, precompression, the local
 // server, the smoke test and the checks (vercel.json, .vercelignore, docs/licensing.md).
-// The .bin assets are stored gzipped and inflated by the page, so only scripts, stylesheets and JSON are precompressed.
+// The .bin assets are stored gzipped by storeCompressed (vite.config.ts) and read by fetchBytes, so only scripts,
+// stylesheets and JSON are precompressed. firstScreen is the first-screen budget (orbcraft-site size): index.html's
+// scripts and stylesheets plus the MapPage chunk with its imports, Brotli, 160 KiB.
 import { defineSite } from '@dajiaohuang/orbcraft/site'
 
 export default defineSite({
   routes: ['/', '/entries/arkham', '/works/dunwich', '/search', '/timeline', '/about'],
+  firstScreen: { from: 'html', include: [/\/MapPage-[^/]*\.js$/], budget: 160 * 1024 },
   vercel: {
     buildCommand: 'bun run build:vercel',
     framework: null,

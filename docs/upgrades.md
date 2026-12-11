@@ -52,7 +52,7 @@ Tarball `vendor/dajiaohuang-orbcraft-0.17.0.tgz`, sha256 `3259a8fb…3351`; the 
 | **`./overlays/pick`** | **adopted** | `pickPoint` replaces the nearest-marker loop; `pathPicker` replaces `pickRegion` with the hand-made transform reset |
 | `borderClasses` | not yet | states, counties and towns are three painters over one topology; one painter with border classes would stroke each arc once |
 | **`./site`, `orbcraft-site`** | **adopted** | `site.config.mjs`; removed `scripts/vercel-config.ts`, `precompress.ts`, `serve.ts`, `smoke.ts` (111 lines). `bun run check` fails when vercel.json differs from the configuration |
-| `./bundler` `extensions` | adopted through `site.config.mjs` | `js`, `css`, `json` only: the `.bin` files are stored gzipped and inflated by the page |
+| `./bundler` `extensions` | adopted through `site.config.mjs` | `js`, `css`, `json` only: the `.bin` files are stored gzipped (`storeCompressed`, 0.20) and read by `fetchBytes` |
 
 ### What changed, and how it was checked
 

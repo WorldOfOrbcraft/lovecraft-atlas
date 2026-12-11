@@ -127,7 +127,7 @@ const packEvents: ContentEvent[] = events.map(ev => {
     claims: [quoted(`c-ev-${ev.id}`, ref('event', ev.id), ev.quote, ev.basis === 'historical' ? 'scientific' : 'editorial', `work-${ev.work}`)],
   }
 })
-const dreamFrame: WorldFrame = { id: 'dreamlands', label: { en: 'The Dreamlands sheet', zh: '梦境平面图' }, shape: 'plane', extent: [-100, -70, 70, 75], unit: 'site unit', nature: 'illustrative' }
+const dreamFrame: WorldFrame = { id: 'dreamlands', label: { en: 'The Dreamlands sheet', zh: '梦境平面图' }, shape: 'plane', extent: [-100, -70, 70, 75], metric: false, nature: 'editorial' }
 const pack: ContentPack = {
   format: CONTENT_PACK_FORMAT, id: P, version: '0.1.0', producer: P, generatedAt: '2026-12-11T00:00:00Z',
   license: 'Stories: US public domain. Geography: public domain (US Census, Natural Earth). Site text and placements: the site’s own.',
