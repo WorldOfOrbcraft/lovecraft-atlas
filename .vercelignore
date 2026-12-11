@@ -1,0 +1,10 @@
+node_modules
+.local
+data
+content
+docs
+tests
+dist
+*.log
+scripts/*
+!scripts/precompress.ts

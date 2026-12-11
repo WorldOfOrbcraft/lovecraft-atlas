@@ -1,0 +1,26 @@
+{
+ "id": "great-old-ones",
+ "summary": {
+  "en": "The Great Old Ones are the beings that came from the sky in the young world and now sleep in the earth and under the sea.",
+  "zh": "旧日支配者是在年轻的世界里从天空降临的存在，如今沉睡在大地之下与海底。"
+ },
+ "body": {
+  "en": "The Great Old Ones are the beings that the prisoners in the New Orleans raid say they worship. They came to the young world out of the sky and once ruled the earth. Those Old Ones are gone now, inside the earth and under the sea. Castro says they came from the stars and brought their images with them, and that they cannot truly die. Their dead bodies told their secrets in dreams to the first men, who founded the cult. No man has ever seen them, and the text does not say whether the others are like Cthulhu. They may speak through dreams to the sensitive few, and they are said to wait until the stars are right. The story leaves their nature only partly described.",
+  "zh": "旧日支配者是新奥尔良突袭中被捕囚犯所说的崇拜对象。他们从天空来到年轻的世界，曾经统治过大地。那些古老的存在如今已经不在了，沉睡在地下与海底。卡斯特罗说，他们来自星辰，并带来了自己的形象，他们真正的死亡是不可能的。他们的遗体在梦中向最早的人类泄露了秘密，人类由此建立了教团。从来没有人见过他们，原文也没有说其他存在是否与克苏鲁相似。他们或许会通过梦境与少数敏感的人交谈，据说他们会一直等到星辰归位。故事只描述了他们本质的一部分。"
+ },
+ "facts": [
+  {
+   "en": "The Old Ones are gone now, inside the earth and under the sea.",
+   "zh": "那些古老的存在如今已经不在了，沉睡在地下与海底。",
+   "work": "cthulhu",
+   "quote": "Those Old Ones were gone now, inside the earth and under the sea; but"
+  },
+  {
+   "en": "The Old Ones came themselves from the stars, according to Castro.",
+   "zh": "据卡斯特罗所说，古老的存在本身来自星辰。",
+   "work": "cthulhu",
+   "quote": "They had, indeed, come themselves from the stars"
+  }
+ ],
+ "checked": "2026-12-11"
+}

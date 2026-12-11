@@ -1,0 +1,32 @@
+{
+ "id": "robert-suydam",
+ "summary": {
+  "en": "A reclusive scholar of an old Dutch family whose Red Hook rites and sudden transformation lead to a murder at sea.",
+  "zh": "一位出身古老荷兰家族的隐居学者，他在红钩区的仪式与突然的变化，最终导致了海上的一桩谋杀。"
+ },
+ "body": {
+  "en": "Robert Suydam is a lettered recluse of an old Dutch family, living in a neglected mansion in Flatbush. He is a scholar of folklore and superstition who spends his money on rare books and a squalid basement flat in Red Hook, where he holds nightly rites with foreign groups. A court hearing fails to stop him. Later he becomes clean-shaven and youthful, announces an engagement to a woman from Bayside, and sails with his bride. On the voyage his wife is strangled, and men from a tramp steamer come aboard and take Suydam's body away over the side. Police later identify the remains in the cellar as his, and the story says he sleeps beside his bride in Greenwood Cemetery.",
+  "zh": "罗伯特·苏伊丹是出身古老荷兰家族的隐居学者，住在弗拉特布什一座荒废的大宅里。他是研究民间传说与迷信的学者，把钱花在珍本书籍和红钩区一间破败的地下室公寓上，那里每晚都有外国人群体举行仪式。法庭听证没有能阻止他。之后他变得刮净胡须、容貌年轻，宣布与一位贝赛德的女子订婚，并带着新娘乘船出行。航程中他的妻子被勒死，一艘货轮上的人登船，把苏伊丹的遗体从船舷带走。警方后来通过牙科记录确认，地下室里的残骸是他的，故事说他如今与新娘一同长眠在格林伍德公墓。"
+ },
+ "facts": [
+  {
+   "en": "Suydam is a lettered recluse of an ancient Dutch family.",
+   "zh": "苏伊丹是出身古老荷兰家族、学识渊博的隐居者。",
+   "work": "red-hook",
+   "quote": "Suydam was a lettered recluse of ancient Dutch"
+  },
+  {
+   "en": "Police identify the remains in the cellar as Suydam's body by dental work.",
+   "zh": "警方通过牙科记录确认，地下室中的残骸是苏伊丹的遗体。",
+   "work": "red-hook",
+   "quote": "identifiable through dental work as the body of"
+  },
+  {
+   "en": "The story says Suydam sleeps beside his bride in Greenwood Cemetery.",
+   "zh": "故事说，苏伊丹与他的新娘一同安葬在格林伍德公墓。",
+   "work": "red-hook",
+   "quote": "Robert Suydam sleeps beside his bride in Greenwood Cemetery"
+  }
+ ],
+ "checked": "2026-12-11"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "menes",
+ "summary": {
+  "en": "Menes is the orphaned boy of the dark caravan in 'The Cats of Ulthar', whose lost black kitten and prayer to the sky set the village's events in motion.",
+  "zh": "美尼斯是《乌撒的猫》中神秘商队里的孤儿，他丢失的黑猫与对天空的祷告，推动了小镇中事件的发展。"
+ },
+ "body": {
+  "en": "Menes is the little boy of the dark caravan in 'The Cats of Ulthar'. He has no father or mother, and the plague has left him only a tiny black kitten to cherish. He is the one who smiles more than he weeps as he plays with the kitten on the steps of a painted wagon. When the kitten is lost, he sobs in the marketplace and is told of the old cotter and his wife. His sobbing turns into meditation and then into prayer, in a tongue no villager can understand. He stretches his arms toward the sun, and the villagers see the clouds take the shapes of hybrid creatures crowned with horned disks. That night the caravan leaves, and every cat in the village vanishes and returns the next morning.",
+  "zh": "美尼斯是《乌撒的猫》中神秘商队里的小男孩。他没有父母，瘟疫只给他留下了一只小小的黑猫让他爱护。他常常笑得比哭得多，坐在一辆画着图案的马车台阶上和小猫玩耍。小猫丢失后，他在集市上哭泣，被人告知那对老夫妇的事。他的哭声渐渐转为沉思，又变成祷告，用的是镇上没有人听得懂的语言。他把双臂伸向太阳，村民们看见云团化作戴着角形圆盘的混种生物。那一夜，商队离开了，全村的猫都消失了，第二天又都回来了。"
+ },
+ "facts": [
+  {
+   "en": "A little boy with no father or mother",
+   "zh": "一个没有父亲也没有母亲的小男孩。",
+   "work": "ulthar",
+   "quote": "a little boy with no father or mother"
+  },
+  {
+   "en": "He stretched out his arms toward the sun and prayed in a tongue no villager could understand.",
+   "zh": "他把双臂伸向太阳，用一种村民听不懂的语言祷告。",
+   "work": "ulthar",
+   "quote": "He stretched out his arms toward the sun and prayed in a tongue no villager could understand"
+  },
+  {
+   "en": "Menes could not find his kitten.",
+   "zh": "美尼斯找不到他的小猫了。",
+   "work": "ulthar",
+   "quote": "Menes could not find his kitten"
+  }
+ ],
+ "checked": "2026-12-11"
+}

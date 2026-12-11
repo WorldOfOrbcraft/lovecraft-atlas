@@ -1,0 +1,26 @@
+{
+ "id": "skai",
+ "summary": {
+  "en": "The river Skai is the boundary beyond which the village of Ulthar lies, as the narrator of 'The Cats of Ulthar' places it.",
+  "zh": "斯凯河是《乌撒的猫》中叙述者用来标示位置的界河，乌撒小镇位于它的彼岸。"
+ },
+ "body": {
+  "en": "The river Skai appears in 'The Cats of Ulthar' only as the river that Ulthar lies beyond. The narrator places the village by pointing to it, so the river serves as the line that separates the town from the rest of the world. The story does not describe its course, its banks or its width, and it does not say what lies on the far side except other villages and roads. Its role is that of a boundary: the cats and the dark wanderers and the law of the burgesses all belong to the town on the far side of the water. Within the narrative, the Skai is a threshold rather than a scene.",
+  "zh": "在《乌撒的猫》中，斯凯河只作为乌撒所在的那条河出现。叙述者借助它来确定小镇的位置，因此河流成了把小镇与世界其余部分隔开的界线。故事没有描述它的河道、河岸或宽度，也没有说河对岸除了其他村落和道路还有什么。它的作用是一条边界：猫、神秘的流动旅人和镇民的法律，都属于河水那一侧的小镇。在叙事里，斯凯河是一道门槛，而不是一个场景。"
+ },
+ "facts": [
+  {
+   "en": "Ulthar is placed beyond the river Skai.",
+   "zh": "乌撒被定位在斯凯河的彼岸。",
+   "work": "ulthar",
+   "quote": "which lies beyond the river Skai"
+  },
+  {
+   "en": "The narrator begins by naming the village of Ulthar and its river.",
+   "zh": "叙述者一开头就点明了乌撒这座村庄及其所在的河流。",
+   "work": "ulthar",
+   "quote": "It is said that in Ulthar"
+  }
+ ],
+ "checked": "2026-12-11"
+}

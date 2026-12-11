@@ -1,0 +1,32 @@
+# Early Lovecraft Atlas · 早期洛夫克拉夫特图集
+
+An unofficial, non-commercial bilingual (中文 / English) atlas of H. P. Lovecraft's stories first published in
+1930 or earlier, which are in the US public domain. Not affiliated with or endorsed by any publisher, rights
+holder or adaptation. See [docs/licensing.md](docs/licensing.md) for the work-by-work check.
+
+Two sheets, kept apart:
+
+- **New England and the world**: real towns, counties and states (US Census Bureau 2024, public domain) and
+  context from Natural Earth (public domain). The fictional towns (Arkham, Kingsport, Dunwich and others) are
+  placed by inference from the texts and marked as inferred; every placement cites its passages.
+- **The Dreamlands**: a separate plane sheet. The stories rarely say how these lands lie to one another, so
+  most positions are the site's own arrangement and are marked as such.
+
+Every statement carries its nature: *scientific* (measured geography), *editorial* (what the text says, with a
+short quotation) or *illustrative* (the site's own drawing or placement).
+
+## Working on it
+
+```sh
+bun install
+bun run data        # build-geo: needs the raw Census and Natural Earth files in data/raw (not committed)
+bun scripts/build-fiction.ts   # outlines of fictional places and the Dreamlands sheet
+bun run content     # build the content pack, index, entry files and search index
+bun run dev
+bun run check       # typecheck, content rules, tests
+bun run build:vercel
+bun scripts/size.ts # first-screen JS, Brotli
+bun scripts/smoke.ts
+```
+
+Built on `@dajiaohuang/orbcraft` 0.15.9 (vendored in `vendor/`).

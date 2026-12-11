@@ -1,0 +1,32 @@
+{
+ "id": "bolton",
+ "summary": {
+  "en": "A factory town near Arkham where West and his assistant set up practice, and where a salesman saw the glow at Gardner's farm.",
+  "zh": "阿卡姆附近的一座工厂镇，韦斯特和助手在这里开业行医，镇上的一名推销员也曾在加德纳农场看到那道微光。"
+ },
+ "body": {
+  "en": "Bolton is a factory town near Arkham, the seat of the college, whose Worsted Mills are the largest in the Miskatonic Valley. In Herbert West—Reanimator, the narrator and West set up their practice there after graduation, helped by the university's influence. Their house stands near a potter's field, and the mill-hands' frequent affrays keep them busy. Their cellar laboratory is where West injects his solutions, and the specimens they bring back from the field are buried in the woods.\n\nIn The Colour Out of Space, a timid windmill salesman from Bolton drives past the Gardner farm one night. He sees the faint luminosity of the vegetation and reports it in Arkham, where it is given a short paragraph in the paper.",
+  "zh": "博尔顿是阿卡姆附近的一座工厂镇，学院所在地，镇上的毛纺厂是米斯卡托尼克河谷最大的工厂。在《赫伯特·韦斯特——尸体复活者》中，叙述者和韦斯特毕业后，靠着大学的关系在这里开业。他们的住处靠近穷人墓地，工人们时常斗殴，两人忙得不可开交。他们的地下室实验室里，韦斯特把溶液注入尸体，而从田野里带回来的尸体，则埋在林子里。\n\n在《星之彩》中，一名来自博尔顿的胆小的风车推销员，一天夜里经过加德纳农场，看见植物发出微弱的光。他把所见讲给阿卡姆的人听，报纸因此登了一小段。"
+ },
+ "facts": [
+  {
+   "en": "Bolton is a factory town near Arkham, the seat of the college.",
+   "zh": "博尔顿是阿卡姆附近的一座工厂镇，也是学院所在地。",
+   "work": "herbert-west",
+   "quote": "a factory town near Arkham, the seat of the college"
+  },
+  {
+   "en": "The Bolton Worsted Mills are the largest in the Miskatonic Valley.",
+   "zh": "博尔顿的毛纺厂是米斯卡托尼克河谷最大的工厂。",
+   "work": "herbert-west",
+   "quote": "The Bolton Worsted Mills are the largest in the Miskatonic Valley"
+  },
+  {
+   "en": "A timid windmill salesman from Bolton saw the vegetation glowing at Gardner's farm.",
+   "zh": "一名博尔顿来的胆小的风车推销员，看见加德纳农场的植物在发光。",
+   "work": "colour",
+   "quote": "a timid windmill salesman from Bolton who"
+  }
+ ],
+ "checked": "2026-12-11"
+}

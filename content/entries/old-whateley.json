@@ -1,0 +1,26 @@
+{
+ "id": "old-whateley",
+ "summary": {
+  "en": "Old Whateley is the aged, half-mad grandfather who buys cattle with old gold, fills the house with books and dies in 1924.",
+  "zh": "老惠特利是年老半疯的祖父，用古老的金币买牛，在屋子里堆满书籍，1924年去世。"
+ },
+ "body": {
+  "en": "Old Whateley is Lavinia's father, a gray and unshaven man whose reputation for black magic is known all over the district. He tells the loungers at the village store that some day they will hear a child of Lavinia's calling its father's name on Sentinel Hill. He pays for his cattle in gold pieces of extremely ancient date, though the herd never seems to grow. He repairs the upper part of the farmhouse, boarding up its windows, and fills a downstairs room with old books that he arranges with care. He tells Wilbur those books will be all of his learning. On Lammas Night in 1924 he dies with whippoorwills calling in time with his breathing. His last words urge his grandson to open the gates to Yog-Sothoth with a long chant.",
+  "zh": "老惠特利是拉维尼娅的父亲，是个灰白、胡子拉碴的老人，他的黑魔法名声在整个地区家喻户晓。他对村里杂货铺的闲人说，总有一天他们会听到拉维尼娅的孩子在哨兵山上呼喊自己父亲的名字。他用极古老的金币支付买牛的钱，牛群却从没见多起来。他修缮了农舍的上层，把窗户钉死，又在楼下一间屋子里摆满旧书，小心地整理。他告诉威尔伯，这些书就是他的全部学问。1924年拉马斯之夜，他在夜鸟与他的呼吸一起鸣叫中去世。临终前，他催促孙子用一段长咒语打开通往犹格-索托斯的大门。"
+ },
+ "facts": [
+  {
+   "en": "Old Whateley drives his sleigh into the village after Wilbur's birth.",
+   "zh": "威尔伯出生后一周，老惠特利驾着雪橇进了村子。",
+   "work": "dunwich",
+   "quote": "a week afterward, when Old Whateley drove his sleigh through the snow"
+  },
+  {
+   "en": "Old Whateley buys cattle for years without enlarging his herd.",
+   "zh": "老惠特利多年买牛，牛群却从未增多。",
+   "work": "dunwich",
+   "quote": "Old Whateley continued to buy cattle without measurably"
+  }
+ ],
+ "checked": "2026-12-11"
+}

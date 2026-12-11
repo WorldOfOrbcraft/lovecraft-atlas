@@ -1,0 +1,32 @@
+{
+ "id": "lurking-fear-martense",
+ "summary": {
+  "en": "The Martense family, whose shunned mansion on Tempest Mountain is linked to the lurking fear and to a murder long ago.",
+  "zh": "马滕斯家族，他们在暴风山上遭人避讳的宅邸与潜伏的恐惧及很久以前的一桩谋杀有关。"
+ },
+ "body": {
+  "en": "The Martense family built its mansion on Tempest Mountain in 1670, after Gerrit Martense, a New Amsterdam merchant who disliked British rule, chose the remote summit. Its members were reared in hatred of English civilization, grew secluded and sullen, and in time intermarried with the menial class around the estate. They shared a hereditary dissimilarity of eyes, one blue and one brown. When Jan Martense died, the family said he had been struck by lightning, but an Albany friend found his skull crushed and openly charged the Martenses with murder. They were shunned, and the mansion became a place of legend. In the story's last scene, a creature with one blue eye and one brown eye links the family to the lurking fear.",
+  "zh": "马滕斯家族在1670年于暴风山上建起宅邸，建造者是格里特·马滕斯，他是一位不喜欢英国统治的新阿姆斯特丹商人，选中了这片偏远的山顶。家族成员在仇恨英国文明的氛围中长大，变得孤僻、沉默，后来又与庄园周围的仆役阶层通婚。他们有一种遗传的异色双眼，一只蓝，一只褐。扬·马滕斯去世时，家族说他被雷击而死，但一位奥尔巴尼的朋友发现他的头骨被砸碎，并公开指控马滕斯家族谋杀。他们由此遭人避讳，宅邸也成了传说之地。在故事的最后一幕，一个生物长着一蓝一褐的眼睛，把这个家族与潜伏的恐惧联系在了一起。"
+ },
+ "facts": [
+  {
+   "en": "The Martense mansion was built in 1670 by Gerrit Martense.",
+   "zh": "马滕斯宅邸建于1670年，由格里特·马滕斯建造。",
+   "work": "lurking-fear",
+   "quote": "The Martense mansion was built in 1670 by Gerrit Martense"
+  },
+  {
+   "en": "Members of the family share a hereditary dissimilarity of eyes.",
+   "zh": "家族成员有一种遗传的异色双眼。",
+   "work": "lurking-fear",
+   "quote": "hereditary dissimilarity of eyes"
+  },
+  {
+   "en": "An Albany friend openly charged the Martenses with the murder of their kinsman.",
+   "zh": "一位奥尔巴尼的朋友公开指控马滕斯家族谋杀了他们的亲属。",
+   "work": "lurking-fear",
+   "quote": "openly charged the Martenses with the murder of their kinsman"
+  }
+ ],
+ "checked": "2026-12-11"
+}

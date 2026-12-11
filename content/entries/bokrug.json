@@ -1,0 +1,32 @@
+{
+ "id": "bokrug",
+ "summary": {
+  "en": "Bokrug is the great water-lizard whose sea-green idol the people of Ib worshipped and the men of Sarnath carried off in 'The Doom That Came to Sarnath'.",
+  "zh": "波克鲁格是伊布人敬拜的巨型水中蜥蜴，它的海绿色神像被萨尔纳斯人带走，见于《降临萨尔纳斯的灾殃》。"
+ },
+ "body": {
+  "en": "Bokrug is the great water-lizard whose image the people of Ib worshipped in 'The Doom That Came to Sarnath'. Their idol was sea-green stone and was danced before when the moon was gibbous. When the young warriors of Sarnath destroyed Ib, they took the idol back to their city as a symbol of their conquest over the old gods. It was set up in the temple, but the next night weird lights were seen over the lake and the idol was gone, and the high-priest lay dead. Later the rite in detestation of Bokrug was performed in Sarnath's high tower, but the idol was never found there. Centuries after the doom, the idol was found half buried in the rushes and carried to the high temple at Ilarnek, where it was worshipped across Mnar.",
+  "zh": "在《降临萨尔纳斯的灾殃》中，波克鲁格是伊布人敬拜的巨型水中蜥蜴的形象。他们的神像是海绿色的石头，在月相盈凸时他们在它面前跳舞。萨尔纳斯的年轻战士毁灭伊布之后，把神像带回城中，当作战胜旧神的标志。神像被供在神殿里，第一夜湖面上便出现了怪异的光，神像不见了，大祭司则倒地死去。此后，萨尔纳斯的高塔上仍进行着憎恶波克鲁格的仪式，神像却再也没有找到。灭顶之灾之后过了许多世纪，神像被人发现半埋在芦苇丛中，被送到伊拉尔内克的高殿中，在姆纳尔各地被供奉。"
+ },
+ "facts": [
+  {
+   "en": "The idol is a sea-green stone chiseled in the likeness of Bokrug.",
+   "zh": "这尊神像是海绿色的石头，雕成波克鲁格的模样。",
+   "work": "sarnath",
+   "quote": "a sea-green stone idol chiseled in the likeness of Bokrug, the great water-lizard"
+  },
+  {
+   "en": "The rite in detestation of Bokrug was performed in Sarnath's high tower.",
+   "zh": "憎恶波克鲁格的仪式曾在萨尔纳斯的高塔上举行。",
+   "work": "sarnath",
+   "quote": "Here was done the very secret and ancient rite in detestation of Bokrug, the water-lizard"
+  },
+  {
+   "en": "The idol was later worshipped at Ilarnek.",
+   "zh": "这尊神像后来在伊拉尔内克被供奉。",
+   "work": "sarnath",
+   "quote": "That idol, enshrined in the high temple at Ilarnek"
+  }
+ ],
+ "checked": "2026-12-11"
+}

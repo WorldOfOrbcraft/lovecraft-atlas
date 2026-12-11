@@ -1,0 +1,32 @@
+{
+ "id": "sona-nyl",
+ "summary": {
+  "en": "Sona-Nyl is the Land of Fancy in 'The White Ship', a realm without time, space, pain or death where the narrator dwells for many aeons.",
+  "zh": "索纳-尼尔是《白船》中的幻想之地，一个没有时间、空间、痛苦与死亡的世界，叙述者在这里住了许多个纪元。"
+ },
+ "body": {
+  "en": "Sona-Nyl is the Land of Fancy in 'The White Ship', guarded by twin crystal headlands that rise from the sea and meet in a shining arch. Its harbour is where the White Ship anchors, and the narrator steps ashore onto a golden bridge of moonbeams. Here there is neither time nor space, neither suffering nor death, and the narrator wanders for many aeons through green groves, quaint pagodas, flowered walks and cities of gold. Each vista opens onto a more beautiful one, and the people of the land are gifted with unmarred grace and unalloyed happiness. The narrator is content here for a long time, until one full moon brings back the beckoning of a celestial bird and a new yearning for the unknown land of Cathuria. The bearded man warns against it, but the narrator returns to the ship and leaves the harbour for untravelled seas. Sona-Nyl is thus a paradise that the narrator leaves for a greater dream, and in leaving it he loses it forever.",
+  "zh": "索纳-尼尔是《白船》中的幻想之地，由两座从海中升起、在空中相接成闪亮拱门的水晶岬角守护。白船在它的港口抛锚，叙述者踏着月光铺成的金桥走上岸。这里没有时间，也没有空间，没有苦难，也没有死亡。叙述者在绿色的树林、精巧的宝塔、开满花的小径与金色的城市中漫游了许多个纪元。每一处美景之后，又会出现更美的景致，这里的人都享有无瑕的优雅与纯粹的幸福。叙述者在此住了很久，直到一次满月之夜，天上的飞鸟再次招引，他心中又生出对未知之地卡苏利亚的渴望。留须男子劝阻他，他却仍然回到船上，驶离港湾，前往从未有人航行过的海域。因此，索纳-尼尔是叙述者为了更大的梦而离开的乐园，离开之后，他便永远失去了它。"
+ },
+ "facts": [
+  {
+   "en": "In the Land of Sona-Nyl there is neither time nor space.",
+   "zh": "在索纳-尼尔的土地上，没有时间，也没有空间。",
+   "work": "white-ship",
+   "quote": "In the Land of Sona-Nyl there is neither time nor space"
+  },
+  {
+   "en": "This is the Land of Fancy.",
+   "zh": "这里是幻想之地。",
+   "work": "white-ship",
+   "quote": "This is the Land of Fancy"
+  },
+  {
+   "en": "Twin crystal headlands guard its harbour.",
+   "zh": "两座水晶岬角守护着它的港口。",
+   "work": "white-ship",
+   "quote": "twin headlands of crystal that rise from the sea and meet in a resplendent arch"
+  }
+ ],
+ "checked": "2026-12-11"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "ilarnek",
+ "summary": {
+  "en": "Ilarnek is a city on the river Ai whose papyrus tells that the beings of Ib discovered fire, and whose temple later held Bokrug's idol.",
+  "zh": "伊拉尔内克是艾河边的城市，它的纸草文献记载了伊布生灵发现火的事，它的神殿后来供奉着波克鲁格的神像。"
+ },
+ "body": {
+  "en": "Ilarnek is a city on the river Ai in 'The Doom That Came to Sarnath'. Its papyrus is one of the sources the story draws upon for the beings of Ib, since it records that they discovered fire and kindled flames on ceremonial occasions. The city also plays a part in the story's ending. After the doom of Sarnath, the sea-green idol of Bokrug, which had been lost from the Sarnath temple, was found and carried to the high temple at Ilarnek, where it was worshipped beneath the gibbous moon across the land of Mnar. Ilarnek is therefore a keeper of records and of relics. The princes of Ilarnek were among the visitors who fled Sarnath in fear, and their departure shows how quickly the town's fortunes changed with those of the great city.",
+  "zh": "伊拉尔内克是《降临萨尔纳斯的灾殃》中艾河边的一座城市。它的纸草文献是故事描写伊布生灵时的依据之一，文献记载了他们发现火，并在仪式场合点燃火焰。这座城也在故事结尾中占有一席之地。萨尔纳斯毁灭之后，那尊从萨尔纳斯神殿失踪的海绿色波克鲁格神像被人找到，被迁到伊拉尔内克的高殿中，此后在姆纳尔各地，人们都在盈凸的月下供奉它。因此，伊拉尔内克是文献与遗物的保存之地。伊拉尔内克的王公也在逃离萨尔纳斯的访客之列，他们的离去显示，这座小城的命运如何随着大城的兴衰而迅速改变。"
+ },
+ "facts": [
+  {
+   "en": "The papyrus of Ilarnek records that the beings of Ib discovered fire.",
+   "zh": "伊拉尔内克的纸草文献记载，伊布的生灵发现了火。",
+   "work": "sarnath",
+   "quote": "it is written in the papyrus of Ilarnek, that they one day discovered fire"
+  },
+  {
+   "en": "The idol was later enshrined in the high temple at Ilarnek.",
+   "zh": "那尊神像后来被供奉在伊拉尔内克的高殿中。",
+   "work": "sarnath",
+   "quote": "That idol, enshrined in the high temple at Ilarnek"
+  }
+ ],
+ "checked": "2026-12-11"
+}

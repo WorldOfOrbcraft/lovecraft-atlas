@@ -1,0 +1,32 @@
+{
+ "id": "celephais",
+ "summary": {
+  "en": "Celephaïs is the sea-side city in the valley of Ooth-Nargai, a city of marble and galleys where the dreamer Kuranes is welcomed home and later reigns.",
+  "zh": "塞勒菲斯是乌斯-纳尔盖谷中的临海城市，有大理石与帆船，梦者库拉尼斯在这里被迎回，并最终统治此地。"
+ },
+ "body": {
+  "en": "Celephaïs is the city at the center of 'Celephaïs'. It lies in the Valley of Ooth-Nargai, by the sea and below the snowy peak of Mount Aran. Its marble walls are not discoloured, and its polished bronze statues are not tarnished. Its sentries are as young as they were in Kuranes's memory, and its merchants and camel-drivers greet him as if he had never left. Its harbour is full of gaily painted galleys that sail out toward distant regions, and its seaward wall is where traders and sailors gather. Kuranes waits here, watching the ships that carry him in his dreams to the far sea, and the galleys take him to Serannian, the city of the clouds. The city is never found in waking life. Kuranes comes to it in the end not by the ships but by a long march of knights, who tell him that he created the valley in his dreams and so will be its chief god forever. Celephaïs is therefore a city made of longing, the place that a lonely man in London finally enters.",
+  "zh": "塞勒菲斯是《塞勒菲斯》中的核心城市。它位于乌斯-纳尔盖谷，濒临大海，坐落在积雪山峰阿兰山之下。它的大理石城墙没有褪色，抛光的青铜雕像没有生锈。城门哨兵依然年轻，就像库拉尼斯记忆中一样，商人与驼夫也像他从未离开过似的向他问候。港口里满是涂着彩绘的帆船，它们驶向遥远的地方，海边的城墙则是商人与水手聚集之处。库拉尼斯在这里等待，看着那些在梦中载着他去远海的船只，而帆船也把他带往云中之城塞兰尼安。这座城在清醒的生活中从未被找到。库拉尼斯最终抵达它，不是靠船，而是靠一支骑士的长队。骑士们告诉他，山谷是他在梦中创造的，因此他将永远成为这里的主神。因此，塞勒菲斯是由渴望筑成的城市，是一个伦敦阁楼里的孤独之人终于走进的地方。"
+ },
+ "facts": [
+  {
+   "en": "Nor were the marble walls discoloured in the city.",
+   "zh": "城中的大理石城墙没有褪色。",
+   "work": "celephais",
+   "quote": "nor were the marble walls discoloured"
+  },
+  {
+   "en": "The galleys of the harbour sail out toward distant regions.",
+   "zh": "港口的彩绘帆船驶向遥远的地方。",
+   "work": "celephais",
+   "quote": "the gaily painted galleys that sail out of the harbour"
+  },
+  {
+   "en": "Kuranes is told that he created the valley in his dreams.",
+   "zh": "库拉尼斯被告知，山谷是他在梦中创造的。",
+   "work": "celephais",
+   "quote": "since it was he who had created Ooth-Nargai in his dreams"
+  }
+ ],
+ "checked": "2026-12-11"
+}

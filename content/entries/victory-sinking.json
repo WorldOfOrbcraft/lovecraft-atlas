@@ -1,0 +1,26 @@
+{
+ "id": "victory-sinking",
+ "summary": {
+  "en": "The U-29 sinks the British freighter Victory, and the event starts a chain of disasters aboard the submarine.",
+  "zh": "U-29击沉英国货船“胜利号”，这一事件开启了潜艇上一连串的灾难。"
+ },
+ "body": {
+  "en": "The commander records that on June 18 the U-29 torpedoed the British freighter Victory, sailing from New York to Liverpool. The crew were first allowed to take to the boats, but the lifeboats were then sunk with guns and the submarine dived. The story gives the place as 45 degrees 16 minutes north and 28 degrees 34 minutes west. The sinking is the first link in a chain of disasters. A seaman's body found on the deck holds a carved ivory head in its coat pocket, and that object, which an officer keeps, becomes a source of unrest among the crew. The commander also regrets that a film of the sinking will never reach Berlin.",
+  "zh": "指挥官记录道，6月18日U-29用鱼雷击沉了英国货船“胜利号”，该船从纽约驶往利物浦。船员先被允许乘救生艇离开，随后救生艇被火炮击沉，潜艇下潜。故事给出的位置是北纬45度16分、西经28度34分。这次沉没是一连串灾难的第一环：一名水手的尸体被拖上甲板，他外套口袋里有一块雕刻的象牙头像，这件小东西之后在船员中引起了不安。指挥官还遗憾地说，这场沉没的影片再也到不了柏林。"
+ },
+ "facts": [
+  {
+   "en": "The U-29 torpedoed the British freighter Victory on June 18, sailing from New York to Liverpool.",
+   "zh": "6月18日，U-29击沉了从纽约驶往利物浦的英国货船“胜利号”。",
+   "work": "temple",
+   "quote": "we torpedoed the British freighter"
+  },
+  {
+   "en": "The story gives the sinking position as 45 degrees 16 minutes north and 28 degrees 34 minutes west.",
+   "zh": "故事给出的沉没位置是北纬45度16分、西经28度34分。",
+   "work": "temple",
+   "quote": "N. Latitude 45 degrees 16 minutes, W. Longitude 28"
+  }
+ ],
+ "checked": "2026-12-11"
+}

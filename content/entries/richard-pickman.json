@@ -1,0 +1,32 @@
+{
+ "id": "richard-pickman",
+ "summary": {
+  "en": "The painter of nightmarish faces and ghouls, who keeps a secret North End studio and vanishes, leaving a photograph from life behind.",
+  "zh": "一位画出噩梦般面孔与食尸鬼的画家，在北区藏有一间秘密画室，之后不知所终，只留下一张来自真实的照片。"
+ },
+ "body": {
+  "en": "Richard Upton Pickman is the painter in Pickman's Model. The narrator, Thurber, calls him the greatest painter Boston has ever had. Pickman's faces are the most terrifying things in his canvases, with ghouls feeding in graveyards, in brick tunnels and in the subway. His family comes of old Salem stock.\n\nPickman tells Thurber that he has another studio in the North End, where old tunnels and brick wells connect the houses. In the cellar studio Thurber sees an unfinished canvas of a monster gnawing a human head, with a curled paper pinned to it. Pickman fires a revolver down a well and calls the noise rats. Later Thurber finds the paper in his coat: it is a photograph of the monster, taken from life. That is why he drops Pickman.",
+  "zh": "理查德·厄普顿·皮克曼是《皮克曼的模特》中的画家。叙述者瑟伯称他是波士顿有史以来最伟大的画家。皮克曼画中最令人恐惧的是那些面孔，食尸鬼在墓地里、砖砌的地道里和地铁里进食。他出身于塞勒姆的老族，其中一位女巫祖先于1692年被绞死。\n\n皮克曼告诉瑟伯，他在北区还有一间画室，那里古老的地道和砖井相互连通。在地下室画室里，瑟伯看见一幅未完成的画，画中的怪物正啃着一颗人头，画上钉着一张卷起的纸。皮克曼拿着左轮枪向井里开枪，却说那只是老鼠。事后，瑟伯在外套里找到那张纸，才发现它不是背景，而是那怪物的一张真实的照片。正是因为这个，他与皮克曼断绝了来往，再也没有和他说过话。"
+ },
+ "facts": [
+  {
+   "en": "Pickman says he has another studio up in the North End.",
+   "zh": "皮克曼说，他在北区还有另一间画室。",
+   "work": "pickman",
+   "quote": "I've got another studio up there"
+  },
+  {
+   "en": "The narrator wonders whether Pickman is strictly human, and concludes that he was not.",
+   "zh": "叙述者怀疑皮克曼是否完全是人，最后认定他不是。",
+   "work": "pickman",
+   "quote": "He wasn't strictly human"
+  },
+  {
+   "en": "Pickman is described as the greatest artist the narrator has ever known.",
+   "zh": "皮克曼被叙述者称为他所认识的最伟大的画家。",
+   "work": "pickman",
+   "quote": "the greatest artist I have ever known"
+  }
+ ],
+ "checked": "2026-12-11"
+}

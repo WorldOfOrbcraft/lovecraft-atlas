@@ -1,0 +1,26 @@
+{
+ "id": "zobna",
+ "summary": {
+  "en": "Zobna is the ancestral land the Lomarians left, moving south before the advance of the great ice in 'Polaris'.",
+  "zh": "佐布纳是洛玛人的祖居之地，他们在大冰盖推进前南迁而去，见于《北极星》。"
+ },
+ "body": {
+  "en": "Zobna is named in 'Polaris' as the ancestral land of the Lomarians. The story says that their forebears were forced to leave it and move south when the great ice sheet advanced, and that they swept aside hairy, long-armed foes who stood in their way. Zobna is therefore a land of origin, belonging to the people's past rather than to the present of the story. The dreamer has studied the wisdom of the Zobnarian Fathers, so the memory of Zobna survives in the learning of Olathoë. Alos uses the ancient migration as an example of courage, and holds it up to the men of the plateau as a model for the coming battle. Zobna is remembered rather than visited, and it is the reason the Lomarians have a history of hardship and victory.",
+  "zh": "佐布纳在《北极星》中被称为洛玛人的祖居之地。故事说，他们的先人在大冰盖推进时被迫离开此地向南迁徙，并在途中击退了挡路的、毛发浓密、手臂很长的敌人。因此，佐布纳是一片起源之地，属于人民的过去，而不属于故事的现在。梦者研读过佐布纳先贤的智慧，于是这片土地的记忆仍然保存在奥拉索埃的学问之中。阿洛斯把这次古老的迁徙当作勇气的榜样，要高原上的士兵以此为即将到来的战斗借鉴。佐布纳是被追忆的地方，而不是被造访的地方，它的故事让洛玛人有了迁徙与胜利的历史。"
+ },
+ "facts": [
+  {
+   "en": "The Lomarians were forced south from Zobna by the ice.",
+   "zh": "洛玛人因冰盖之故被迫从佐布纳向南迁徙。",
+   "work": "polaris",
+   "quote": "forced to move southward from Zobna before the advance of the great ice sheet"
+  },
+  {
+   "en": "The dreamer has studied the wisdom of the Zobnarian Fathers.",
+   "zh": "梦者研读过佐布纳先贤的智慧。",
+   "work": "polaris",
+   "quote": "the wisdom of the Zobnarian Fathers"
+  }
+ ],
+ "checked": "2026-12-11"
+}

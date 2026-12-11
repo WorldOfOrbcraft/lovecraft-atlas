@@ -1,0 +1,26 @@
+{
+ "id": "naraxa",
+ "summary": {
+  "en": "The Naraxa is a small stream in the valley that Kuranes crosses on a wooden bridge where he had once carved his name in 'Celephaïs'.",
+  "zh": "纳拉克萨河是山谷中的一条小溪，库拉尼斯曾在一座木桥上刻下自己的名字，他每次进城都要从这桥上走过。"
+ },
+ "body": {
+  "en": "The Naraxa is a small stream that Kuranes crosses as he walks down from the hill into the valley of Celephaïs. It runs bubbling over a small wooden bridge, and on that bridge he had carved his name many years before, when he was a boy who could not stop dreaming. The stream is not described in any great detail, but it marks the threshold between the hillside where he first arrives and the grove and gate that lead to the city. Crossing it, Kuranes feels that the dream is becoming real, because the bridge still bears his name just as he left it. The Naraxa is therefore a small but telling thing, a proof that the valley remembers him.",
+  "zh": "纳拉克萨河是一条小溪，库拉尼斯从山坡走下山谷、前往塞勒菲斯时要经过它。它在一座小木桥下潺潺流过，许多年前，那个不停做梦的男孩曾在这桥上刻下了自己的名字。故事没有详细描写这条溪流，但它划出了他最初抵达的山坡与通往城门的树林之间的界线。走过它时，库拉尼斯感到梦正在变得真实，因为那座桥上依然留着他当年刻下的名字。纳拉克萨河虽小，却说明了山谷还记得他。"
+ },
+ "facts": [
+  {
+   "en": "Kuranes crosses the bubbling Naraxa on a small wooden bridge.",
+   "zh": "库拉尼斯从一座小木桥上走过潺潺的纳拉克萨河。",
+   "work": "celephais",
+   "quote": "over the bubbling Naraxa on the small wooden bridge"
+  },
+  {
+   "en": "He had carved his name on that bridge many years earlier.",
+   "zh": "许多年前，他曾在那座桥上刻下自己的名字。",
+   "work": "celephais",
+   "quote": "where he had carved his name so many years ago"
+  }
+ ],
+ "checked": "2026-12-11"
+}

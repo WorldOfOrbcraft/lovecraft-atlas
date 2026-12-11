@@ -1,0 +1,26 @@
+{
+ "id": "sentinel-hill",
+ "summary": {
+  "en": "Sentinel Hill is a hill above the Dunwich country, where the Whateleys light their fires and the story climaxes.",
+  "zh": "哨兵山是敦威治周围的一座山，惠特利一家在这里点火，故事也在这里走向高潮。"
+ },
+ "body": {
+  "en": "Sentinel Hill is one of the hills of the Dunwich country, and the story gives it a special role. On May Eve and Hallowe'en the Whateleys light fires on its top, and the mountain noises are loudest there. Its summit holds a large, table-like stone, and around it lie old bones and the ruins of ancient stone rings. Silas Bishop sees a boy running up its slope ahead of his mother, and later Earl Sawyer reports a stench like the one near the stone circles. Dr. Armitage studies the trail that the monstrous creature leaves up the hillside. The story's climax happens on the summit, where the creature is driven apart. The hill is the center of the family's rites.",
+  "zh": "哨兵山是敦威治一带的山丘之一，故事赋予它特殊的地位。惠特利一家在每年五月前夜和万圣节前夜在山顶点火，那里的山鸣也最响。山顶有一块桌子般的大石，周围散落着古老的骨骸与石圈的遗迹。西拉斯·毕晓普曾看见一个男孩跑在母亲前面登上山坡，后来厄尔·索耶也在类似石圈附近闻到异味。阿米蒂奇博士研究怪物在山坡上留下的痕迹。故事的高潮就发生在山顶，怪物在那里被打散。这座山是惠特利家仪式的中心。"
+ },
+ "facts": [
+  {
+   "en": "Fires are seen at midnight on the top of Sentinel Hill, beside the old table-like stone.",
+   "zh": "午夜时分，人们在哨兵山顶看见火光，旁边是那块古老的桌状巨石。",
+   "work": "dunwich",
+   "quote": "seen at midnight on the top of Sentinel Hill where the old table-like"
+  },
+  {
+   "en": "The summit holds a table-like rock.",
+   "zh": "山顶有一块桌状的巨石。",
+   "work": "dunwich",
+   "quote": "table-like rock on Sentinel Hill, sustain the popular belief that such"
+  }
+ ],
+ "checked": "2026-12-11"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "dagon-narrator",
+ "summary": {
+  "en": "The unnamed narrator of Dagon, a former supercargo who writes his account in a garret while addicted to morphine.",
+  "zh": "《达贡》中未具名的叙述者，一名前押运员，在阁楼中写下自己的经历，同时身染吗啡瘾。"
+ },
+ "body": {
+  "en": "The narrator of Dagon writes in a garret, penniless and addicted to morphine, and he plans to end his life that night. He had been supercargo on a packet ship in the Pacific when a German sea-raider captured it early in the great war. Five days later he escapes alone in a small boat with supplies, and then drifts until the sea floor rises around him. He is picked up by an American ship and taken to a San Francisco hospital. There he questions a celebrated ethnologist about the Philistine legend of Dagon, the Fish-God, before dropping the matter. He says the vision keeps returning at night, when the moon is gibbous and waning.",
+  "zh": "《达贡》的叙述者在一间阁楼里写作，身无分文，又染上了吗啡瘾，并打算当晚结束自己的生命。大战刚爆发时，他所在的太平洋上的一艘货船被一艘德国海上袭击舰俘获，他是船上的押运员。五天后，他独自乘一艘带着补给的小船逃走，随后漂流，直到海底在他周围隆起。一艘美国船把他救起，送往旧金山的医院。在那里，他向一位著名的民族学家询问菲利士人传说中的鱼神达贡，但很快便放弃了这个话题。他说，这幻象每到夜里便再度出现，尤其是在月亏渐缺的时候。"
+ },
+ "facts": [
+  {
+   "en": "The narrator writes as a penniless morphine addict who plans to end his life.",
+   "zh": "叙述者以一个身无分文、染上吗啡瘾的身份写作，并打算结束自己的生命。",
+   "work": "dagon",
+   "quote": "Penniless, and at the end of my supply of the drug which alone makes life endurable"
+  },
+  {
+   "en": "The narrator's packet ship, on which he was supercargo, was taken by a German raider.",
+   "zh": "叙述者任押运员的那艘货船被一艘德国袭击舰俘获。",
+   "work": "dagon",
+   "quote": "the packet of which I was super-cargo fell a victim to the German sea-raider"
+  },
+  {
+   "en": "He asks a scholar questions regarding the ancient Philistine legend of Dagon, the Fish-God.",
+   "zh": "他向一位学者询问菲利士人古老传说中的鱼神达贡。",
+   "work": "dagon",
+   "quote": "regarding the ancient Philistine legend of Dagon, the Fish-God"
+  }
+ ],
+ "checked": "2026-12-11"
+}

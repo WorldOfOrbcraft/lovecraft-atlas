@@ -1,0 +1,26 @@
+{
+ "id": "dagon-creature",
+ "summary": {
+  "en": "A gigantic scaly creature rises from the water in Dagon and wraps its arms around the carved monolith.",
+  "zh": "《达贡》中，一只巨大的鳞状生物从水中升起，用双臂环抱雕刻着纹饰的巨石。"
+ },
+ "body": {
+  "en": "In Dagon, the narrator watches from across a chasm as a gigantic creature rises from the dark water. He describes it as vast and Polyphemus-like, loathsome, with scaly arms. It darts to the monolith, flings its arms around it, and bows its hideous head while giving out measured sounds. The narrator says he thinks he went mad at that moment. Its nature is never explained. The story leaves it as a sight that the narrator can neither forget nor fully describe, and he connects it only to the carved monolith he has been studying.",
+  "zh": "在《达贡》中，叙述者隔着深谷看见一只巨大的生物从黑色的水中升起。他把它形容为庞大、像波吕斐摩斯一样骇人，生有鳞质的手臂。它猛扑向巨石，用手臂紧紧环住，低下丑陋的头，发出有节奏的声音。叙述者说，他觉得自己就是在那一刻发了疯。故事从未解释它的本质，它只是一幅叙述者既无法忘却、也无法完整描述的景象，而叙述者只能把它与他一直研究的那座雕刻巨石联系起来。"
+ },
+ "facts": [
+  {
+   "en": "The narrator describes the creature as vast, Polyphemus-like and loathsome, darting to the monolith.",
+   "zh": "叙述者把这生物描述为庞大、像波吕斐摩斯一样骇人，并扑向巨石。",
+   "work": "dagon",
+   "quote": "Vast, Polyphemus-like, and loathsome, it darted like a stupendous monster of nightmares to the monolith"
+  },
+  {
+   "en": "The narrator says that after seeing it he thinks he went mad.",
+   "zh": "叙述者说，看到它之后，他觉得自己那时就疯了。",
+   "work": "dagon",
+   "quote": "I think I went mad then"
+  }
+ ],
+ "checked": "2026-12-11"
+}

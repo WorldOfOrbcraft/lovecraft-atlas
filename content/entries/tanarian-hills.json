@@ -1,0 +1,26 @@
+{
+ "id": "tanarian-hills",
+ "summary": {
+  "en": "The Tanarian Hills lie between the dreamer's way in and the Valley of Ooth-Nargai in 'Celephaïs', a range that must be crossed.",
+  "zh": "塔纳利亚丘陵位于《塞勒菲斯》中梦者的入口与乌斯-纳尔盖谷之间，是必须翻越的山脉。"
+ },
+ "body": {
+  "en": "The Tanarian Hills are named in 'Celephaïs' as the range that lies between the ordinary world and the Valley of Ooth-Nargai. Kuranes cannot find the way to the valley for many months, and his searching carries him over dark mountains where faint campfires burn far apart and shaggy herds wear tinkling bells. Somewhere beyond these lands there is a hideously ancient wall of stone that zigzags along the ridges and valleys, too vast to have been built by human hands. Only beyond this wall does he come to a land of gardens and cherry trees, and the way to the valley opens from there. The hills are therefore less a single scene than a barrier, a band of wild country that the dreamer has to cross before he can reach the sea.",
+  "zh": "在《塞勒菲斯》中，塔纳利亚丘陵被说成是介于寻常世界与乌斯-纳尔盖谷之间的山脉。库拉尼斯有好几个月找不到通往山谷的路，他的寻找带着他飞越黑暗的山脉，那里稀疏地燃着远处的篝火，成群的长毛牲畜颈上系着叮当作响的铃铛。在这些土地的某处，有一道古老得骇人的石墙，沿着山脊与山谷蜿蜒，大得不可能是人力所建。只有越过这道墙，他才来到一片满是花园与樱树的土地，通往山谷的路由此打开。因此，丘陵与其说是一个场景，不如说是一道屏障，是梦者在抵达大海之前必须穿越的荒野地带。"
+ },
+ "facts": [
+  {
+   "en": "The Valley of Ooth-Nargai lies beyond the Tanarian Hills.",
+   "zh": "乌斯-纳尔盖谷位于塔纳利亚丘陵之外。",
+   "work": "celephais",
+   "quote": "beyond the Tanarian Hills"
+  },
+  {
+   "en": "No one he met could tell him how to find the valley.",
+   "zh": "他遇见的人都无法告诉他如何找到这片山谷。",
+   "work": "celephais",
+   "quote": "no one whom he met could tell him how to find Ooth-Nargai, beyond the Tanarian Hills"
+  }
+ ],
+ "checked": "2026-12-11"
+}

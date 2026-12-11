@@ -1,0 +1,32 @@
+{
+ "id": "daikos",
+ "summary": {
+  "en": "Daikos is a Lomarian town whose fall to the Inutos in 'Polaris' brings the threat close to the plateau around Olathoë.",
+  "zh": "代科斯是洛玛的一座城镇，它在《北极星》中陷落于伊努托人之手，把威胁逼近了奥拉索埃周围的高原。"
+ },
+ "body": {
+  "en": "Daikos is a town of Lomar in 'Polaris'. The news of its fall reaches the plateau on the night the dreamer hears his friend Alos speak, and it is the first clear sign that the invaders have broken through the defenses at the foot of the mountains. The story presents the loss as the step that opens the way to the plateau and to the city of Olathoë. Daikos itself is not described in any detail. The reader learns only that it was taken by the Inutos, who had appeared from the unknown west some years before and had already ravaged the borders of the kingdom. Its fall is a turning point, and the dreamer's dread of the coming attack grows out of it. The town is never seen in the dream, only reported.",
+  "zh": "代科斯是《北极星》中洛玛的一座城镇。陷落的消息在梦者听到朋友阿洛斯演说的那个夜晚传到高原，这也是入侵者已经突破山麓防线的第一个明确迹象。故事把这次失陷写成打开高原与奥拉索埃城门的一步。代科斯本身没有被详细描写，读者只知道它被伊努托人攻占，而这些人几年前从未知的西方出现，早已侵扰过王国的边境。它的陷落是一个转折点，梦者对即将到来的进攻的恐惧也由此滋长。在梦中，这座城从未被亲眼看见，只被人转述。"
+ },
+ "facts": [
+  {
+   "en": "The news of Daikos's fall reaches the plateau that night.",
+   "zh": "代科斯陷落的消息当夜传到了高原。",
+   "work": "polaris",
+   "quote": "That night had the news come of"
+  },
+  {
+   "en": "The Inutos had appeared from the unknown west to ravage the kingdom.",
+   "zh": "伊努托人从未知的西方出现，侵扰王国的疆土。",
+   "work": "polaris",
+   "quote": "had appeared out of the unknown west to ravage the confines of our kingdom"
+  },
+  {
+   "en": "The Inutos had taken the fortified places at the foot of the mountains.",
+   "zh": "伊努托人已经攻下了山麓处的设防据点。",
+   "work": "polaris",
+   "quote": "Having taken the fortified places at the foot of the mountains"
+  }
+ ],
+ "checked": "2026-12-11"
+}

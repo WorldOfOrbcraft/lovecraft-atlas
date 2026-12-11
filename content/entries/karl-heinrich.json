@@ -1,0 +1,26 @@
+{
+ "id": "karl-heinrich",
+ "summary": {
+  "en": "The U-29 commander who writes the bottled record in The Temple, named as Karl Heinrich, Graf von Altberg-Ehrenstein.",
+  "zh": "《神殿》中写下瓶中记录的U-29指挥官，名为卡尔·海因里希·冯·阿尔特贝格-埃伦施泰因伯爵。"
+ },
+ "body": {
+  "en": "Karl Heinrich, Graf von Altberg-Ehrenstein, is a Lieutenant-Commander in the Imperial German Navy in The Temple, in charge of the submarine U-29. He writes a record that he seals in a bottle and entrusts to the Atlantic, hoping that its facts will reach the public. He describes himself as a Prussian of sound sense who keeps his German will, and he treats the crew's fears and the madness of his companion Klenze as weakness. He orders the crew kept in line with whippings and firearms. Near the end he prepares a diving suit to walk toward the temple, and he says he will do so calmly. The story presents his confidence as part of what the reader must doubt.",
+  "zh": "卡尔·海因里希·冯·阿尔特贝格-埃伦施泰因伯爵是《神殿》中德意志帝国海军的少校指挥官，负责潜艇U-29。他写下一份记录，装进瓶中交给大西洋，希望其中的事实能被公众知晓。他自称是头脑清醒的普鲁士人，坚守德意志的意志，把船员的恐惧和同伴克伦泽的疯狂都当作软弱。他以鞭笞与枪械维持纪律。接近结尾时，他准备好潜水服，打算走向神殿，并说自己会平静地去做。故事让读者怀疑他这份自信本身。"
+ },
+ "facts": [
+  {
+   "en": "The record names its writer as Karl Heinrich, Graf von Altberg-Ehrenstein, in charge of the U-29.",
+   "zh": "记录中写明作者是负责U-29的卡尔·海因里希·冯·阿尔特贝格-埃伦施泰因伯爵。",
+   "work": "temple",
+   "quote": "I, Karl Heinrich, Graf von Altberg-Ehrenstein,"
+  },
+  {
+   "en": "He seals his manuscript in a bottle and entrusts it to the sea.",
+   "zh": "他把手稿封入瓶中，交给大海。",
+   "work": "temple",
+   "quote": "manuscript in a bottle and entrust it to the sea"
+  }
+ ],
+ "checked": "2026-12-11"
+}

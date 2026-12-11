@@ -1,0 +1,26 @@
+{
+ "id": "henry-wilcox",
+ "summary": {
+  "en": "Henry Anthony Wilcox is the young Providence sculptor whose dreams of a sunken city and of Cthulhu begin the story.",
+  "zh": "亨利·安东尼·威尔科克斯是普罗维登斯的年轻雕塑家，他梦见沉没之城与克苏鲁，故事由此展开。"
+ },
+ "body": {
+  "en": "Henry Anthony Wilcox is a thin, dark young sculptor of excited aspect, the youngest son of an excellent family, and he has studied sculpture at the Rhode Island School of Design. He lives alone in the Fleur-de-Lys Building in Providence and calls himself psychically hypersensitive. On March 1st, 1925, he visits Professor Angell with a damp clay bas-relief that he says he made in a dream. He describes great Cyclopean cities of green stone and a voice that calls Cthulhu. On March 23rd he falls ill with a fever and is delirious until April 2nd, when he wakes and remembers nothing. The narrator later finds him sincere, and he shows a morbid statue that he cannot explain.",
+  "zh": "亨利·安东尼·威尔科克斯是一个瘦削、皮肤黝黑的年轻雕塑家，神情激动，是一个体面家庭的幼子，曾在罗得岛设计学院学习雕塑。他独自住在普罗维登斯的百合花大楼里，自称心灵异常敏感。1925年3月1日，他带着一块据说是梦中做成的湿润泥质浮雕拜访安吉尔教授。他描述了一座由绿色石头构成的巨大古城，以及一个呼唤克苏鲁的声音。3月23日他发烧病倒，直到4月2日才醒来，却记不起任何事。叙述者后来认为他是真诚的，他还展示过一尊令人不安的雕像，他自己也说不清它的来由。"
+ },
+ "facts": [
+  {
+   "en": "Wilcox visits Professor Angell with a bas-relief he says he made in a dream.",
+   "zh": "威尔科克斯带着一块他说是梦中所作的浮雕拜访安吉尔教授。",
+   "work": "cthulhu",
+   "quote": "His card bore the name of Henry Anthony Wilcox, and my uncle"
+  },
+  {
+   "en": "Wilcox lives alone in Providence at the Fleur-de-Lys Building.",
+   "zh": "威尔科克斯独自住在普罗维登斯的百合花大楼里。",
+   "work": "cthulhu",
+   "quote": "living alone at the Fleur-de-Lys Building"
+  }
+ ],
+ "checked": "2026-12-11"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "randolph-carter",
+ "summary": {
+  "en": "The dreamer and narrator of several of these stories, whose closest friend vanishes in a cemetery and who loses the key to his dreams.",
+  "zh": "几篇故事中的叙述者与梦想家，他最亲密的朋友在墓地里失踪，而他自己则失去了梦之门的钥匙。"
+ },
+ "body": {
+  "en": "Randolph Carter is the dreamer at the centre of several of these stories. In The Statement of Randolph Carter he is the narrator, for five years the closest friend of Harley Warren and a sharer of his studies of forbidden books. In an old, hollow cemetery, Carter waits by a stone aperture with a telephone while Warren goes down the steps into the crypt, and a voice on the line tells him Warren is dead.\n\nIn The Unnamable, Manton asks him to show the house with the attic window. In The Silver Key, Carter loses the key to the gate of dreams, finds a silver key and a parchment in an attic box, drives to the old family homestead near Arkham, and then disappears.",
+  "zh": "伦道夫·卡特是几篇故事的核心人物。在《伦道夫·卡特的陈述》中，他是叙述者，与哈利·沃伦做了五年最亲密的朋友，两人一同研究禁书。某夜，在一座古老而低洼的墓地里，卡特拿着电话守在石板下的洞口旁，沃伦沿着石阶走进墓穴，而电话那头的声音告诉他，沃伦已经死了。\n\n在《不可名状》中，卡特的朋友曼顿请他带自己去看那座带阁楼窗的屋子，两人谈论着那些不可名状的东西。在《银钥匙》中，卡特丢失了梦之门的钥匙，转而投入“实在”的世界，后来在阁楼的一只旧箱里找到了银钥匙与一卷羊皮纸。他驱车前往阿卡姆附近的祖宅，之后便失踪了。"
+ },
+ "facts": [
+  {
+   "en": "When Randolph Carter was thirty he lost the key to the gate of dreams.",
+   "zh": "伦道夫·卡特三十岁时丢失了梦之门的钥匙。",
+   "work": "silver-key",
+   "quote": "When Randolph Carter was thirty he lost the key to the gate of dreams"
+  },
+  {
+   "en": "Carter says he has been Warren's closest friend for five years.",
+   "zh": "卡特说，他做沃伦最亲密的朋友已经有五年了。",
+   "work": "statement",
+   "quote": "It is true that I have for five years been his closest friend"
+  },
+  {
+   "en": "Manton asks Carter to show him the house with the attic window.",
+   "zh": "曼顿请卡特带他去看那座带阁楼窗的屋子。",
+   "work": "unnamable",
+   "quote": "I'd like to see that house, Carter."
+  }
+ ],
+ "checked": "2026-12-11"
+}

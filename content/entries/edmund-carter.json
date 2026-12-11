@@ -1,0 +1,26 @@
+{
+ "id": "edmund-carter",
+ "summary": {
+  "en": "An ancestor of Randolph Carter who escaped hanging in the Salem witchcraft and placed the silver key in an oak box.",
+  "zh": "伦道夫·卡特的祖先，在塞勒姆巫案中侥幸逃过绞刑，并把银钥匙放进了一只橡木箱。"
+ },
+ "body": {
+  "en": "Edmund Carter is one of the Carter ancestors whom the grandfather names when he visits Randolph Carter in dreams. He had just escaped hanging in the Salem witchcraft, and he placed a great silver key, handed down from his ancestors, in an antique oak box. The box has a grotesque carved lid that no hand has raised for two centuries, and inside it are a key and a parchment covered with strange hieroglyphs.\n\nThe grandfather tells Randolph where to find the box in the attic. Edmund's story thus links the Salem trials to the search that carries Randolph Carter back to the hills near Arkham. The story gives no account of Edmund's later life, and it does not say what he did with the key.",
+  "zh": "埃德蒙·卡特是祖父在梦中拜访伦道夫·卡特时提到的一位家族祖先。他刚在塞勒姆巫案中侥幸逃过绞刑，随后把祖传的一把大银钥匙放进一只古老的橡木箱。箱子上刻着狰狞的图案，两个世纪来没有人打开过，里面有钥匙和一卷布满奇怪象形文字的羊皮纸。\n\n祖父告诉伦道夫，箱子藏在阁楼上。埃德蒙的故事因此把塞勒姆的审判与卡特回到阿卡姆附近山中的寻找联系起来。故事没有交代埃德蒙后来的生活，也没有说他对那把钥匙做了什么。"
+ },
+ "facts": [
+  {
+   "en": "Edmund Carter had just escaped hanging in the Salem witchcraft.",
+   "zh": "埃德蒙·卡特刚在塞勒姆巫案中侥幸逃过绞刑。",
+   "work": "silver-key",
+   "quote": "who had just escaped hanging in the"
+  },
+  {
+   "en": "Edmund placed a great silver key in an antique box.",
+   "zh": "埃德蒙把一把大银钥匙放进了一只古老的箱子。",
+   "work": "silver-key",
+   "quote": "who had placed in an antique box a great silver"
+  }
+ ],
+ "checked": "2026-12-11"
+}
