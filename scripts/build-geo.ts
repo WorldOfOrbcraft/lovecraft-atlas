@@ -1,19 +1,19 @@
 // Builds the real geography of the atlas from public-domain sources in data/raw (not committed; see
 // docs/licensing.md and scripts/fetch-geo.sh) into src/generated:
 //   newengland.bin  orbcraft.regions topology: the towns of the six New England states (US Census 1:500k county
-//                   subdivisions, 2024) and the counties and states dissolved from them, so all three levels share
+//                   subdivisions, 2024, read with orbcraft's /data/shapefile) and the counties and states dissolved from them, so all three levels share
 //                   one set of arcs; with levels of detail (rankRegionTopology). Measured data.
 //   context.bin     orbcraft.records/v1: neighbouring states and provinces, lakes and rivers of the region
 //                   (Natural Earth 1:10m) and the world's land (Natural Earth 1:50m) for the globe. Measured data.
 // The sources are read, never modified; simplification is display-only and happens on copies.
 import { gzipSync } from 'node:zlib'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import type { FeatureCollection, Geometry, MultiPolygon, Polygon, Position } from 'geojson'
 import {
   buildRegionTopology, checkRegionTopology, interiorPoint, type RecordGeometry, dissolveTopologyLayer, encodeRecords, encodeRegionTopology,
   rankRegionTopology, topologyStats, type Region, type RegionLayer,
 } from '@dajiaohuang/orbcraft/content'
-import { readShapefile } from './lib/shp'
+import { readShapefile } from '@dajiaohuang/orbcraft/data/shapefile'
 
 const RAW = 'data/raw'
 const OUT = 'src/generated'
@@ -57,15 +57,19 @@ for (const f of ne2.features) {
 // Towns: every county subdivision with land. "County subdivisions not defined" (open water) are left out.
 const towns: Region[] = []
 for (const fips of Object.keys(STATES)) {
-  for (const record of await readShapefile(`${RAW}/census/cb_2024_${fips}_cousub_500k`)) {
-    const p = record.properties
+  // The Census files are geographic (NAD83 degrees), read as stored; rings come out RFC 7946 (exteriors anticlockwise).
+  const base = `${RAW}/census/cb_2024_${fips}_cousub_500k`
+  const file = readShapefile({ shp: readFileSync(`${base}.shp`), dbf: readFileSync(`${base}.dbf`), cpg: readFileSync(`${base}.cpg`, 'utf8'), prj: readFileSync(`${base}.prj`, 'utf8') }, { values: 'text' })
+  if (file.projection?.kind !== 'geographic' || file.orphanHoles) throw Error(`${base}: ${file.projection?.kind} coordinates, ${file.orphanHoles} orphan holes`)
+  for (const record of file.features) {
+    const p = record.properties as Record<string, string>
     if (!record.geometry || p.COUSUBFP === '00000' || Number(p.ALAND) === 0) continue
     towns.push({
       id: `t${p.GEOID}`,
       name: { en: p.NAME! },
       parent: `c${p.STATEFP}${p.COUNTYFP}`,
       kind: 'land',
-      geometry: roundGeometry(record.geometry),
+      geometry: roundGeometry(record.geometry as Polygon | MultiPolygon),
       attributes: { level: 'town', lsad: p.NAMELSAD!, county: p.NAMELSADCO!, state: p.STUSPS! },
     })
   }
