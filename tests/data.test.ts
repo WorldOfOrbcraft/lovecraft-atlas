@@ -2,6 +2,7 @@
 // languages, and the three natures of statement stay apart.
 import { describe, expect, test } from 'bun:test'
 import { gunzipSync } from 'node:zlib'
+import { registry } from '../scripts/lib/profile'
 import { readFileSync } from 'node:fs'
 import { checkRegionTopology, createTimeIndex, decodeRecordLayers, decodeRecords, decodeRegionTopology, searchContent, topologyToLayers, validateContentPack, parseContentPack, type SearchIndex } from '@dajiaohuang/orbcraft/content'
 
@@ -55,6 +56,16 @@ describe('content', () => {
     expect(validateContentPack(pack)).toEqual([])
     const natures = new Set(pack.claims.map(c => c.nature))
     expect([...natures].sort()).toEqual(['editorial', 'illustrative', 'scientific'])
+  })
+  test('the pack validates with the model profile and the site vocabulary, and every position says how it was placed', () => {
+    const pack = parseContentPack(readFileSync('public/data/lovecraft-atlas.pack.json', 'utf8'))
+    expect(validateContentPack(pack, { registry })).toEqual([])
+    const basisOf: Record<string, string> = { stated: 'stated', derived: 'inferred', assumed: 'schematic' }
+    for (const entity of pack.entities ?? []) for (const place of entity.places ?? []) {
+      const layer = entity.attributes?.layer, basis = String(entity.attributes?.basis)
+      expect(place.placement?.basis).toBe(layer === 'real' ? 'measured' : basisOf[basis])
+      if (entity.attributes?.plane === 'dream') expect(place.placement?.basis).not.toBe('measured')
+    }
   })
   test('search finds places in English and Chinese', () => {
     const search = JSON.parse(readFileSync('src/generated/search.json', 'utf8')) as SearchIndex
