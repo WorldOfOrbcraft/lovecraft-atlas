@@ -1,0 +1,32 @@
+{
+ "id": "meadow-hill",
+ "summary": {
+  "en": "A hill near Arkham, beyond which stood the deserted Chapman farmhouse where West first worked on the dead.",
+  "zh": "阿卡姆附近的一座山，山那边是废弃的查普曼农舍，韦斯特在那里第一次对死者进行实验。"
+ },
+ "body": {
+  "en": "Meadow Hill is a hill near Arkham. In Herbert West—Reanimator, the deserted Chapman farmhouse stands beyond it, and the narrator and West set out for it with their first body, taken from the potter's field. They fit up its ground floor as an operating room and a laboratory, with dark curtains to hide their midnight work. The first experiment ends in a scream, and the house is later found burned to ashes.\n\nIn The Unnamable, Meadow Hill is where a post-rider once saw an old man chasing a nameless thing before dawn. The story's narrator is later found after an attack in a lonely field beyond the hill, a mile from the old burying ground, where an ancient slaughterhouse is reputed to have stood.",
+  "zh": "草甸山位于阿卡姆附近。在《赫伯特·韦斯特——尸体复活者》中，废弃的查普曼农舍坐落在山的另一侧，叙述者和韦斯特带着他们从穷人墓地挖出的第一具尸体前往那里。他们把农舍的一楼改成手术室和实验室，窗上挂着暗色的帘子，掩盖午夜的工作。第一次实验以一声尖叫告终，农舍后来被发现烧成了灰烬。\n\n在《不可名状》中，一个驿差曾在黎明前看见一个老人，正追赶着一个无名的怪物，地点就在草甸山上。故事的叙述者后来在山外一片荒僻的田地里被人发现，那里离老墓地有一英里，据说曾经是一座古老的屠宰场。"
+ },
+ "facts": [
+  {
+   "en": "West and the narrator set out for the old Chapman place with their first body.",
+   "zh": "韦斯特和叙述者带着第一具尸体，前往草甸山那边的旧查普曼农舍。",
+   "work": "herbert-west",
+   "quote": "set out for the old Chapman place beyond Meadow Hill"
+  },
+  {
+   "en": "The deserted Chapman farmhouse lies beyond Meadow Hill.",
+   "zh": "废弃的查普曼农舍位于草甸山那一侧。",
+   "work": "herbert-west",
+   "quote": "the deserted Chapman farmhouse beyond Meadow Hill"
+  },
+  {
+   "en": "The narrator of The Unnamable is found in a lonely field beyond Meadow Hill after the attack.",
+   "zh": "《不可名状》的叙述者在袭击之后，被人发现于草甸山外的一片荒野。",
+   "work": "unnamable",
+   "quote": "a lonely field beyond Meadow Hill"
+  }
+ ],
+ "checked": "2026-12-11"
+}

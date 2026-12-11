@@ -1,0 +1,32 @@
+{
+ "id": "the-colour",
+ "summary": {
+  "en": "The unnamable colour from beyond the stars, which seeps out of a meteorite and drains everything living around the Gardner farm.",
+  "zh": "来自星际之外的难以名状的颜色，从陨石中渗出，吸干了加德纳农场周围的一切生命。"
+ },
+ "body": {
+  "en": "The colour out of space is the name the narrator gives to the thing that comes from the fallen meteorite. It is not a colour of earth, and the narrator suspects that it is a gas obeying laws not of our cosmos. It burns and sucks life from plants, animals and people, and it grows stronger as it feeds. It hides in the well, glows at night, and makes the trees move when there is no wind.\n\nWhen it is finally let out, it rises from the well in a pouring beam and shoots up into the sky, taking the farm with it in a cataclysm of sparks. The narrator says only that it came from realms beyond nature, a frightful messenger from unformed regions of infinity.",
+  "zh": "“星之彩”是叙述者给从陨石中跑出的那个东西起的名字。它不是地球上的颜色。叙述者怀疑它是一种气体，遵循的是不属于我们宇宙的法则。它燃烧，吮吸植物、牲畜与人的生命，越吸取就越强大。它藏在井里，夜里发光，没有风的时候也能让树木摇动。\n\n最后它终于被放了出来，从井中以一道倾泻的光柱升起，穿过云层里一个圆形的孔洞射向天空，把整座农场连同火花一起卷走，场面如同一场灾难。叙述者说不清它究竟是什么，只说它来自自然之外的领域，是来自无形无象的无限区域的可怕使者。"
+ },
+ "facts": [
+  {
+   "en": "It was just a colour, not any colour of our earth or heavens.",
+   "zh": "它只是一种颜色，却不是地球或天空中的任何一种颜色。",
+   "work": "colour",
+   "quote": "It was just a colour"
+  },
+  {
+   "en": "The narrator says this was no fruit of such worlds and suns as astronomers observe.",
+   "zh": "叙述者说，这并不是天文学家所观测到的那些世界与太阳所结的果实。",
+   "work": "colour",
+   "quote": "This was no fruit of such worlds and suns as"
+  },
+  {
+   "en": "The colour is a frightful messenger from unformed realms of infinity.",
+   "zh": "这颜色是来自无形无象的无限领域的可怕使者。",
+   "work": "colour",
+   "quote": "a frightful messenger from unformed realms of infinity"
+  }
+ ],
+ "checked": "2026-12-11"
+}

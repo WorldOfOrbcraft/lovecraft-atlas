@@ -1,0 +1,32 @@
+{
+ "id": "herbert-west",
+ "summary": {
+  "en": "A medical student obsessed with reviving the dead, whose experiments end in a tomb beneath Boston.",
+  "zh": "一名醉心于让死者复生的医学生，他的实验最终在波士顿的一座墓穴中收场。"
+ },
+ "body": {
+  "en": "Herbert West is the young medical student at the heart of Herbert West—Reanimator. He is a small, slender, spectacled youth whose theories about reviving the dead are widely ridiculed by the faculty. At the Miskatonic medical school he clashes with the dean, and he takes bodies from the potter's field to the deserted Chapman farmhouse, where the experiments end in a scream and a fire.\n\nDuring the typhoid plague he has a body smuggled into the dissecting-room, and it opens its eyes in horror before collapsing again. In Boston he builds a sub-cellar laboratory beneath a house overlooking an old burying ground. When strange men deliver a box, West is torn apart by a horde that comes out of the wall.",
+  "zh": "赫伯特·韦斯特是《赫伯特·韦斯特——尸体复活者》的核心人物，一个身材瘦小、戴眼镜的年轻人，有着金色的头发和淡蓝色的眼睛。他关于让死者复生的理论被教员们普遍嘲笑。在米斯卡托尼克大学医学院，他与院长发生冲突，随后从穷人墓地挖出尸体，带到废弃的查普曼农舍，实验以一声尖叫和一场大火收场。\n\n伤寒流行时，他偷偷把尸体送进解剖室，尸体睁开眼睛，露出惊恐的神情，又倒了下去。后来他与叙述者在博尔顿开业，并在地下室里继续实验。到了波士顿，他找到一座俯瞰古老墓地的房子，在地下修了一间秘密实验室。一天，几个陌生人送来一只箱子，韦斯特被从墙后涌出的一群怪物撕成碎片，头颅也被带走了。"
+ },
+ "facts": [
+  {
+   "en": "West is a small, slender, spectacled youth with delicate features.",
+   "zh": "韦斯特是一个身材瘦小、戴眼镜的年轻人，五官精致。",
+   "work": "herbert-west",
+   "quote": "West was then a small, slender, spectacled youth with delicate features"
+  },
+  {
+   "en": "West's views are widely ridiculed by the faculty and his fellow-students.",
+   "zh": "韦斯特的观点被教员和同学们普遍嘲笑。",
+   "work": "herbert-west",
+   "quote": "which were widely ridiculed by the faculty and his fellow-students"
+  },
+  {
+   "en": "The narrator calls West a calm, blond, blue-eyed scientific automaton in most respects.",
+   "zh": "叙述者说，韦斯特大体上是一台冷静、金发、蓝眼的科学机器。",
+   "work": "herbert-west",
+   "quote": "a calm, blond, blue-eyed scientific automaton in most respects"
+  }
+ ],
+ "checked": "2026-12-11"
+}

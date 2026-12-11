@@ -1,0 +1,26 @@
+{
+ "id": "narath",
+ "summary": {
+  "en": "Narath is the dream city of a hundred carven gates and chalcedony domes, which Randolph Carter dimly remembers in 'The Silver Key'.",
+  "zh": "纳拉斯是一座有一百道雕花城门与玉髓穹顶的梦之城，伦道夫·卡特在《银钥匙》中对它只有模糊的记忆。"
+ },
+ "body": {
+  "en": "Narath is a city in 'The Silver Key' with a hundred carven gates and domes of chalcedony. Randolph Carter dimly remembers it from his dreams, and the story sets its beauty against the ugly realities of the modern world. Carter's teachers told him that the animal pain of a stuck pig or a dyspeptic plowman mattered more than the peerless beauty of Narath, and he came to accept their view for a while. The city is therefore a measure of what he has been persuaded to give up. Narath is never visited in the story. It exists only as a half-remembered picture that keeps coming back to Carter in his sleep, a sign that the dream has not entirely left him.",
+  "zh": "纳拉斯是《银钥匙》中的一座城市，有一百道雕花城门与玉髓穹顶。伦道夫·卡特在梦中对它只有模糊的记忆，故事把它的美与现代世界的丑陋现实放在一起对照。卡特的老师们告诉他，一头被卡住的猪或消化不良的农夫的肉体痛苦，比纳拉斯无与伦比的美更加重要，他一度接受了这种看法。因此，纳拉斯成了衡量他被说服放弃了什么的尺度。故事中，纳拉斯从未被造访，它只是一幅半记得的图景，在他睡梦中一次次回来，说明梦并没有完全离开他。"
+ },
+ "facts": [
+  {
+   "en": "Narath has a hundred carven gates and domes of chalcedony.",
+   "zh": "纳拉斯有一百道雕花城门与玉髓穹顶。",
+   "work": "silver-key",
+   "quote": "hundred carven gates and domes of chalcedony"
+  },
+  {
+   "en": "Carter had been told that Narath's beauty counts for less than common pain.",
+   "zh": "卡特曾被告知，纳拉斯的美远不及常见的痛苦重要。",
+   "work": "silver-key",
+   "quote": "the peerless beauty of Narath"
+  }
+ ],
+ "checked": "2026-12-11"
+}

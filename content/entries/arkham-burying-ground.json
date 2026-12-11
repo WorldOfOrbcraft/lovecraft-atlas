@@ -1,0 +1,26 @@
+{
+ "id": "arkham-burying-ground",
+ "summary": {
+  "en": "The old burying ground in Arkham, where two friends sit on a dilapidated tomb in The Unnamable.",
+  "zh": "阿卡姆的老墓地，两位朋友在《不可名状》中坐在一座残破的墓上。"
+ },
+ "body": {
+  "en": "The old burying ground stands in Arkham. In The Unnamable it is where the narrator and his friend Joel Manton sit on a dilapidated seventeenth-century tomb on an autumn afternoon. In the centre, a giant willow has nearly engulfed an ancient, illegible slab, and the narrator jokes that its roots must draw strange nourishment from the charnel earth.\n\nManton replies that no one has been buried there for over a century, and he treats the narrator's talk of the unnamable as a childish habit. The argument runs on into the dusk, and the tomb becomes the place where the narrator tells of his ancestral diary and of a childless old man buried in 1710 in the crypt behind his house.",
+  "zh": "老墓地位于阿卡姆。在《不可名状》中，叙述者与朋友乔尔·曼顿在一个秋日的傍晚坐在一座残破的十七世纪的墓上。墓地中央，一棵巨大的柳树几乎吞没了一块古老而字迹模糊的石碑，叙述者开玩笑说，那些根须一定从这片埋骨的土里吸取了奇异的养分。\n\n曼顿回答说，那里一个多世纪没有人下葬了，还把叙述者谈论“不可名状”的习惯当成幼稚的毛病。两人在墓上争论，暮色渐浓。叙述者接着讲起家族的一本日记，以及一位无子的老人。这位老人于1710年被葬进屋后的墓穴，墓地就在一块空白石板的旁边。墓园既是故事的背景，也是这场争论的起点。"
+ },
+ "facts": [
+  {
+   "en": "The narrator and Manton sit on a dilapidated tomb at the burying ground in Arkham.",
+   "zh": "叙述者与曼顿坐在阿卡姆墓地的一座残破墓上。",
+   "work": "unnamable",
+   "quote": "We were sitting on a dilapidated"
+  },
+  {
+   "en": "A giant willow in the centre of the cemetery has nearly engulfed an ancient, illegible slab.",
+   "zh": "墓地中央的一棵巨大柳树几乎吞没了一块古老而字迹模糊的石碑。",
+   "work": "unnamable",
+   "quote": "the giant willow in the center of"
+  }
+ ],
+ "checked": "2026-12-11"
+}

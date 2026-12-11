@@ -1,0 +1,26 @@
+{
+ "id": "dunedin",
+ "summary": {
+  "en": "Dunedin is a New Zealand city whose cable reports describe the yacht Alert as having a bad reputation on its waterfront.",
+  "zh": "达尼丁是新西兰的城市，那里的电报称“警戒号”在港口声名狼藉。"
+ },
+ "body": {
+  "en": "Dunedin is a city in New Zealand, and the story links it to the steam yacht Alert. The Sydney newspaper item says that cable advices from Dunedin describe the Alert as a known island trader with an evil reputation along the waterfront. Its owners are a curious group of mixed-blood men whose frequent meetings and night trips to the woods draw attention. The yacht sets sail in haste just after the storm and earth tremors of March 1st. When the narrator goes to Dunedin in person, he finds little known about the cult-members who had lingered in the old sea taverns. There is talk of an inland trip, with faint drumming and red flame on the distant hills. Dunedin is the story's sea-side trace of the cult.",
+  "zh": "达尼丁是新西兰的一座城市，故事把它与蒸汽游艇“警戒号”联系在一起。悉尼报纸的报道称，达尼丁传来的电报将这艘船描述为一艘臭名昭著的岛屿贸易船，在码头上声誉很坏。船主是一群神秘的混血者，他们频繁聚会，夜里还常去林中，引起了注意。3月1日暴风雨与地震之后，这艘船匆忙出海。叙述者亲自到达尼丁时，发现人们对那些在老海港酒馆里逗留的教团成员知之甚少。有人提到他们曾经去内陆，远处的山上传来微弱的鼓声和红色火光。达尼丁是故事中教团留在海边的踪迹。"
+ },
+ "facts": [
+  {
+   "en": "The narrator goes to Dunedin and finds little known about the cult-members there.",
+   "zh": "叙述者来到达尼丁，发现当地人对教团成员知之甚少。",
+   "work": "cthulhu",
+   "quote": "I was in Dunedin; where, however, I found that little was known of"
+  },
+  {
+   "en": "Cable reports from Dunedin describe the Alert as a known island trader.",
+   "zh": "达尼丁传来的电报把“警戒号”描述为一艘有名的岛屿贸易船。",
+   "work": "cthulhu",
+   "quote": "Cable advices from Dunedin report that the"
+  }
+ ],
+ "checked": "2026-12-11"
+}

@@ -1,0 +1,2113 @@
+{
+ "_about": "Places of the stories (1930 and earlier). plane: earth (lon, lat in degrees, east and north positive) or dream (x, y in plane units of the site's Dreamlands sheet). layer: real (a real place; coordinates from Natural Earth, the US Census town polygon named in 'census', or stated as approximate) or fictional. basis: stated (the text gives the position), derived (reasoned from the text's directions, see note), assumed (the site's own choice where the text gives little), unplaced (not drawn). Quotes are short evidence from the work named.",
+ "places": [
+  {
+   "id": "arkham",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "town",
+   "rank": 1,
+   "name": {
+    "en": "Arkham",
+    "zh": "阿卡姆"
+   },
+   "point": [
+    -70.985,
+    42.598
+   ],
+   "basis": "derived",
+   "works": [
+    "picture",
+    "herbert-west",
+    "unnamable",
+    "festival",
+    "colour",
+    "silver-key",
+    "dunwich"
+   ],
+   "evidence": [
+    {
+     "work": "silver-key",
+     "quote": "he thought of the hills to the north where haunted Arkham and the rushing Miskatonic and the lonely rustic homestead of his people lay"
+    },
+    {
+     "work": "colour",
+     "quote": "West of Arkham the hills rise wild"
+    },
+    {
+     "work": "unnamable",
+     "quote": "at the old burying ground in Arkham"
+    }
+   ],
+   "note": {
+    "en": "Carter, living in Boston, thinks of Arkham as lying in the hills to the north; the Miskatonic runs through it; wild hills rise to the west; from the Carter homestead near it the spires of Kingsport and the sea are on the horizon. The site therefore puts Arkham inland in Essex County, on its own Miskatonic, some ten miles from the coast. The exact spot is the site's choice.",
+    "zh": "卡特住在波士顿，想到阿卡姆在“北边的群山中”；米斯卡托尼克河穿城而过；城西群山险峻；从城附近的卡特老宅可以望见地平线上金斯波特的尖塔和更远的海。本站据此把阿卡姆放在埃塞克斯县内陆、距海岸约十英里、自有的米斯卡托尼克河畔。具体位置为本站所定。"
+   }
+  },
+  {
+   "id": "miskatonic-university",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "institution",
+   "rank": 2,
+   "name": {
+    "en": "Miskatonic University",
+    "zh": "米斯卡托尼克大学"
+   },
+   "point": [
+    -70.979,
+    42.603
+   ],
+   "basis": "assumed",
+   "works": [
+    "herbert-west",
+    "festival",
+    "colour",
+    "dunwich"
+   ],
+   "evidence": [
+    {
+     "work": "herbert-west",
+     "quote": "the Miskatonic University Medical School in Arkham"
+    },
+    {
+     "work": "dunwich",
+     "quote": "the Library of Miskatonic University at Arkham"
+    }
+   ],
+   "note": {
+    "en": "In Arkham (stated); where in the town is the site's choice.",
+    "zh": "位于阿卡姆（原文明言）；在城中的具体位置为本站所定。"
+   }
+  },
+  {
+   "id": "arkham-burying-ground",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "site",
+   "rank": 4,
+   "name": {
+    "en": "Old burying ground, Arkham",
+    "zh": "阿卡姆老墓地"
+   },
+   "point": [
+    -70.991,
+    42.595
+   ],
+   "basis": "assumed",
+   "works": [
+    "unnamable"
+   ],
+   "evidence": [
+    {
+     "work": "unnamable",
+     "quote": "We were sitting on a dilapidated seventeenth-century tomb in the late afternoon of an autumn day at the old burying ground in Arkham"
+    }
+   ],
+   "note": {
+    "en": "In Arkham (stated); the spot is the site's choice.",
+    "zh": "位于阿卡姆（原文明言）；具体位置为本站所定。"
+   }
+  },
+  {
+   "id": "st-marys-hospital",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "institution",
+   "rank": 4,
+   "name": {
+    "en": "St. Mary's Hospital, Arkham",
+    "zh": "阿卡姆圣玛丽医院"
+   },
+   "point": [
+    -70.975,
+    42.596
+   ],
+   "basis": "assumed",
+   "works": [
+    "festival"
+   ],
+   "evidence": [
+    {
+     "work": "festival",
+     "quote": "Mary's Hospital in Arkham, where I could have better care"
+    }
+   ],
+   "note": {
+    "en": "In Arkham (stated); the spot is the site's choice.",
+    "zh": "位于阿卡姆（原文明言）；具体位置为本站所定。"
+   }
+  },
+  {
+   "id": "meadow-hill",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "hill",
+   "rank": 4,
+   "name": {
+    "en": "Meadow Hill and the Chapman farmhouse",
+    "zh": "草甸山与查普曼农舍"
+   },
+   "point": [
+    -71.012,
+    42.611
+   ],
+   "basis": "assumed",
+   "works": [
+    "herbert-west"
+   ],
+   "evidence": [
+    {
+     "work": "herbert-west",
+     "quote": "the deserted Chapman farmhouse beyond Meadow Hill"
+    }
+   ],
+   "note": {
+    "en": "Near Arkham, where West and the narrator worked as students; the text gives no direction. The site's choice.",
+    "zh": "在阿卡姆附近，韦斯特与叙述者学生时代的实验处；原文未给方向，位置为本站所定。"
+   }
+  },
+  {
+   "id": "christchurch-cemetery",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "site",
+   "rank": 4,
+   "name": {
+    "en": "Christchurch Cemetery",
+    "zh": "基督堂公墓"
+   },
+   "point": [
+    -70.969,
+    42.607
+   ],
+   "basis": "assumed",
+   "works": [
+    "herbert-west"
+   ],
+   "evidence": [
+    {
+     "work": "herbert-west",
+     "quote": "the relative merits of Christchurch Cemetery and the potter's field"
+    }
+   ],
+   "note": {
+    "en": "A cemetery of Arkham in the story; its place in the town is the site's choice.",
+    "zh": "故事中阿卡姆的一处公墓；在城中的位置为本站所定。"
+   }
+  },
+  {
+   "id": "carter-homestead",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "site",
+   "rank": 3,
+   "name": {
+    "en": "Carter homestead",
+    "zh": "卡特家老宅"
+   },
+   "point": [
+    -70.9,
+    42.633
+   ],
+   "basis": "derived",
+   "works": [
+    "silver-key"
+   ],
+   "evidence": [
+    {
+     "work": "silver-key",
+     "quote": "the old white house still looked proudly across the road at the breathlessly lovely panorama of rocky slope and verdant valley, with the distant spires of Kingsport on the horizon"
+    },
+    {
+     "work": "silver-key",
+     "quote": "spied the old Congregational steeple on Central Hill in Kingsport"
+    }
+   ],
+   "note": {
+    "en": "In the hills near Arkham, above the Miskatonic, with Kingsport and the sea on the horizon: the site puts it on high ground between Arkham and Kingsport.",
+    "zh": "在阿卡姆附近、米斯卡托尼克河上方的山中，地平线上可见金斯波特与海：本站把它放在阿卡姆与金斯波特之间的高地。"
+   }
+  },
+  {
+   "id": "kingsport",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "town",
+   "rank": 1,
+   "name": {
+    "en": "Kingsport",
+    "zh": "金斯波特"
+   },
+   "point": [
+    -70.79,
+    42.574
+   ],
+   "basis": "derived",
+   "works": [
+    "terrible-old-man",
+    "festival",
+    "silver-key"
+   ],
+   "evidence": [
+    {
+     "work": "festival",
+     "quote": "I saw Kingsport outspread frostily in the gloaming; snowy Kingsport with its ancient vanes and steeples, ridgepoles and chimneypots, wharves and small bridges"
+    },
+    {
+     "work": "festival",
+     "quote": "found half-frozen in Kingsport Harbor at dawn"
+    }
+   ],
+   "note": {
+    "en": "A very old sea town with a harbour (stated), seen from the hills by Arkham with the sea beyond it (Silver Key). The site puts it on the Essex County shore east of Arkham.",
+    "zh": "一座古老的海港小城（原文明言），从阿卡姆附近的山上望去，城外即是大海（《银钥匙》）。本站把它放在阿卡姆以东的埃塞克斯县海岸。"
+   }
+  },
+  {
+   "id": "central-hill",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "hill",
+   "rank": 4,
+   "name": {
+    "en": "Central Hill, Kingsport",
+    "zh": "金斯波特中央山"
+   },
+   "point": [
+    -70.793,
+    42.576
+   ],
+   "basis": "assumed",
+   "works": [
+    "festival",
+    "silver-key"
+   ],
+   "evidence": [
+    {
+     "work": "silver-key",
+     "quote": "the old Congregational steeple on Central Hill in Kingsport"
+    },
+    {
+     "work": "festival",
+     "quote": "dizzy church-crowned central peak that time durst not touch"
+    }
+   ],
+   "note": {
+    "en": "The church-crowned hill at the heart of Kingsport; drawn at the town's centre.",
+    "zh": "金斯波特中心、顶上有教堂的山丘；画在城中心。"
+   }
+  },
+  {
+   "id": "miskatonic",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "river",
+   "rank": 2,
+   "name": {
+    "en": "Miskatonic River",
+    "zh": "米斯卡托尼克河"
+   },
+   "point": [
+    -71.6,
+    42.66
+   ],
+   "basis": "assumed",
+   "works": [
+    "dunwich",
+    "silver-key",
+    "colour",
+    "picture"
+   ],
+   "evidence": [
+    {
+     "work": "dunwich",
+     "quote": "The thin, shining line of the Miskatonic's upper reaches"
+    },
+    {
+     "work": "silver-key",
+     "quote": "the crystal windings of the Miskatonic, crossed here and there by rustic bridges of wood or stone"
+    },
+    {
+     "work": "picture",
+     "quote": "amongst the people of the Miskatonic Valley"
+    }
+   ],
+   "note": {
+    "en": "Its upper reaches are seen from the Dunwich country in north central Massachusetts, and it runs by Arkham. That it flows east from the one to the other and out to sea near Kingsport is the site's reading; the line drawn is illustrative.",
+    "zh": "从马萨诸塞州中北部的敦威治一带可以望见它的上游，它又流经阿卡姆。认为它由前者向东流到后者、再在金斯波特附近入海，是本站的解读；所画河道为示意。"
+   }
+  },
+  {
+   "id": "blasted-heath",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "site",
+   "rank": 2,
+   "name": {
+    "en": "The blasted heath",
+    "zh": "焦枯荒原"
+   },
+   "point": [
+    -71.12,
+    42.63
+   ],
+   "basis": "derived",
+   "works": [
+    "colour"
+   ],
+   "evidence": [
+    {
+     "work": "colour",
+     "quote": "West of Arkham the hills rise wild"
+    },
+    {
+     "work": "colour",
+     "quote": "the blasted heath will slumber far below blue waters"
+    }
+   ],
+   "note": {
+    "en": "In the wild hills west of Arkham, in country to be flooded for a new reservoir. The distance is not given; the site puts it about eight miles west of its Arkham.",
+    "zh": "在阿卡姆以西的荒山中，那片地方将被新水库淹没。原文未给距离；本站把它放在阿卡姆以西约八英里。"
+   }
+  },
+  {
+   "id": "gardner-farm",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "site",
+   "rank": 4,
+   "name": {
+    "en": "Nahum Gardner's farm",
+    "zh": "纳胡姆·加德纳农场"
+   },
+   "point": [
+    -71.127,
+    42.627
+   ],
+   "basis": "derived",
+   "works": [
+    "colour"
+   ],
+   "evidence": [
+    {
+     "work": "colour",
+     "quote": "the yawning black maw of an abandoned well"
+    }
+   ],
+   "note": {
+    "en": "The farm whose ruin is the blasted heath; drawn at its heart.",
+    "zh": "焦枯荒原就是这座农场的废墟；画在荒原中心。"
+   }
+  },
+  {
+   "id": "dunwich",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "town",
+   "rank": 1,
+   "name": {
+    "en": "Dunwich",
+    "zh": "敦威治"
+   },
+   "point": [
+    -72.36,
+    42.6
+   ],
+   "basis": "derived",
+   "works": [
+    "dunwich"
+   ],
+   "evidence": [
+    {
+     "work": "dunwich",
+     "quote": "When a traveler in north central Massachusetts takes the wrong fork at the junction of the Aylesbury pike just beyond Dean's Corners he comes upon a lonely and curious country."
+    },
+    {
+     "work": "dunwich",
+     "quote": "a small village huddled between the stream and the vertical slope of Round Mountain"
+    }
+   ],
+   "note": {
+    "en": "North central Massachusetts is stated. Within it, the site puts the village in the hills of the upper Miskatonic as it draws that river; the spot is its own choice and identifies no real town.",
+    "zh": "“马萨诸塞州中北部”为原文明言。在此范围内，本站把村子放在其所画米斯卡托尼克河上游的山中；具体位置为本站所定，并不指认任何真实城镇。"
+   }
+  },
+  {
+   "id": "sentinel-hill",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "hill",
+   "rank": 3,
+   "name": {
+    "en": "Sentinel Hill",
+    "zh": "哨兵山"
+   },
+   "point": [
+    -72.385,
+    42.612
+   ],
+   "basis": "assumed",
+   "works": [
+    "dunwich"
+   ],
+   "evidence": [
+    {
+     "work": "dunwich",
+     "quote": "the sizable table-like rock on Sentinel Hill"
+    }
+   ],
+   "note": {
+    "en": "A hill of the Dunwich country with a table-like rock on its top; its bearing from the village is the site's choice.",
+    "zh": "敦威治一带的山，山顶有一块桌状巨石；相对村子的方位为本站所定。"
+   }
+  },
+  {
+   "id": "round-mountain",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "hill",
+   "rank": 4,
+   "name": {
+    "en": "Round Mountain",
+    "zh": "圆山"
+   },
+   "point": [
+    -72.35,
+    42.606
+   ],
+   "basis": "derived",
+   "works": [
+    "dunwich"
+   ],
+   "evidence": [
+    {
+     "work": "dunwich",
+     "quote": "the vertical slope of Round Mountain"
+    }
+   ],
+   "note": {
+    "en": "Rises steeply behind Dunwich village (stated); drawn beside it.",
+    "zh": "在敦威治村后陡然升起（原文明言）；画在村旁。"
+   }
+  },
+  {
+   "id": "whateley-farm",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "site",
+   "rank": 4,
+   "name": {
+    "en": "Whateley farmhouse",
+    "zh": "惠特利农舍"
+   },
+   "point": [
+    -72.405,
+    42.597
+   ],
+   "basis": "derived",
+   "works": [
+    "dunwich"
+   ],
+   "evidence": [
+    {
+     "work": "dunwich",
+     "quote": "farmhouse set against a hillside four miles from the village"
+    }
+   ],
+   "note": {
+    "en": "Four miles from the village (stated); the direction is the site's choice.",
+    "zh": "距村子四英里（原文明言）；方向为本站所定。"
+   }
+  },
+  {
+   "id": "aylesbury",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "town",
+   "rank": 3,
+   "name": {
+    "en": "Aylesbury",
+    "zh": "艾尔斯伯里"
+   },
+   "point": [
+    -72.3,
+    42.51
+   ],
+   "basis": "assumed",
+   "works": [
+    "dunwich"
+   ],
+   "evidence": [
+    {
+     "work": "dunwich",
+     "quote": "On Lammas Night, 1924, Dr. Houghton of Aylesbury was hastily summoned"
+    }
+   ],
+   "note": {
+    "en": "The nearest town of some size, on the pike by which one leaves the main road for Dunwich. The site puts it south of Dunwich.",
+    "zh": "离敦威治最近的像样城镇，人们从它所在的大路岔进敦威治。本站把它放在敦威治以南。"
+   }
+  },
+  {
+   "id": "deans-corners",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "site",
+   "rank": 4,
+   "name": {
+    "en": "Dean's Corners",
+    "zh": "迪恩街角"
+   },
+   "point": [
+    -72.31,
+    42.535
+   ],
+   "basis": "assumed",
+   "works": [
+    "dunwich"
+   ],
+   "evidence": [
+    {
+     "work": "dunwich",
+     "quote": "the junction of the Aylesbury pike just beyond Dean's Corners"
+    }
+   ],
+   "note": {
+    "en": "A crossroads on the Aylesbury pike before the turning to Dunwich; placed on the way between the two.",
+    "zh": "艾尔斯伯里大路上、通往敦威治岔口前的路口；放在两地之间。"
+   }
+  },
+  {
+   "id": "innsmouth-celephais",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "town",
+   "rank": 3,
+   "name": {
+    "en": "Innsmouth (of Celephaïs)",
+    "zh": "印斯茅斯（《塞勒菲斯》中的）"
+   },
+   "basis": "unplaced",
+   "works": [
+    "celephais"
+   ],
+   "evidence": [
+    {
+     "work": "celephais",
+     "quote": "below the cliffs at Innsmouth the channel tides played mockingly with the body of a tramp"
+    }
+   ],
+   "note": {
+    "en": "In Celephaïs (1922) Innsmouth is a half-deserted English village on cliffs above the Channel, near Trevor Towers. The text does not say where on the coast, so it is not drawn. The better-known Massachusetts Innsmouth comes from a work of 1936 that this site does not use.",
+    "zh": "在《塞勒菲斯》（1922）中，印斯茅斯是英格兰海峡岸边悬崖上一个半荒废的村子，靠近特雷弗塔楼。原文未说在海岸何处，故不画出。更有名的马萨诸塞州印斯茅斯出自 1936 年的作品，本站不采用。"
+   }
+  },
+  {
+   "id": "boston",
+   "plane": "earth",
+   "layer": "real",
+   "type": "city",
+   "rank": 1,
+   "name": {
+    "en": "Boston",
+    "zh": "波士顿"
+   },
+   "point": [
+    -71.072,
+    42.3319
+   ],
+   "basis": "stated",
+   "source": "Natural Earth populated places",
+   "works": [
+    "silver-key",
+    "pickman",
+    "cthulhu",
+    "colour",
+    "herbert-west"
+   ],
+   "evidence": [
+    {
+     "work": "pickman",
+     "quote": "Boston never had a greater painter than Richard Upton Pickman"
+    },
+    {
+     "work": "silver-key",
+     "quote": "furnished his Boston home to suit his changing moods"
+    }
+   ],
+   "note": {
+    "en": "Real city. Pickman's studio is in its old North End; Carter and the narrator of The Call of Cthulhu live there.",
+    "zh": "真实城市。皮克曼的画室在其老北区；卡特和《克苏鲁的呼唤》的叙述者都住在这里。"
+   }
+  },
+  {
+   "id": "salem",
+   "plane": "earth",
+   "layer": "real",
+   "type": "city",
+   "rank": 2,
+   "name": {
+    "en": "Salem",
+    "zh": "塞勒姆"
+   },
+   "point": [
+    -70.8831,
+    42.5225
+   ],
+   "basis": "stated",
+   "source": "Natural Earth populated places",
+   "works": [
+    "pickman",
+    "silver-key",
+    "dunwich",
+    "picture"
+   ],
+   "evidence": [
+    {
+     "work": "pickman",
+     "quote": "Pickman comes of old Salem stock, and had a witch ancestor hanged in 1692"
+    },
+    {
+     "work": "silver-key",
+     "quote": "that Edmund Carter who had just escaped hanging in the Salem witchcraft"
+    }
+   ],
+   "note": {
+    "en": "Real town; the witch trials of 1692 are a real event that several stories invoke.",
+    "zh": "真实城镇；1692 年的女巫审判是真实历史事件，多篇故事都提到它。"
+   }
+  },
+  {
+   "id": "providence",
+   "plane": "earth",
+   "layer": "real",
+   "type": "city",
+   "rank": 2,
+   "name": {
+    "en": "Providence",
+    "zh": "普罗维登斯"
+   },
+   "point": [
+    -71.4169,
+    41.823
+   ],
+   "basis": "stated",
+   "source": "Natural Earth populated places",
+   "works": [
+    "cthulhu"
+   ],
+   "evidence": [
+    {
+     "work": "cthulhu",
+     "quote": "George Gammell Angell, Professor Emeritus of Semitic languages in Brown University, Providence, Rhode Island"
+    }
+   ],
+   "note": {
+    "en": "Real city, Lovecraft's home; Professor Angell and the sculptor Wilcox live here in The Call of Cthulhu.",
+    "zh": "真实城市，洛夫克拉夫特的家乡；《克苏鲁的呼唤》中安吉尔教授与雕塑家威尔科克斯住在这里。"
+   }
+  },
+  {
+   "id": "cambridge",
+   "plane": "earth",
+   "layer": "real",
+   "type": "city",
+   "rank": 3,
+   "name": {
+    "en": "Cambridge (Harvard)",
+    "zh": "剑桥（哈佛）"
+   },
+   "census": "Cambridge",
+   "basis": "stated",
+   "works": [
+    "dunwich"
+   ],
+   "evidence": [
+    {
+     "work": "dunwich",
+     "quote": "Some of the Whateleys and Bishops still send their eldest sons to Harvard and Miskatonic"
+    }
+   ],
+   "note": {
+    "en": "Real city; Wilbur Whateley also writes to the Widener Library at Harvard. Point: interior of the US Census town polygon.",
+    "zh": "真实城市；威尔伯·惠特利也曾致信哈佛的怀德纳图书馆。坐标取美国人口普查镇界多边形的内点。"
+   }
+  },
+  {
+   "id": "bolton",
+   "plane": "earth",
+   "layer": "real",
+   "type": "town",
+   "rank": 4,
+   "name": {
+    "en": "Bolton",
+    "zh": "博尔顿"
+   },
+   "census": "Bolton",
+   "basis": "stated",
+   "works": [
+    "colour"
+   ],
+   "evidence": [
+    {
+     "work": "colour",
+     "quote": "a timid windmill salesman from Bolton"
+    }
+   ],
+   "note": {
+    "en": "Bolton is a real Massachusetts town; that the story means this Bolton is the site's assumption. Point: interior of the US Census town polygon.",
+    "zh": "博尔顿是马萨诸塞州的真实城镇；认为故事指的就是它，是本站的推定。坐标取美国人口普查镇界多边形的内点。"
+   }
+  },
+  {
+   "id": "new-york",
+   "plane": "earth",
+   "layer": "real",
+   "type": "city",
+   "rank": 2,
+   "name": {
+    "en": "New York",
+    "zh": "纽约"
+   },
+   "point": [
+    -73.9957,
+    40.7216
+   ],
+   "basis": "stated",
+   "source": "Natural Earth populated places",
+   "works": [
+    "cool-air",
+    "he",
+    "red-hook"
+   ],
+   "evidence": [
+    {
+     "work": "cool-air",
+     "quote": "In the spring of 1923 I had secured some dreary and unprofitable magazine work in the city of New York"
+    },
+    {
+     "work": "cool-air",
+     "quote": "a house in West Fourteenth Street"
+    }
+   ],
+   "note": {
+    "en": "Real city. Cool Air is set in a rooming-house on West Fourteenth Street; He walks the old streets of Manhattan; The Horror at Red Hook is set in Brooklyn.",
+    "zh": "真实城市。《冷气》发生在西十四街的一栋公寓里；《他》漫游曼哈顿的老街；《红钩区的恐怖》发生在布鲁克林。"
+   }
+  },
+  {
+   "id": "red-hook",
+   "plane": "earth",
+   "layer": "real",
+   "type": "district",
+   "rank": 3,
+   "name": {
+    "en": "Red Hook, Brooklyn",
+    "zh": "布鲁克林红钩区"
+   },
+   "point": [
+    -74.008,
+    40.674
+   ],
+   "basis": "stated",
+   "source": "approximate",
+   "works": [
+    "red-hook"
+   ],
+   "evidence": [
+    {
+     "work": "red-hook",
+     "quote": "Red Hook is a maze of hybrid squalor near the ancient waterfront opposite Governor's Island"
+    }
+   ],
+   "note": {
+    "en": "Real neighbourhood of Brooklyn, New York; the point is approximate.",
+    "zh": "纽约布鲁克林的真实街区；坐标为近似值。"
+   }
+  },
+  {
+   "id": "new-orleans",
+   "plane": "earth",
+   "layer": "real",
+   "type": "city",
+   "rank": 2,
+   "name": {
+    "en": "New Orleans",
+    "zh": "新奥尔良"
+   },
+   "point": [
+    -90.0884,
+    29.9689
+   ],
+   "basis": "stated",
+   "source": "Natural Earth populated places",
+   "works": [
+    "cthulhu"
+   ],
+   "evidence": [
+    {
+     "work": "cthulhu",
+     "quote": "captured some months before in the wooded swamps south of New Orleans during a raid"
+    }
+   ],
+   "note": {
+    "en": "Real city. Inspector Legrasse's raid of 1907 took place in the swamps south of it; the site does not draw the swamp spot.",
+    "zh": "真实城市。勒格拉斯探长 1907 年的突袭发生在城南沼泽中；本站不画沼泽中的具体地点。"
+   }
+  },
+  {
+   "id": "dunedin",
+   "plane": "earth",
+   "layer": "real",
+   "type": "city",
+   "rank": 3,
+   "name": {
+    "en": "Dunedin",
+    "zh": "达尼丁"
+   },
+   "point": [
+    170.491,
+    -45.8854
+   ],
+   "basis": "stated",
+   "source": "Natural Earth populated places",
+   "works": [
+    "cthulhu"
+   ],
+   "evidence": [
+    {
+     "work": "cthulhu",
+     "quote": "Dunedin, N. Z."
+    }
+   ],
+   "note": {
+    "en": "Real city in New Zealand, home port of the schooner Emma's surviving mate, Gustaf Johansen, in the story.",
+    "zh": "新西兰真实城市，故事里“艾玛号”唯一幸存的大副古斯塔夫·约翰森以此为家。"
+   }
+  },
+  {
+   "id": "rlyeh",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "city",
+   "rank": 1,
+   "name": {
+    "en": "R'lyeh",
+    "zh": "拉莱耶"
+   },
+   "point": [
+    -126.717,
+    -47.15
+   ],
+   "basis": "stated",
+   "works": [
+    "cthulhu"
+   ],
+   "evidence": [
+    {
+     "work": "cthulhu",
+     "quote": "in S. Latitude 47° 9', W. Longitude 126° 43'"
+    }
+   ],
+   "note": {
+    "en": "The text gives the position where the Alert's crew found the risen city: 47° 9′ S, 126° 43′ W, in the open South Pacific.",
+    "zh": "原文给出“警戒号”船员遇见浮出海面之城的位置：南纬 47°9′、西经 126°43′，位于南太平洋开阔海域。"
+   }
+  },
+  {
+   "id": "alert-encounter",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "sea-site",
+   "rank": 3,
+   "name": {
+    "en": "Where the Emma met the Alert",
+    "zh": "“艾玛号”遭遇“警戒号”处"
+   },
+   "point": [
+    -128.567,
+    -49.85
+   ],
+   "basis": "stated",
+   "works": [
+    "cthulhu"
+   ],
+   "evidence": [
+    {
+     "work": "cthulhu",
+     "quote": "Latitude 49° 51´, W. Longitude 128° 34´, encountered the Alert"
+    }
+   ],
+   "note": {
+    "en": "Stated: 49° 51′ S, 128° 34′ W (the text says south latitude in the full sentence).",
+    "zh": "原文明言：南纬 49°51′、西经 128°34′。"
+   }
+  },
+  {
+   "id": "vigilant-sighting",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "sea-site",
+   "rank": 3,
+   "name": {
+    "en": "Where the Vigilant found the Alert",
+    "zh": "“警觉号”发现“警戒号”处"
+   },
+   "point": [
+    -152.283,
+    -34.35
+   ],
+   "basis": "stated",
+   "works": [
+    "cthulhu"
+   ],
+   "evidence": [
+    {
+     "work": "cthulhu",
+     "quote": "sighted April 12th in S. Latitude 34° 21', W. Longitude 152° 17'"
+    }
+   ],
+   "note": {
+    "en": "Stated: 34° 21′ S, 152° 17′ W, where the freighter Vigilant found the derelict Alert with one living and one dead man aboard.",
+    "zh": "原文明言：南纬 34°21′、西经 152°17′，货船“警觉号”在此发现漂流的“警戒号”，船上一生一死。"
+   }
+  },
+  {
+   "id": "u29-wreck",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "sea-site",
+   "rank": 2,
+   "name": {
+    "en": "The temple and the U-29",
+    "zh": "神殿与 U-29 潜艇"
+   },
+   "point": [
+    -35,
+    20
+   ],
+   "basis": "stated",
+   "works": [
+    "temple"
+   ],
+   "evidence": [
+    {
+     "work": "temple",
+     "quote": "probably about N. Latitude 20 degrees, W. Longitude 35 degrees, where my ship lies disabled on the ocean floor"
+    }
+   ],
+   "note": {
+    "en": "The commander's own estimate, which he calls probable: about 20° N, 35° W in the Atlantic. The sunken city he sees is not named in the story.",
+    "zh": "艇长自己估计的位置，他说“大概”：大西洋约北纬 20°、西经 35°。他看到的海底城市在故事中没有名字。"
+   }
+  },
+  {
+   "id": "victory-sinking",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "sea-site",
+   "rank": 4,
+   "name": {
+    "en": "Sinking of the Victory",
+    "zh": "“胜利号”沉没处"
+   },
+   "point": [
+    -28.567,
+    45.267
+   ],
+   "basis": "stated",
+   "works": [
+    "temple"
+   ],
+   "evidence": [
+    {
+     "work": "temple",
+     "quote": "in N. Latitude 45 degrees 16 minutes, W. Longitude 28 degrees 34 minutes"
+    }
+   ],
+   "note": {
+    "en": "Stated: 45° 16′ N, 28° 34′ W, on 18 June (1917).",
+    "zh": "原文明言：北纬 45°16′、西经 28°34′，（1917 年）6 月 18 日。"
+   }
+  },
+  {
+   "id": "nameless-city",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "city",
+   "rank": 2,
+   "name": {
+    "en": "The Nameless City",
+    "zh": "无名之城"
+   },
+   "point": [
+    49,
+    20.5
+   ],
+   "basis": "assumed",
+   "works": [
+    "nameless-city"
+   ],
+   "evidence": [
+    {
+     "work": "nameless-city",
+     "quote": "Remote in the desert of Araby lies the nameless city"
+    }
+   ],
+   "note": {
+    "en": "Only 'the desert of Araby' is stated. The site draws it in the interior of the Arabian Peninsula; the spot is its own choice.",
+    "zh": "原文只说在“阿拉伯沙漠”。本站把它画在阿拉伯半岛内陆；具体位置为本站所定。"
+   }
+  },
+  {
+   "id": "dagon-mud",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "sea-site",
+   "rank": 2,
+   "name": {
+    "en": "Dagon's upheaved sea floor",
+    "zh": "达贡：隆起的海底"
+   },
+   "point": [
+    -140,
+    -8
+   ],
+   "basis": "assumed",
+   "works": [
+    "dagon"
+   ],
+   "evidence": [
+    {
+     "work": "dagon",
+     "quote": "one of the most open and least frequented parts of the Pacific"
+    },
+    {
+     "work": "dagon",
+     "quote": "I could only guess vaguely by the sun and stars that I was somewhat south of the equator"
+    }
+   ],
+   "note": {
+    "en": "The narrator himself does not know the longitude, only that he was somewhat south of the equator in the open Pacific. The marker is a symbol of that, not a position.",
+    "zh": "叙述者自己也不知道经度，只知在开阔的太平洋、赤道稍南。此标记仅为象征，不代表位置。"
+   }
+  },
+  {
+   "id": "west-greenland",
+   "plane": "earth",
+   "layer": "real",
+   "type": "region",
+   "rank": 3,
+   "name": {
+    "en": "West Greenland coast",
+    "zh": "格陵兰西海岸"
+   },
+   "point": [
+    -53,
+    70
+   ],
+   "basis": "stated",
+   "source": "approximate",
+   "works": [
+    "cthulhu"
+   ],
+   "evidence": [
+    {
+     "work": "cthulhu",
+     "quote": "high up on the West Greenland coast had encountered a singular tribe"
+    }
+   ],
+   "note": {
+    "en": "Professor Webb met a degenerate cult there forty-eight years before 1908. Real coast; the point only marks the region.",
+    "zh": "韦伯教授在 1908 年的四十八年前在那里遇到一个堕落的教团。真实海岸；标记只表示区域。"
+   }
+  },
+  {
+   "id": "lomar",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "land",
+   "rank": 1,
+   "name": {
+    "en": "Lomar",
+    "zh": "洛玛"
+   },
+   "point": [
+    -20,
+    52
+   ],
+   "basis": "assumed",
+   "works": [
+    "polaris"
+   ],
+   "evidence": [
+    {
+     "work": "polaris",
+     "quote": "Olathoe, which lies on the plateau of Sarkia, betwixt the peaks of Noton and Kadiphonek"
+    }
+   ],
+   "note": {
+    "en": "In Polaris the dreamer's Lomar is a northern land under the Pole Star, long since buried in ice where only Eskimos now live: it belongs to the waking world's remote past as much as to dream. The sheet draws it in its north.",
+    "zh": "在《北极星》中，梦者的洛玛是北极星下的北方国度，如今早已冰封，只剩爱斯基摩人：它既属于梦，也属于醒世界的远古。本图把它画在北部。"
+   }
+  },
+  {
+   "id": "olathoe",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "city",
+   "rank": 2,
+   "name": {
+    "en": "Olathoë",
+    "zh": "奥拉索埃"
+   },
+   "point": [
+    -18,
+    50
+   ],
+   "basis": "derived",
+   "works": [
+    "polaris"
+   ],
+   "evidence": [
+    {
+     "work": "polaris",
+     "quote": "Olathoe, which lies on the plateau of Sarkia, betwixt the peaks of Noton and Kadiphonek"
+    }
+   ],
+   "note": {
+    "en": "On the plateau of Sarkia between the peaks Noton and Kadiphonek (stated).",
+    "zh": "位于诺顿峰与卡迪福内克峰之间的萨基亚高原上（原文明言）。"
+   }
+  },
+  {
+   "id": "noton",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "peak",
+   "rank": 3,
+   "name": {
+    "en": "Noton",
+    "zh": "诺顿峰"
+   },
+   "point": [
+    -13,
+    54
+   ],
+   "basis": "assumed",
+   "works": [
+    "polaris"
+   ],
+   "evidence": [
+    {
+     "work": "polaris",
+     "quote": "the narrow pass behind the peak Noton"
+    }
+   ],
+   "note": {
+    "en": "A peak beside Olathoë with a narrow pass behind it.",
+    "zh": "奥拉索埃旁的山峰，峰后有窄道。"
+   }
+  },
+  {
+   "id": "kadiphonek",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "peak",
+   "rank": 3,
+   "name": {
+    "en": "Kadiphonek",
+    "zh": "卡迪福内克峰"
+   },
+   "point": [
+    -23,
+    46
+   ],
+   "basis": "assumed",
+   "works": [
+    "polaris"
+   ],
+   "evidence": [
+    {
+     "work": "polaris",
+     "quote": "betwixt the peaks of Noton and Kadiphonek"
+    }
+   ],
+   "note": {
+    "en": "The other peak flanking Olathoë.",
+    "zh": "奥拉索埃另一侧的山峰。"
+   }
+  },
+  {
+   "id": "daikos",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "city",
+   "rank": 4,
+   "name": {
+    "en": "Daikos",
+    "zh": "代科斯"
+   },
+   "point": [
+    -34,
+    47
+   ],
+   "basis": "assumed",
+   "works": [
+    "polaris"
+   ],
+   "evidence": [
+    {
+     "work": "polaris",
+     "quote": "the news come of Daikos' fall, and of the advance of the Inutos"
+    }
+   ],
+   "note": {
+    "en": "A town of Lomar that falls to the Inutos, who came out of the west; placed west of Olathoë.",
+    "zh": "洛玛的一座城，被来自西方的伊努托人攻陷；放在奥拉索埃以西。"
+   }
+  },
+  {
+   "id": "zobna",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "land",
+   "rank": 4,
+   "name": {
+    "en": "Zobna",
+    "zh": "佐布纳"
+   },
+   "point": [
+    -20,
+    64
+   ],
+   "basis": "derived",
+   "works": [
+    "polaris"
+   ],
+   "evidence": [
+    {
+     "work": "polaris",
+     "quote": "forced to move southward from Zobna before the advance of the great ice sheet"
+    }
+   ],
+   "note": {
+    "en": "The ancestral land the Lomarians left, moving south before the ice: drawn north of Lomar.",
+    "zh": "洛玛人祖先的故土，他们在冰盖前向南迁出：画在洛玛以北。"
+   }
+  },
+  {
+   "id": "mnar",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "land",
+   "rank": 1,
+   "name": {
+    "en": "Mnar",
+    "zh": "姆纳尔"
+   },
+   "point": [
+    50,
+    8
+   ],
+   "basis": "assumed",
+   "works": [
+    "sarnath"
+   ],
+   "evidence": [
+    {
+     "work": "sarnath",
+     "quote": "the land of Mnar is very still, and remote from most other lands, both of waking and of dream"
+    }
+   ],
+   "note": {
+    "en": "Remote from other lands, of waking and of dream (stated): the sheet sets it apart in the east.",
+    "zh": "远离醒世与梦境的其他土地（原文明言）：本图把它单独放在东部。"
+   }
+  },
+  {
+   "id": "mnar-lake",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "lake",
+   "rank": 3,
+   "name": {
+    "en": "The still lake of Mnar",
+    "zh": "姆纳尔的静湖"
+   },
+   "point": [
+    56,
+    4
+   ],
+   "basis": "assumed",
+   "works": [
+    "sarnath"
+   ],
+   "evidence": [
+    {
+     "work": "sarnath",
+     "quote": "There is in the land of Mnar a vast still lake that is fed by no stream, and out of which no stream flows"
+    }
+   ],
+   "note": {
+    "en": "A vast still lake with no inflow or outflow (stated).",
+    "zh": "无河流入也无河流出的广阔静湖（原文明言）。"
+   }
+  },
+  {
+   "id": "sarnath",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "city",
+   "rank": 1,
+   "name": {
+    "en": "Sarnath",
+    "zh": "萨尔纳斯"
+   },
+   "point": [
+    52.5,
+    3.2
+   ],
+   "basis": "derived",
+   "works": [
+    "sarnath"
+   ],
+   "evidence": [
+    {
+     "work": "sarnath",
+     "quote": "Ten thousand years ago there stood by its shore the mighty city of Sarnath"
+    }
+   ],
+   "note": {
+    "en": "On the shore of the lake (stated); which shore is the site's choice.",
+    "zh": "在湖岸上（原文明言）；哪一岸为本站所定。"
+   }
+  },
+  {
+   "id": "ib",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "city",
+   "rank": 2,
+   "name": {
+    "en": "Ib",
+    "zh": "伊布"
+   },
+   "point": [
+    59.5,
+    5.5
+   ],
+   "basis": "derived",
+   "works": [
+    "sarnath"
+   ],
+   "evidence": [
+    {
+     "work": "sarnath",
+     "quote": "the gray stone city of Ib, which was old as the lake itself"
+    }
+   ],
+   "note": {
+    "en": "Beside the lake, not far from where Sarnath was later built (stated).",
+    "zh": "在湖边，离后来萨尔纳斯的建城处不远（原文明言）。"
+   }
+  },
+  {
+   "id": "river-ai",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "river",
+   "rank": 3,
+   "name": {
+    "en": "River Ai",
+    "zh": "艾河"
+   },
+   "point": [
+    40,
+    9
+   ],
+   "basis": "assumed",
+   "works": [
+    "sarnath"
+   ],
+   "evidence": [
+    {
+     "work": "sarnath",
+     "quote": "who built Thraa, Ilarnek, and Kadatheron on the winding river Ai"
+    }
+   ],
+   "note": {
+    "en": "A winding river of Mnar with three cities on it; it does not feed the lake (stated), so it is drawn flowing away from it.",
+    "zh": "姆纳尔一条蜿蜒的河，河上有三座城；它不注入静湖（原文明言），故画成流向别处。"
+   }
+  },
+  {
+   "id": "thraa",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "city",
+   "rank": 3,
+   "name": {
+    "en": "Thraa",
+    "zh": "斯拉"
+   },
+   "point": [
+    46,
+    14
+   ],
+   "basis": "assumed",
+   "works": [
+    "sarnath"
+   ],
+   "evidence": [
+    {
+     "work": "sarnath",
+     "quote": "Thraa, Ilarnek, and Kadatheron on the winding river Ai"
+    }
+   ],
+   "note": {
+    "en": "On the river Ai (stated); order along the river is the site's.",
+    "zh": "在艾河上（原文明言）；沿河次序为本站所定。"
+   }
+  },
+  {
+   "id": "ilarnek",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "city",
+   "rank": 3,
+   "name": {
+    "en": "Ilarnek",
+    "zh": "伊拉尔内克"
+   },
+   "point": [
+    40.5,
+    10.5
+   ],
+   "basis": "assumed",
+   "works": [
+    "sarnath"
+   ],
+   "evidence": [
+    {
+     "work": "sarnath",
+     "quote": "Thraa, Ilarnek, and Kadatheron on the winding river Ai"
+    }
+   ],
+   "note": {
+    "en": "On the river Ai (stated); order along the river is the site's.",
+    "zh": "在艾河上（原文明言）；沿河次序为本站所定。"
+   }
+  },
+  {
+   "id": "kadatheron",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "city",
+   "rank": 3,
+   "name": {
+    "en": "Kadatheron",
+    "zh": "卡达塞隆"
+   },
+   "point": [
+    35,
+    7
+   ],
+   "basis": "assumed",
+   "works": [
+    "sarnath"
+   ],
+   "evidence": [
+    {
+     "work": "sarnath",
+     "quote": "It is written on the brick cylinders of Kadatheron"
+    }
+   ],
+   "note": {
+    "en": "On the river Ai (stated); keeper of the brick cylinders that record Ib. Order along the river is the site's.",
+    "zh": "在艾河上（原文明言），保存着记载伊布的砖筒。沿河次序为本站所定。"
+   }
+  },
+  {
+   "id": "ulthar",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "town",
+   "rank": 1,
+   "name": {
+    "en": "Ulthar",
+    "zh": "乌撒"
+   },
+   "point": [
+    -6,
+    18
+   ],
+   "basis": "derived",
+   "works": [
+    "ulthar"
+   ],
+   "evidence": [
+    {
+     "work": "ulthar",
+     "quote": "It is said that in Ulthar, which lies beyond the river Skai, no man may kill a cat"
+    }
+   ],
+   "note": {
+    "en": "Beyond the river Skai (stated). 'Beyond' is read from the narrator's side; the sheet puts the river between Ulthar and the coast.",
+    "zh": "在斯凯河彼岸（原文明言）。“彼岸”按叙述者一侧理解；本图把河画在乌撒与海岸之间。"
+   }
+  },
+  {
+   "id": "skai",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "river",
+   "rank": 3,
+   "name": {
+    "en": "River Skai",
+    "zh": "斯凯河"
+   },
+   "point": [
+    -10,
+    14
+   ],
+   "basis": "assumed",
+   "works": [
+    "ulthar"
+   ],
+   "evidence": [
+    {
+     "work": "ulthar",
+     "quote": "Ulthar, which lies beyond the river Skai"
+    }
+   ],
+   "note": {
+    "en": "Its course is the site's.",
+    "zh": "河道为本站所画。"
+   }
+  },
+  {
+   "id": "ooth-nargai",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "land",
+   "rank": 2,
+   "name": {
+    "en": "Valley of Ooth-Nargai",
+    "zh": "乌斯-纳尔盖谷"
+   },
+   "point": [
+    -44,
+    6
+   ],
+   "basis": "derived",
+   "works": [
+    "celephais"
+   ],
+   "evidence": [
+    {
+     "work": "celephais",
+     "quote": "Celephaïs, in the Valley of Ooth-Nargai beyond the Tanarian Hills"
+    }
+   ],
+   "note": {
+    "en": "Beyond the Tanarian Hills, opening on the sea (stated).",
+    "zh": "在塔纳利亚丘陵之外，向海敞开（原文明言）。"
+   }
+  },
+  {
+   "id": "celephais",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "city",
+   "rank": 1,
+   "name": {
+    "en": "Celephaïs",
+    "zh": "塞勒菲斯"
+   },
+   "point": [
+    -52,
+    3
+   ],
+   "basis": "derived",
+   "works": [
+    "celephais"
+   ],
+   "evidence": [
+    {
+     "work": "celephais",
+     "quote": "In a dream Kuranes saw the city in the valley, and the sea-coast beyond, and the snowy peak overlooking the sea"
+    }
+   ],
+   "note": {
+    "en": "In the valley, by the sea, below a snowy peak (Mount Aran): stated. The sheet puts it on the west coast of its Cerenarian Sea.",
+    "zh": "在谷中、临海、雪峰（阿兰山）之下：原文明言。本图把它放在所画塞勒纳利亚海的西岸。"
+   }
+  },
+  {
+   "id": "mount-aran",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "peak",
+   "rank": 3,
+   "name": {
+    "en": "Mount Aran",
+    "zh": "阿兰山"
+   },
+   "point": [
+    -56,
+    7
+   ],
+   "basis": "derived",
+   "works": [
+    "celephais"
+   ],
+   "evidence": [
+    {
+     "work": "celephais",
+     "quote": "Mount Aran rising regally from the shore, its lower slopes green with swaying trees and its white summit touching the sky"
+    }
+   ],
+   "note": {
+    "en": "Rises from the shore by Celephaïs (stated).",
+    "zh": "在塞勒菲斯旁拔海而起（原文明言）。"
+   }
+  },
+  {
+   "id": "naraxa",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "river",
+   "rank": 4,
+   "name": {
+    "en": "River Naraxa",
+    "zh": "纳拉克萨河"
+   },
+   "point": [
+    -46,
+    4
+   ],
+   "basis": "assumed",
+   "works": [
+    "celephais"
+   ],
+   "evidence": [
+    {
+     "work": "celephais",
+     "quote": "over the bubbling Naraxa on the small wooden bridge where he had carved his name"
+    }
+   ],
+   "note": {
+    "en": "A small stream Kuranes crosses on his way down into the city; drawn through the valley.",
+    "zh": "库拉尼斯下山入城时跨过的小溪；画在谷中。"
+   }
+  },
+  {
+   "id": "tanarian-hills",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "hills",
+   "rank": 3,
+   "name": {
+    "en": "Tanarian Hills",
+    "zh": "塔纳利亚丘陵"
+   },
+   "point": [
+    -32,
+    10
+   ],
+   "basis": "derived",
+   "works": [
+    "celephais"
+   ],
+   "evidence": [
+    {
+     "work": "celephais",
+     "quote": "the Valley of Ooth-Nargai beyond the Tanarian Hills"
+    }
+   ],
+   "note": {
+    "en": "Between the dreamer's way in and Ooth-Nargai: drawn east of the valley, on the side of the rest of the sheet.",
+    "zh": "位于梦者来路与乌斯-纳尔盖之间：画在谷东，朝向图上其余地方。"
+   }
+  },
+  {
+   "id": "cerenarian-sea",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "sea",
+   "rank": 2,
+   "name": {
+    "en": "Cerenarian Sea",
+    "zh": "塞勒纳利亚海"
+   },
+   "point": [
+    -62,
+    -8
+   ],
+   "basis": "assumed",
+   "works": [
+    "celephais"
+   ],
+   "evidence": [
+    {
+     "work": "celephais",
+     "quote": "Cerenarian"
+    }
+   ],
+   "note": {
+    "en": "The sea on which the galleys of Celephaïs sail; its extent is the site's.",
+    "zh": "塞勒菲斯的桨帆船航行之海；其范围为本站所画。"
+   }
+  },
+  {
+   "id": "serannian",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "city",
+   "rank": 2,
+   "name": {
+    "en": "Serannian",
+    "zh": "塞兰尼安"
+   },
+   "point": [
+    -92,
+    -2
+   ],
+   "basis": "derived",
+   "works": [
+    "celephais"
+   ],
+   "evidence": [
+    {
+     "work": "celephais",
+     "quote": "the harbour of Serannian, the pink marble city of the clouds, which is built on that ethereal coast where the west wind flows into the sky"
+    }
+   ],
+   "note": {
+    "en": "A city of the clouds where the west wind flows into the sky (stated): drawn off the western edge of the sea.",
+    "zh": "建在“西风流入天空”之处的云中之城（原文明言）：画在海的西缘之外。"
+   }
+  },
+  {
+   "id": "zar",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "land",
+   "rank": 2,
+   "name": {
+    "en": "Zar",
+    "zh": "扎尔"
+   },
+   "point": [
+    -10,
+    -30
+   ],
+   "basis": "assumed",
+   "works": [
+    "white-ship"
+   ],
+   "evidence": [
+    {
+     "work": "white-ship",
+     "quote": "the Land of Zar, where dwell all the dreams and thoughts of beauty that come to men once and then are forgotten"
+    }
+   ],
+   "note": {
+    "en": "The first land the White Ship passes. The order of the voyage is the story's; the positions are the site's.",
+    "zh": "白船经过的第一片土地。航程顺序依原文；位置为本站所定。"
+   }
+  },
+  {
+   "id": "thalarion",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "city",
+   "rank": 2,
+   "name": {
+    "en": "Thalarion",
+    "zh": "塔拉里昂"
+   },
+   "point": [
+    -24,
+    -38
+   ],
+   "basis": "assumed",
+   "works": [
+    "white-ship"
+   ],
+   "evidence": [
+    {
+     "work": "white-ship",
+     "quote": "Thalarion"
+    }
+   ],
+   "note": {
+    "en": "The City of a Thousand Wonders, which the bearded man warns against entering. Position is the site's.",
+    "zh": "千奇之城，留须的人劝船不要进入。位置为本站所定。"
+   }
+  },
+  {
+   "id": "xura",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "land",
+   "rank": 3,
+   "name": {
+    "en": "Xura",
+    "zh": "苏拉"
+   },
+   "point": [
+    -38,
+    -44
+   ],
+   "basis": "assumed",
+   "works": [
+    "white-ship"
+   ],
+   "evidence": [
+    {
+     "work": "white-ship",
+     "quote": "Xura"
+    }
+   ],
+   "note": {
+    "en": "The Land of Pleasures Unattained, passed by. Position is the site's.",
+    "zh": "“未得之乐”之地，船驶过而未停。位置为本站所定。"
+   }
+  },
+  {
+   "id": "sona-nyl",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "land",
+   "rank": 2,
+   "name": {
+    "en": "Sona-Nyl",
+    "zh": "索纳-尼尔"
+   },
+   "point": [
+    -52,
+    -50
+   ],
+   "basis": "assumed",
+   "works": [
+    "white-ship"
+   ],
+   "evidence": [
+    {
+     "work": "white-ship",
+     "quote": "Sona-Nyl"
+    }
+   ],
+   "note": {
+    "en": "The Land of Fancy, where the narrator dwells for many aeons. Position is the site's.",
+    "zh": "幻想之地，叙述者在此住了许多纪元。位置为本站所定。"
+   }
+  },
+  {
+   "id": "cathuria",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "land",
+   "rank": 2,
+   "name": {
+    "en": "Cathuria",
+    "zh": "卡苏利亚"
+   },
+   "point": [
+    -78,
+    -56
+   ],
+   "basis": "assumed",
+   "works": [
+    "white-ship"
+   ],
+   "evidence": [
+    {
+     "work": "white-ship",
+     "quote": "Cathuria"
+    }
+   ],
+   "note": {
+    "en": "The Land of Hope beyond the basalt pillars of the West, which the White Ship never reaches. Position is the site's.",
+    "zh": "希望之地，在西方玄武岩柱之外，白船终未抵达。位置为本站所定。"
+   }
+  },
+  {
+   "id": "basalt-pillars",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "site",
+   "rank": 3,
+   "name": {
+    "en": "Basalt pillars of the West",
+    "zh": "西方玄武岩柱"
+   },
+   "point": [
+    -70,
+    -54
+   ],
+   "basis": "assumed",
+   "works": [
+    "white-ship"
+   ],
+   "evidence": [
+    {
+     "work": "white-ship",
+     "quote": "the basalt pillars of the West"
+    }
+   ],
+   "note": {
+    "en": "Where the voyage ends at a cataract; drawn at the western edge of the White Ship's sea.",
+    "zh": "航程在此的瀑布处终止；画在白船之海的西缘。"
+   }
+  },
+  {
+   "id": "north-point",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "site",
+   "rank": 3,
+   "name": {
+    "en": "North Point light",
+    "zh": "北角灯塔"
+   },
+   "point": [
+    8,
+    -20
+   ],
+   "basis": "assumed",
+   "works": [
+    "white-ship"
+   ],
+   "evidence": [
+    {
+     "work": "white-ship",
+     "quote": "I am Basil Elton, keeper of the North Point light that my father and grandfather kept before me"
+    }
+   ],
+   "note": {
+    "en": "The lighthouse is in the waking world; it is drawn on the sheet's shore as the point where the White Ship's voyage begins.",
+    "zh": "灯塔在醒世界；画在本图海岸上，作为白船航程的起点。"
+   }
+  },
+  {
+   "id": "oukranos",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "river",
+   "rank": 3,
+   "name": {
+    "en": "River Oukranos",
+    "zh": "奥克拉诺斯河"
+   },
+   "point": [
+    6,
+    0
+   ],
+   "basis": "assumed",
+   "works": [
+    "silver-key"
+   ],
+   "evidence": [
+    {
+     "work": "silver-key",
+     "quote": "No more could his galleys sail up the river Oukranos past the gilded spires of Thran"
+    }
+   ],
+   "note": {
+    "en": "A river up which galleys sail past Thran; its course is the site's.",
+    "zh": "桨帆船溯流经过斯兰的河；河道为本站所画。"
+   }
+  },
+  {
+   "id": "thran",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "city",
+   "rank": 2,
+   "name": {
+    "en": "Thran",
+    "zh": "斯兰"
+   },
+   "point": [
+    10,
+    6
+   ],
+   "basis": "derived",
+   "works": [
+    "silver-key"
+   ],
+   "evidence": [
+    {
+     "work": "silver-key",
+     "quote": "past the gilded spires of Thran"
+    }
+   ],
+   "note": {
+    "en": "On the Oukranos (stated).",
+    "zh": "在奥克拉诺斯河畔（原文明言）。"
+   }
+  },
+  {
+   "id": "kled",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "land",
+   "rank": 3,
+   "name": {
+    "en": "Kled",
+    "zh": "克莱德"
+   },
+   "point": [
+    18,
+    -8
+   ],
+   "basis": "assumed",
+   "works": [
+    "silver-key"
+   ],
+   "evidence": [
+    {
+     "work": "silver-key",
+     "quote": "his elephant caravans tramp through perfumed jungles in Kled, where forgotten palaces with veined ivory columns sleep"
+    }
+   ],
+   "note": {
+    "en": "Perfumed jungles with forgotten ivory palaces; position is the site's.",
+    "zh": "芳香丛林，林中有被遗忘的象牙宫殿；位置为本站所定。"
+   }
+  },
+  {
+   "id": "narath",
+   "plane": "dream",
+   "layer": "fictional",
+   "type": "city",
+   "rank": 3,
+   "name": {
+    "en": "Narath",
+    "zh": "纳拉斯"
+   },
+   "point": [
+    22,
+    22
+   ],
+   "basis": "assumed",
+   "works": [
+    "silver-key"
+   ],
+   "evidence": [
+    {
+     "work": "silver-key",
+     "quote": "the peerless beauty of Narath with its hundred carven gates and domes of chalcedony"
+    }
+   ],
+   "note": {
+    "en": "A city of a hundred carved gates, dimly remembered by Carter; position is the site's.",
+    "zh": "有百座雕门的城，卡特只依稀记得；位置为本站所定。"
+   }
+  }
+ ]
+}

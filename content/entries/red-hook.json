@@ -1,0 +1,32 @@
+{
+ "id": "red-hook",
+ "summary": {
+  "en": "A Brooklyn waterfront district where detective Malone pursues a cult tied to the reclusive scholar Robert Suydam.",
+  "zh": "布鲁克林的一处滨水街区，探员马隆在此追查一个与隐居学者罗伯特·苏伊丹有关的教团。"
+ },
+ "body": {
+  "en": "In The Horror at Red Hook, Red Hook is a squalid waterfront district of Brooklyn, a maze of old brick houses and dark alleys near the harbour. The story calls it a place of hybrid squalor, where more people come in than leave, and where smugglers and cults hide in plain sight. Detective Thomas F. Malone is sent to canvass the district after a collapse of brick buildings. He senses a stench of secrets there.\n\nThe district's cellars, hidden canals, and a dance-hall church with a cracked bass organ become the setting of a cult that smuggles people and holds night rites. Police raid the church and the houses in Parker Place, finding paintings, ingots, and a crypt full of captives. The story ends with Red Hook still uneasy, and with a chant that a child is taught in a shadowed areaway.",
+  "zh": "《红钩区的恐怖》中，红钩区是布鲁克林一片肮脏的滨水街区，靠近港口，旧砖房与暗巷交错。故事把它写成一个混杂而败坏的地方：进入的人多于离开的人，走私者与教团藏身其中，人们视而不见。纽约探员托马斯·F·马隆在一次砖房倒塌之后被派去调查此区，他在这里嗅到了秘密的恶臭。\n\n地下室、暗渠，以及一座风琴低音破裂的舞厅教堂，成了一个走私人口并举行夜间仪式的教团的活动场所。警方突袭了教堂和帕克街的房屋，找到了壁画、金锭和装着囚徒的地窖。故事结束时，红钩区依然不安，一个阴暗的小巷里，有人正教孩子念诵一段咒语。"
+ },
+ "facts": [
+  {
+   "en": "The story calls Red Hook a maze of hybrid squalor near the old waterfront.",
+   "zh": "故事称红钩区是一片靠近古老滨水区、混杂而肮脏的迷宫。",
+   "work": "red-hook",
+   "quote": "maze of hybrid squalor near the ancient waterfront opposite"
+  },
+  {
+   "en": "Suydam keeps a basement flat in the district, where he holds his rites.",
+   "zh": "苏伊丹在这一街区租有一间地下室公寓，他在那里举行仪式。",
+   "work": "red-hook",
+   "quote": "where Suydam had his basement flat"
+  },
+  {
+   "en": "The story places Red Hook in the Brooklyn section of the city.",
+   "zh": "故事把红钩区放在纽约市布鲁克林的一段。",
+   "work": "red-hook",
+   "quote": "the Red Hook section of Brooklyn"
+  }
+ ],
+ "checked": "2026-12-11"
+}

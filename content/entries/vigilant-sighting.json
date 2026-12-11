@@ -1,0 +1,26 @@
+{
+ "id": "vigilant-sighting",
+ "summary": {
+  "en": "The point where the freighter Vigilant found the derelict Alert in April 1925, with one living and one dead man aboard.",
+  "zh": "货轮“警觉号”于1925年4月发现漂流的“警戒号”之处，船上一生一死。"
+ },
+ "body": {
+  "en": "The freighter Vigilant found the derelict Alert at a point the newspaper gives as 34 degrees 21 minutes south and 152 degrees 17 minutes west, on April 12th. The Vigilant had left Valparaiso on March 25th and been driven south by heavy storms and monster waves. The derelict was apparently deserted, but when boarded it held one half-delirious survivor and one man who had been dead for more than a week. The survivor was clutching a horrible stone idol about a foot tall, which he said he found in a small carved shrine in the cabin. The Vigilant towed the yacht to a wharf in Darling Harbour. The sighting is where the sea evidence of the story first comes into public view.",
+  "zh": "货轮“警觉号”在4月12日发现漂流的“警戒号”，报纸给出的位置是南纬34度21分、西经152度17分。“警觉号”3月25日从瓦尔帕莱索出发，被大风暴与巨浪吹得偏向南方。这艘漂流船看上去已被遗弃，登船后却发现一名精神恍惚的幸存者，以及一具死去一周以上的尸体。幸存者紧抱着一尊一英尺左右高的可怖石像，他说是在船舱里一座雕花小神龛中找到的。“警觉号”把游艇拖到达令港的一个码头。这次发现是故事中海上证据第一次进入公众视野的地方。"
+ },
+ "facts": [
+  {
+   "en": "The Vigilant sights the derelict with one living and one dead man aboard.",
+   "zh": "“警觉号”发现漂流船上一生一死。",
+   "work": "cthulhu",
+   "quote": "with one living and one dead man aboard."
+  },
+  {
+   "en": "The survivor is half-delirious and the other man has been dead more than a week.",
+   "zh": "幸存者神志恍惚，另一人已死去一周以上。",
+   "work": "cthulhu",
+   "quote": "one survivor in a half-delirious condition and one man who had"
+  }
+ ],
+ "checked": "2026-12-11"
+}

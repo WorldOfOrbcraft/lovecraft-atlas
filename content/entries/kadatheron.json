@@ -1,0 +1,32 @@
+{
+ "id": "kadatheron",
+ "summary": {
+  "en": "Kadatheron is a city on the river Ai whose brick cylinders describe the green voiceless beings of Ib in 'The Doom That Came to Sarnath'.",
+  "zh": "卡达塞隆是艾河边的城市，它的砖筒描述了《降临萨尔纳斯的灾殃》中伊布那些绿色、无声的生灵。"
+ },
+ "body": {
+  "en": "Kadatheron is a city on the river Ai in 'The Doom That Came to Sarnath'. It is the keeper of the brick cylinders that record the people of Ib. The cylinders say that the beings were as green as the lake and the mists above it, that they had bulging eyes and flabby lips, and that they had no voice. They also say the beings came down one night from the moon in a mist. Such inscriptions are among the few sources that the story gives about Ib, which the men of Mnar otherwise knew only through their own memories and stories. Kadatheron therefore stands as a city of records, and its cylinders are a reminder that the destruction of Ib was once written down before it was forgotten.",
+  "zh": "卡达塞隆是《降临萨尔纳斯的灾殃》中艾河边的一座城市。它保存着记录伊布居民的砖筒。砖筒上写道，这些生灵的颜色与湖水及其上的雾气一样绿，眼睛凸出，嘴唇松弛，而且不能发声。砖筒还说，这些生灵曾在一个夜晚从月亮上乘雾降临。这类铭文是故事中少数关于伊布的来源，否则姆纳尔人只能凭自己的记忆与传说来了解伊布。因此，卡达塞隆是一座记录之城，它的砖筒提醒人们：伊布的毁灭曾被写下，然后才被遗忘。"
+ },
+ "facts": [
+  {
+   "en": "The brick cylinders of Kadatheron describe the people of Ib.",
+   "zh": "卡达塞隆的砖筒记录了伊布的居民。",
+   "work": "sarnath",
+   "quote": "It is written on the brick cylinders of Kadatheron"
+  },
+  {
+   "en": "The beings were as green as the lake and the mists above it.",
+   "zh": "这些生灵的颜色与湖水及其上的雾气一样绿。",
+   "work": "sarnath",
+   "quote": "that the beings of Ib were in hue as green as the lake and the mists that rise above it"
+  },
+  {
+   "en": "The beings descended one night from the moon in a mist.",
+   "zh": "这些生灵曾在一个夜晚乘雾从月亮降临。",
+   "work": "sarnath",
+   "quote": "they descended one night from the moon in a mist"
+  }
+ ],
+ "checked": "2026-12-11"
+}

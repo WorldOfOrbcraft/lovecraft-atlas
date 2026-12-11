@@ -1,0 +1,38 @@
+{
+ "id": "arkham",
+ "summary": {
+  "en": "Arkham is the old, witch-haunted town on the Miskatonic, the setting of many of these early stories.",
+  "zh": "阿卡姆是米斯卡托尼克河畔一座古老的、蒙着巫术传说的小城，许多早期故事都发生在这里。"
+ },
+ "body": {
+  "en": "Arkham is the old town on the Miskatonic that recurs across these early stories more than any other place. The stories describe it as witch-haunted and full of gambrel roofs, and the river runs through it. Its name carries a different mood in each story, and each adds a layer to what the town is like.\n\nIn The Picture in the House, a traveller on a bicycle is heading there in November 1896 when a storm drives him to a lonely farmhouse on a rocky hill. In Herbert West—Reanimator, the narrator and his friend study at the medical school of Miskatonic University here, and a typhoid epidemic and a strange killing in Christchurch Cemetery shake the town. The Unnamable opens in the old burying ground in Arkham, where two men sit on a crumbling tomb and argue about the unnamable.\n\nThe Festival ends in Arkham, where the narrator is sent to St. Mary's Hospital and reads a copy of the Necronomicon borrowed from the university library. The Colour Out of Space sets its blighted farms in the hills west of the town, and Arkham's newspapers take up the meteorite. The Silver Key places its narrator's ancestral home in the hills near Arkham, with the Miskatonic running past it. The Dunwich Horror, finally, brings Wilbur Whateley to the college library here to try to borrow a forbidden book, and the librarian Henry Armitage works from Arkham to stop the horror.",
+  "zh": "阿卡姆是这些早期故事中出现最多的地方。故事里的它是一座蒙着巫术传说的老城，满是山墙高耸的老屋，米斯卡托尼克河从城中穿过。每篇故事里，它的气氛都不一样，层层叠叠地勾勒出这座小城的样子。\n\n在《屋中画》里，一名骑自行车的旅人于1896年11月赶往阿卡姆，暴风雨把他逼进岩石山丘上一座孤零零的农舍。在《赫伯特·韦斯特——尸体复活者》里，叙述者和朋友在这里的米斯卡托尼克大学医学院求学，伤寒疫情与基督堂公墓里的一起凶杀案搅动了全城。《不可名状》开篇于阿卡姆的老墓地，两个男人坐在一座残破的墓上，争论“不可名状”的东西。\n\n《节日》的结局也在阿卡姆：叙述者被送进圣玛丽医院，并从大学图书馆借来的《死灵之书》中读到一段话。《星之彩》把荒芜的农场设在城西的山地里，阿卡姆的报纸也报道了那块陨石。《银钥匙》中，叙述者的祖宅位于阿卡姆附近的山里，米斯卡托尼克河从旁流过。最后，《敦威治恐怖事件》把威尔伯·惠特利带到这里的学院图书馆，想借一本禁书；图书管理员亨利·阿米蒂奇则在阿卡姆展开行动，试图阻止那场恐怖。"
+ },
+ "facts": [
+  {
+   "en": "In November 1896 a traveller caught in a storm is heading for Arkham and takes shelter in a lonely house.",
+   "zh": "1896年11月，一名在暴风雨中赶往阿卡姆的旅人躲进了一座孤零零的老屋。",
+   "work": "picture",
+   "quote": "overtaken by the storm at a point far from any town"
+  },
+  {
+   "en": "West and the narrator study at the Miskatonic University Medical School in Arkham.",
+   "zh": "韦斯特和叙述者在阿卡姆的米斯卡托尼克大学医学院求学。",
+   "work": "herbert-west",
+   "quote": "when we were in the third year of our course at the Miskatonic University Medical School in Arkham"
+  },
+  {
+   "en": "Two friends argue on an old tomb in the burying ground in Arkham.",
+   "zh": "两位朋友在阿卡姆的一处老墓地里，坐在一座残破的墓上争论。",
+   "work": "unnamable",
+   "quote": "ground in Arkham, and speculating"
+  },
+  {
+   "en": "Wilbur Whateley comes to Arkham to try to borrow a forbidden book from the college library.",
+   "zh": "威尔伯·惠特利来到阿卡姆，想从学院图书馆借阅一本禁书。",
+   "work": "dunwich",
+   "quote": "appeared one day in Arkham in quest of the"
+  }
+ ],
+ "checked": "2026-12-11"
+}

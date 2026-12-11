@@ -1,0 +1,38 @@
+{
+ "id": "salem",
+ "summary": {
+  "en": "The old witch-trial town, which several stories invoke through families who were hanged, fled or escaped there.",
+  "zh": "这座古老的巫案之城，几篇故事都提到与它相关的家族，有人在这里被绞死，有人侥幸逃脱，也有人迁走。"
+ },
+ "body": {
+  "en": "Salem appears in these stories mostly as a memory. It is the town of the witch trials, and several stories invoke the year 1692 as the time when an ancestor was hanged or a family fled to the hill country. In The Silver Key, Edmund Carter, an ancestor of Randolph Carter, has just escaped hanging in the Salem witchcraft, and he places a great silver key in an antique oak box, whose lid no hand has raised for two centuries.\n\nIn Pickman's Model the painter Richard Upton Pickman comes of old Salem stock, and a witch ancestor of his was hanged in 1692, with Cotton Mather looking on. Pickman's father keeps one of the painter's famous pictures in Salem. The Dunwich Horror says that the armigerous families of the old gentry came from Salem in 1692 and kept somewhat above the general level of decay.\n\nIn The Picture in the House, Ebenezer Holt was for years on a Salem merchantman, and he picked up a great many odd things in every port, including the old book of engravings that ends up on the lonely farmhouse's table.",
+  "zh": "塞勒姆在这些故事中多半以回忆的形式出现。它是女巫审判之城，几篇故事都把1692年当作祖先被绞死、或家族逃往山区的时间。《银钥匙》中，伦道夫·卡特的祖先埃德蒙·卡特刚在塞勒姆巫案中侥幸逃过绞刑，他把一把大银钥匙放进一只古老的橡木箱，那箱盖两个世纪来无人打开。\n\n《皮克曼的模特》中，画家理查德·厄普顿·皮克曼出身于塞勒姆的老族，他的一位女巫祖先在1692年被绞死，科顿·马瑟就在一旁冷眼看着。皮克曼的父亲把他一幅有名的画收藏在塞勒姆。《敦威治恐怖事件》说，旧绅士阶层中几个有纹章的家族于1692年从塞勒姆迁来，他们的衰败程度比一般人家略轻。\n\n《屋中画》里，埃比尼泽·霍尔特多年在塞勒姆的商船上做事，每个港口都带回许多奇怪的东西，其中就有那本古老的版画书，最后摆在荒僻农舍的桌上。"
+ },
+ "facts": [
+  {
+   "en": "Edmund Carter has just escaped hanging in the Salem witchcraft.",
+   "zh": "埃德蒙·卡特在塞勒姆巫案中刚刚侥幸逃过绞刑。",
+   "work": "silver-key",
+   "quote": "who had just escaped hanging in the"
+  },
+  {
+   "en": "Pickman's family comes of old Salem stock, with a witch ancestor hanged in 1692.",
+   "zh": "皮克曼家族出自塞勒姆的老族，有一位女巫祖先在1692年被绞死。",
+   "work": "pickman",
+   "quote": "comes of old Salem stock, and had a witch ancestor hanged in 1692"
+  },
+  {
+   "en": "Some of the old families of Dunwich came from Salem in 1692.",
+   "zh": "敦威治一些旧家族是在1692年从塞勒姆迁来的。",
+   "work": "dunwich",
+   "quote": "Salem in 1692, have kept somewhat above the general level of decay"
+  },
+  {
+   "en": "Ebenezer Holt was on a Salem merchantman for years and picked up odd things in every port.",
+   "zh": "埃比尼泽·霍尔特多年在塞勒姆的商船上做事，每个港口都带回奇怪的东西。",
+   "work": "picture",
+   "quote": "Ebenezer was on a Salem merchantman fer years"
+  }
+ ],
+ "checked": "2026-12-11"
+}

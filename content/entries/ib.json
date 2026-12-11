@@ -1,0 +1,32 @@
+{
+ "id": "ib",
+ "summary": {
+  "en": "Ib is the gray stone city beside the still lake, older than Sarnath, whose green beings and sculptures the men of Sarnath destroyed.",
+  "zh": "伊布是静湖边的灰石城，比萨尔纳斯更古老，它的绿色生灵与雕像后来被萨尔纳斯人毁灭。"
+ },
+ "body": {
+  "en": "Ib is the oldest city in 'The Doom That Came to Sarnath'. The story calls it the gray stone city that was as old as the lake itself, and it was inhabited by beings that were odd and ugly, even by the standards of a young world. They were green like the lake and its mists, had bulging eyes, pouting flabby lips and curious ears, and they could not speak. Their worship was of a sea-green idol of the water-lizard Bokrug, and they danced before it when the moon was gibbous. They were the first to kindle fire for ceremonies, and the story hints that they came down from the moon in a mist. The first men who settled nearby marveled at them but also hated them, and disliked the sculptures on the gray monoliths. One day the young warriors of Sarnath marched on Ib and killed its inhabitants, then cast their bodies and the monoliths into the lake. Ib was never rebuilt, and in the story it survives only as a memory kept by the priests and by the feast of its destruction.",
+  "zh": "伊布是《降临萨尔纳斯的灾殃》中最古老的城市。故事称它为与湖一样古老的灰石城，即使在年轻的世界里，它的居民也显得怪异而丑陋。他们和湖水及其雾气一样是绿色的，眼睛凸出，嘴唇松弛下垂，耳朵奇特，而且不会说话。他们敬拜一尊海绿色的石像，那是水中巨蜥波克鲁格的形象，月相盈凸时他们会在石像前跳舞。故事说他们最早为仪式点燃火焰，还暗示他们曾在雾中从月亮降临。最早在附近定居的人既惊奇又憎恶他们，也不喜欢灰石柱上的雕刻。有一天，萨尔纳斯的年轻战士向伊布进军，杀死了城中的居民，并把尸体和石柱都抛进湖中。伊布再未重建，在故事中它只作为祭司记忆里的旧事和那个毁灭纪念日而留存。"
+ },
+ "facts": [
+  {
+   "en": "Ib is the gray stone city that was as old as the lake itself.",
+   "zh": "伊布是一座与湖一样古老的灰石城。",
+   "work": "sarnath",
+   "quote": "the gray stone city of Ib, which was old as the lake itself"
+  },
+  {
+   "en": "Its beings had bulging eyes, pouting flabby lips and curious ears.",
+   "zh": "它的生灵眼睛凸出，嘴唇松弛下垂，耳朵奇特。",
+   "work": "sarnath",
+   "quote": "they had bulging eyes, pouting, flabby lips, and curious ears"
+  },
+  {
+   "en": "The young warriors of Sarnath marched against Ib and slew its inhabitants.",
+   "zh": "萨尔纳斯的年轻战士向伊布进军，杀死了城中的居民。",
+   "work": "sarnath",
+   "quote": "the young warriors, the slingers and the spearmen and the bowmen, marched against Ib and slew all the inhabitants thereof"
+  }
+ ],
+ "checked": "2026-12-11"
+}

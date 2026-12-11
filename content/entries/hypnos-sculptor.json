@@ -1,0 +1,32 @@
+{
+ "id": "hypnos-sculptor",
+ "summary": {
+  "en": "The unnamed sculptor-narrator of Hypnos, who carves a dreamer's busts and is left with only a marble head after his friend's end.",
+  "zh": "《许普诺斯》中未具名的雕塑家叙述者，他为一位梦者塑像，朋友消逝之后，他只剩下一颗大理石头像。"
+ },
+ "body": {
+  "en": "The narrator of Hypnos is a sculptor who meets a friend in a railway station, a man with a godlike brow and grave beauty. He takes him home, makes busts of him, and carves miniature heads in ivory to capture his expressions. Together the two explore the realms beyond waking consciousness with drugs in a tower studio. The friend's ambitions frighten the narrator, and the friend's fear of the night grows. In a London garret the friend sleeps and then wakes in terror as a red-gold shaft of light falls on him. The narrator faints. The friend's only remains are a marble head carved with his name, which the narrator now keeps in despair.",
+  "zh": "《许普诺斯》的叙述者是一位雕塑家，他在火车站遇见了一位朋友，此人额头如神明般高远，容貌庄重而美丽。他把朋友带回家，为他塑像，又用象牙雕出袖珍头像以捕捉他的神情。两人借助药物，在塔楼画室里一同探索清醒之外的领域。朋友的野心令叙述者不安，而朋友对夜晚的恐惧也日益加深。在伦敦的阁楼中，朋友入睡后忽然惊醒，仿佛被一道红金色的光束笼罩。叙述者昏厥过去。朋友留下的唯一遗物，是一颗刻着他名字的大理石头像，叙述者如今绝望地守着它。"
+ },
+ "facts": [
+  {
+   "en": "The friend's brow is described as white as the marble of Pentelicus.",
+   "zh": "朋友的额头被描述为白如彭特利库斯的大理石。",
+   "work": "hypnos",
+   "quote": "His brow was white as the marble of Pentelicus"
+  },
+  {
+   "en": "The narrator makes busts and miniature ivory heads of his friend.",
+   "zh": "叙述者为朋友塑造半身像，并雕刻象牙小头像。",
+   "work": "hypnos",
+   "quote": "chiseled busts of him and carved miniature heads in ivory"
+  },
+  {
+   "en": "A single name, Hypnos, is carved in Attic letters on the marble base.",
+   "zh": "大理石底座上刻着一个名字，Hypnos，用的是阿提卡字母。",
+   "work": "hypnos",
+   "quote": "upon the marble base is carven a single name in the letters of Attica"
+  }
+ ],
+ "checked": "2026-12-11"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "ammi-pierce",
+ "summary": {
+  "en": "The old, half-deranged farmer who lives near the blasted heath and is the only one to tell the story of the strange days.",
+  "zh": "一位年迈、精神有些失常的老农，住在焦枯荒原附近，是唯一讲述那段怪事的人。"
+ },
+ "body": {
+  "en": "Ammi Pierce is the old man of The Colour Out of Space who tells the narrator what happened in the strange days. He lives in an ancient, tottering cottage near the open fields and travelled roads around Arkham. He was forty when the meteorite fell, and he saw the strange colour in the globule, in the spring vegetation and at an attic window. He was the one who drove to Nahum's place when the well began to glow.\n\nAfterwards Ammi is the only person who still visits the farm. The narrator says his head has been a little queer for years. He will not go near the place again, and he is glad the reservoir will soon blot it out.",
+  "zh": "阿米·皮尔斯是《星之彩》中的老人，他向叙述者讲述了“怪事”的经过。他住在一座摇摇欲坠的古老小屋里，那里树林开始变得稠密，附近是阿卡姆周围的田野和来往的路。陨石落下时，他已经四十岁，还在教授们的测试现场。他在那颗球体里、春天的植物中，还在阁楼的窗口，都看见过那种奇异的颜色。井开始发光时，他正是赶到纳胡姆家里的人。\n\n之后，阿米是唯一还去农场的人。叙述者说他的脑子这些年有些不正常，此后再也没有恢复过来。他不愿再靠近那个地方，而水库很快就会把那里淹没，他对此感到高兴。"
+ },
+ "facts": [
+  {
+   "en": "Ammi, whose head has been a little queer for years, is the only one who still remains.",
+   "zh": "阿米的脑子这些年有些不正常，却是唯一还留在那里的人。",
+   "work": "colour",
+   "quote": "Ammi, whose head has been a little queer for years"
+  },
+  {
+   "en": "It was Ammi, on one of his rare visits, who first realized that the well water was no longer good.",
+   "zh": "是阿米在一次难得的来访中，首先察觉井水已经不能喝了。",
+   "work": "colour",
+   "quote": "it was Ammi, on one of his rare visits, who first realized that"
+  },
+  {
+   "en": "Ammi would never go near the place again.",
+   "zh": "阿米再也不愿靠近那个地方。",
+   "work": "colour",
+   "quote": "Ammi would never go near the place again"
+  }
+ ],
+ "checked": "2026-12-11"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "ulthar",
+ "summary": {
+  "en": "Ulthar is the small town beyond the river Skai in 'The Cats of Ulthar', where a caravan's visit leads to a law against killing cats.",
+  "zh": "乌撒是斯凯河彼岸的小镇，在《乌撒的猫》中，一支商队的造访引出了禁止杀猫的法律。"
+ },
+ "body": {
+  "en": "Ulthar is a small town in 'The Cats of Ulthar', and the story says it lies beyond the river Skai. Its narrow cobbled streets and its marketplace are busy with the twice-yearly visits of roving folk. The town's real trouble is an old cotter and his wife who live in a dark hovel under spreading oaks, and who trap and kill the cats of their neighbors. The villagers fear them more than they hate them, and no one dares to confront them. When a caravan of dark wanderers from the South comes through, a small boy named Menes loses his black kitten and prays to the sky, and that night the wanderers leave. In the morning every cat in the town has vanished, only to come back a day later, sleek and purring. A week later, the old couple cannot be seen, and when the burgomaster and two men break in, they find two cleanly picked skeletons and a number of beetles. The burgesses then pass a law that no man may kill a cat in Ulthar. The town's story is told as far away as Hatheg and Nir.",
+  "zh": "乌撒是《乌撒的猫》中的一座小镇，故事说它位于斯凯河的彼岸。它狭窄的鹅卵石街道和集市因为流动的人群每年两次到来而热闹。小镇真正的麻烦来自一对老农夫妇，他们住在大树荫下一座阴暗的小屋里，捕杀邻居的猫。村民畏惧他们甚于憎恨他们，没有人敢上门理论。一支来自南方、身份神秘的商队到来，年幼的孤儿美尼斯丢了他的黑猫，他向天空祈祷。当夜商队离去。第二天早上，全镇的猫都不见了，一天之后它们又回来了，个个光亮肥硕，咕噜作响。一周后，老夫妇再也不见踪影。镇长带着两名男子闯进小屋，发现地上只有两具被啃得干干净净的人骨，角落里爬着许多奇怪的甲虫。镇民随后通过了一条法律：在乌撒，任何人都不得杀猫。这件事的讲述甚至传到了哈特赫与尼尔。"
+ },
+ "facts": [
+  {
+   "en": "The story says Ulthar lies beyond the river Skai.",
+   "zh": "故事说乌撒位于斯凯河的彼岸。",
+   "work": "ulthar",
+   "quote": "in Ulthar, which lies beyond the river Skai"
+  },
+  {
+   "en": "The burgesses later passed a law that no man may kill a cat.",
+   "zh": "镇民后来通过了一条法律：任何人都不得杀猫。",
+   "work": "ulthar",
+   "quote": "in Ulthar no man may kill a cat"
+  },
+  {
+   "en": "The cats were seen pacing in a circle around the old couple's cottage.",
+   "zh": "人们看见猫在老夫妇的小屋周围列队绕圈。",
+   "work": "ulthar",
+   "quote": "pacing very slowly and solemnly in a circle around the cottage"
+  },
+  {
+   "en": "The searchers found two cleanly picked human skeletons in the cottage.",
+   "zh": "搜查者在小屋里发现了两具被啃得干干净净的人骨。",
+   "work": "ulthar",
+   "quote": "two cleanly picked human skeletons on the earthen floor"
+  }
+ ],
+ "checked": "2026-12-11"
+}

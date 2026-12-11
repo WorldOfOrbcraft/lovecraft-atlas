@@ -1,0 +1,26 @@
+{
+ "id": "francis-thurston",
+ "summary": {
+  "en": "Francis Wayland Thurston is the Boston narrator of The Call of Cthulhu, who inherits his uncle's papers and follows the cult.",
+  "zh": "弗朗西斯·韦兰德·瑟斯顿是《克苏鲁的呼唤》的波士顿叙述者，他继承了叔祖父的文件，并追查这个教团。"
+ },
+ "body": {
+  "en": "Francis Wayland Thurston is the narrator of The Call of Cthulhu, and the story's footnote says that the illustration was found among his papers. He inherits the papers of his grand-uncle, Professor Angell, and moves the files to his quarters in Boston. He finds a locked box with a clay bas-relief and notes on a cult. At first he is a materialist who dismisses the dreams and press cuttings as coincidence, and he visits the sculptor Wilcox in Providence to rebuke him. Later he travels to New Orleans to talk with Legrasse, then to Dunedin, Sydney and Oslo to trace the Alert and its survivor. He ends his account by fearing that he too will die, since he knows too much.",
+  "zh": "弗朗西斯·韦兰德·瑟斯顿是《克苏鲁的呼唤》的叙述者，故事的注释说，那幅插图是在他的文件中找到的。他继承了叔祖父安吉尔教授的文件，把它们搬到自己在波士顿的住处。他在一个上锁的箱子里找到一块泥质浮雕和关于教团的笔记。起初他是个唯物主义者，把梦境与剪报都看作巧合，还曾到普罗维登斯去责备雕塑家威尔科克斯。之后他前往新奥尔良与勒格拉斯交谈，又去达尼丁、悉尼和奥斯陆，追查“警戒号”与它的幸存者。他在叙述结尾担心自己也会死，因为他知道得太多了。"
+ },
+ "facts": [
+  {
+   "en": "The illustration is found among the papers of Francis Wayland Thurston of Boston.",
+   "zh": "这幅插图是在波士顿的弗朗西斯·韦兰德·瑟斯顿的文件中找到的。",
+   "work": "cthulhu",
+   "quote": "Found among the papers of the late Francis Wayland"
+  },
+  {
+   "en": "The narrator's uncle dies after the winter of 1926-27, leaving him the papers.",
+   "zh": "叙述者的叔祖父在1926至1927年的冬天去世，把文件留给了他。",
+   "work": "cthulhu",
+   "quote": "My knowledge of the thing began in the winter of 1926-27 with the death"
+  }
+ ],
+ "checked": "2026-12-11"
+}

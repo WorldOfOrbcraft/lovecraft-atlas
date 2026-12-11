@@ -1,0 +1,26 @@
+{
+ "id": "george-angell",
+ "summary": {
+  "en": "Professor George Gammell Angell is the Providence scholar whose notes on dreams and a cult begin the story.",
+  "zh": "乔治·甘默尔·安吉尔教授是普罗维登斯的学者，他关于梦境与教团的笔记引出了整个故事。"
+ },
+ "body": {
+  "en": "Professor George Gammell Angell is the emeritus professor of Semitic languages at Brown University, an authority on ancient inscriptions, and the narrator's grand-uncle. The text says he dies at the age of ninety-two in the winter of 1926-27, after a fall on a steep hill street near the waterfront, and that his death is put down to a heart lesion. His heir doubts the explanation. Before his death he collects dreams from many friends and a large body of press cuttings for March 1925. He questions the sculptor Wilcox closely and records the Legrasse account in his manuscript. The text suggests that he had learned too much, and his heir fears the same fate.",
+  "zh": "乔治·甘默尔·安吉尔教授是布朗大学闪米特语言的荣誉教授，也是古代铭文的权威，是叙述者的叔祖父。原文说他在1926至1927年的冬天、九十二岁时，在靠近海边的陡峭街道上摔倒身亡，死因被归为心脏病。他的继承人对这种解释存疑。去世前，他向许多朋友收集梦境，又积累了大量1925年3月前后的剪报。他仔细询问雕塑家威尔科克斯，并在手稿中记下勒格拉斯的叙述。原文暗示他知道得太多，他的继承人也担心同样的命运。"
+ },
+ "facts": [
+  {
+   "en": "Professor George Gammell Angell is an emeritus professor of Semitic languages.",
+   "zh": "乔治·甘默尔·安吉尔教授是闪米特语言荣誉教授。",
+   "work": "cthulhu",
+   "quote": "George Gammell Angell, Professor Emeritus of Semitic"
+  },
+  {
+   "en": "He teaches at Brown University in Providence, Rhode Island.",
+   "zh": "他任教于罗得岛普罗维登斯的布朗大学。",
+   "work": "cthulhu",
+   "quote": "languages in Brown University, Providence, Rhode Island. Professor"
+  }
+ ],
+ "checked": "2026-12-11"
+}

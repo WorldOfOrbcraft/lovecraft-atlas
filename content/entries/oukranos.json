@@ -1,0 +1,26 @@
+{
+ "id": "oukranos",
+ "summary": {
+  "en": "The river Oukranos is the waterway up which Randolph Carter's dream galleys once sailed past Thran in 'The Silver Key'.",
+  "zh": "奥克拉诺斯河是《银钥匙》中卡特梦中的帆船曾经溯流而上的河流，途经斯兰的镀金尖塔。"
+ },
+ "body": {
+  "en": "The river Oukranos is a waterway in the dream lands that Randolph Carter once knew in 'The Silver Key'. In his youth his galleys sailed up it, past the gilded spires of Thran, on journeys to the strange and ancient cities beyond space. When middle age hardened upon him he lost the means to make such voyages, and the river became a memory rather than a route. The story does not describe its banks or its course, so the river exists chiefly as a symbol of the wonder Carter has lost. Its gilded towns and the smell of the waters are for him the lost world of childhood, which he cannot reach again without the key.",
+  "zh": "奥克拉诺斯河是《银钥匙》中伦道夫·卡特曾经熟悉的梦境之地的一条水道。年轻时，他的帆船溯流而上，经过镀金的斯兰尖塔，前往太空彼端那些奇异而古老的城市。中年使他变得僵硬之后，他失去了这种航行的能力，河流于是从一条路径变成了回忆。故事没有描写它的河岸或河道，因此这条河主要是卡特所失去的奇迹的象征。它那些镀金的城镇与水中的气息，对他来说就是童年失落的世界，没有那把钥匙，他再也无法抵达。"
+ },
+ "facts": [
+  {
+   "en": "His galleys once sailed up the river Oukranos past the gilded spires of Thran.",
+   "zh": "他的帆船曾经溯奥克拉诺斯河而上，经过斯兰的镀金尖塔。",
+   "work": "silver-key",
+   "quote": "galleys sail up the river Oukranos past the gilded spires of Thran"
+  },
+  {
+   "en": "Carter lost the key to the gate of dreams.",
+   "zh": "卡特丢失了梦之门的钥匙。",
+   "work": "silver-key",
+   "quote": "he lost the key to the gate of dreams"
+  }
+ ],
+ "checked": "2026-12-11"
+}

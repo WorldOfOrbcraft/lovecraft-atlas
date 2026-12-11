@@ -1,0 +1,26 @@
+{
+ "id": "providence",
+ "summary": {
+  "en": "Providence is the Rhode Island city where Professor Angell lives and where the sculptor Wilcox begins his strange dreams.",
+  "zh": "普罗维登斯是罗得岛的城市，安吉尔教授住在这里，雕塑家威尔科克斯的怪梦也从这里开始。"
+ },
+ "body": {
+  "en": "Providence is the city where the threads of The Call of Cthulhu gather. Professor George Gammell Angell, the narrator's grand-uncle, is an emeritus professor of Semitic languages at Brown University, and he lives on Williams Street. He dies in the winter of 1926-27 after a fall on a steep hill street near the waterfront. The narrator moves the professor's papers to Boston, where he finds a clay bas-relief and notes on a cult. The sculptor Henry Anthony Wilcox, a young man of known genius and great eccentricity, visits the professor in March 1925 with the damp relief. He lives alone in the Fleur-de-Lys Building on Thomas Street, near the Rhode Island School of Design. Wilcox tells of dreams of a Cyclopean city and of a voice that calls Cthulhu. Providence is where the dreams begin and where the first clear trace of the cult is found. Wilcox is known only to a small circle of esthetes from other towns, and the Providence Art Club has found him quite hopeless.",
+  "zh": "普罗维登斯是《克苏鲁的呼唤》中各条线索汇聚的城市。乔治·甘默尔·安吉尔教授是叙述者的叔祖父，是布朗大学闪米特语言的荣誉教授，住在威廉街。他在1926至1927年的冬天因为在靠近海边的陡峭街道上摔倒而去世。叙述者把教授的文件搬到波士顿，在其中找到一块泥质浮雕和关于一个教团的笔记。雕塑家亨利·安东尼·威尔科克斯是一位天赋出众却古怪的年轻人，1925年3月带着湿润的浮雕来拜访教授。他独自住在托马斯街的百合花大楼里，离罗得岛设计学院不远。威尔科克斯讲述梦见巨石城市与一个呼唤克苏鲁之声的经过。普罗维登斯是梦境开始的地方，也是人们第一次清楚找到这个教团踪迹的地方。"
+ },
+ "facts": [
+  {
+   "en": "Angell is an emeritus professor of Semitic languages at Brown University in Providence.",
+   "zh": "安吉尔是普罗维登斯布朗大学的闪米特语言荣誉教授。",
+   "work": "cthulhu",
+   "quote": "languages in Brown University, Providence, Rhode Island. Professor"
+  },
+  {
+   "en": "Wilcox lives in the Fleur-de-Lys Building on Thomas Street.",
+   "zh": "威尔科克斯住在托马斯街的百合花大楼里。",
+   "work": "cthulhu",
+   "quote": "Wilcox still lived alone in the Fleur-de-Lys Building in Thomas"
+  }
+ ],
+ "checked": "2026-12-11"
+}

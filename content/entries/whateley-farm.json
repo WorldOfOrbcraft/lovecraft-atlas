@@ -1,0 +1,26 @@
+{
+ "id": "whateley-farm",
+ "summary": {
+  "en": "The Whateley farmhouse is the isolated home where Wilbur is born and where the family's strange rites take place.",
+  "zh": "惠特利农舍是孤立的住所，威尔伯在这里出生，家族的怪异仪式也在这里进行。"
+ },
+ "body": {
+  "en": "The Whateley farmhouse is the isolated home where Wilbur Whateley is born in 1913. The story places it on a farm, four miles from the village and a mile and a half from any other dwelling. Its rear is buried in the rocky hillside, and its upper story is boarded up and later rebuilt. Old Whateley fits a downstairs room with shelves for old books, and a cleated runway leads up to a plank door in the upper story. Nearby sheds hold the books and, for a time, the cattle. A strong odor seems to rise from the sealed rooms. In 1928 the house is wrecked, and its ruins are left stained with a tarry stickiness.",
+  "zh": "惠特利农舍是孤立的住所，威尔伯·惠特利于1913年在这里出生。故事说它位于一片农场上，离村子四英里，离别的住户也有一英里半。后墙埋进多石的山坡，上层被钉死，后来又重新修整。老惠特利在楼下一间屋子里装上书架，一条带横档的斜道通向上层的一扇木门。附近的棚屋先后存放过书本与牛群。被封死的房间里似乎不断冒出一股怪味。1928年农舍被毁，废墟上留下了焦油般的黏腻污迹。"
+ },
+ "facts": [
+  {
+   "en": "The farmhouse stands four miles from the village.",
+   "zh": "农舍离村子四英里。",
+   "work": "dunwich",
+   "quote": "farmhouse set against a hillside four miles from the village and a mile"
+  },
+  {
+   "en": "The farm lies in a large and partly inhabited setting.",
+   "zh": "农场所在之处宽阔，只有部分有人居住。",
+   "work": "dunwich",
+   "quote": "in a large and partly inhabited"
+  }
+ ],
+ "checked": "2026-12-11"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "mnar",
+ "summary": {
+  "en": "Mnar is the remote land where the still lake, the great city of Sarnath and the river Ai lie in 'The Doom That Came to Sarnath'.",
+  "zh": "姆纳尔是《降临萨尔纳斯的灾殃》中的偏远之地，静湖、萨尔纳斯城与艾河都在这里。"
+ },
+ "body": {
+  "en": "Mnar is the land in which 'The Doom That Came to Sarnath' is set. The story first describes it as a place with a vast still lake that is fed by no stream and out of which no stream flows. The land is remote from most other lands, both of waking and of dream, and the story suggests that this remoteness is why the old sculptures of Ib survived so long. After many eons, dark shepherd folk with their fleecy flocks came to Mnar and built the towns of Thraa, Ilarnek and Kadatheron along the winding river Ai. Later, hardier tribes pushed to the lake's border and raised Sarnath where precious metals were found in the earth. Over the centuries the kings of Mnar, and of many neighboring lands, came to rule from Sarnath, and caravans carried metals and luxury goods along the routes that linked the towns. The land's history turns on the destruction of Ib and the doom that followed. After that the caravans stopped, the travelers avoided the ruined shore, and only the lake remained. Mnar is a land of settled prosperity, conquest and then silence.",
+  "zh": "姆纳尔是《降临萨尔纳斯的灾殃》的故事发生之地。故事起先把它描写成一个有着广阔静湖的地方：湖水没有河流注入，也没有河水流出。这片土地远离世上大多数其他地方，无论是清醒的世界还是梦境的世界，故事暗示，正是这种偏远使伊布古老的雕像得以留存很久。经过无数岁月，牧羊的黑肤部落带着羊群来到姆纳尔，沿着曲折的艾河建起了锡拉、伊拉尔内克与卡达塞隆。后来，更加强悍的部族向湖边推进，在出产贵金属的地方建起了萨尔纳斯。几个世纪里，姆纳尔及周边许多国家的君主都从萨尔纳斯统治，商队沿着连接各城的道路运送金属与奢侈品。这片土地的历史转折在于伊布的毁灭与随之而来的灭顶之灾。之后商队停止，旅人避开废墟般的湖岸，只剩下这片湖水。姆纳尔是一片先繁荣、后征服、最终归于沉寂的土地。"
+ },
+ "facts": [
+  {
+   "en": "Mnar has a vast still lake that is fed by no stream.",
+   "zh": "姆纳尔有一片广阔的静湖，没有河流注入。",
+   "work": "sarnath",
+   "quote": "a vast still lake that is fed by no stream"
+  },
+  {
+   "en": "The land is remote from most other lands, both of waking and of dream.",
+   "zh": "这片土地远离世上大多数其他地方，无论是清醒的世界还是梦境的世界。",
+   "work": "sarnath",
+   "quote": "remote from most other lands, both of waking and of dream"
+  },
+  {
+   "en": "Sarnath was built where precious metals were found in the earth.",
+   "zh": "萨尔纳斯建在出产贵金属的地方。",
+   "work": "sarnath",
+   "quote": "at a spot where precious metals were found in the earth"
+  }
+ ],
+ "checked": "2026-12-11"
+}

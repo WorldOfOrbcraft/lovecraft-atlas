@@ -1,0 +1,32 @@
+{
+ "id": "harley-warren",
+ "summary": {
+  "en": "Randolph Carter's closest friend, a student of forbidden books, who goes down into a cemetery crypt and does not return.",
+  "zh": "伦道夫·卡特最亲密的朋友，一名研读禁书的人，他走入墓地的墓穴后便再也没有回来。"
+ },
+ "body": {
+  "en": "Harley Warren is the central absent figure of The Statement of Randolph Carter. Carter has been his closest friend for five years and a partial sharer of his researches into the unknown. Warren owns a vast collection of strange books on forbidden subjects, most of them in languages Carter cannot read, and he carries one fiend-inspired volume in his pocket.\n\nWarren talks calmly of why certain corpses never decay but rest firm and fat in their tombs for a thousand years. On a night in an ancient cemetery, he goes down a flight of stone steps beneath a slab, and his voice on the telephone turns to horror, then despair. The last words from the crypt declare that Warren is dead.",
+  "zh": "哈利·沃伦是《伦道夫·卡特的陈述》中那位始终不在场的核心人物。卡特做他最亲密的朋友已有五年，也部分地参与了他对未知领域那些可怕的研究。沃伦收藏着大批关于禁忌主题的奇书，大多用卡特看不懂的语言写成，他还随身带着一本被恶魔启发的书。\n\n沃伦平静地谈论，为什么有些尸体永远不腐，而在墓中坚实丰满地躺上一千年。卡特说，这番话让他心里发毛。在一座古老的墓地里，沃伦沿着石板下的石阶走了下去，电话里传来的声音先是惊恐，然后是绝望。卡特说他已经不知道他们当初究竟在找什么，而墓穴里最后传出的话宣告：沃伦已经死了。"
+ },
+ "facts": [
+  {
+   "en": "Carter says he does not know what has become of Harley Warren.",
+   "zh": "卡特说，他不知道哈利·沃伦去了哪里。",
+   "work": "statement",
+   "quote": "I do not know what has become of Harley Warren"
+  },
+  {
+   "en": "Warren always dominated Carter, and sometimes Carter feared him.",
+   "zh": "沃伦一直支配着卡特，有时卡特还害怕他。",
+   "work": "statement",
+   "quote": "Warren always dominated me, and sometimes I feared him"
+  },
+  {
+   "en": "Warren talks of why certain corpses never decay but rest firm and fat in their tombs.",
+   "zh": "沃伦谈论为什么有些尸体永远不腐，而在墓中坚实丰满地躺着。",
+   "work": "statement",
+   "quote": "why certain corpses never decay, but rest firm and fat in their tombs for a thousand years"
+  }
+ ],
+ "checked": "2026-12-11"
+}

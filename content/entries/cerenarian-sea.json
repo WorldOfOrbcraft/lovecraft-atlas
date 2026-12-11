@@ -1,0 +1,32 @@
+{
+ "id": "cerenarian-sea",
+ "summary": {
+  "en": "The Cerenarian Sea is the water on which the galleys of Celephaïs sail out to the place where the sea meets the sky in 'Celephaïs'.",
+  "zh": "塞勒纳利亚海是《塞勒菲斯》中塞勒菲斯的帆船驶出的海域，船只一直驶向海与天相接之处。"
+ },
+ "body": {
+  "en": "The Cerenarian Sea is the water that the galleys of Celephaïs sail into when they leave the harbour in 'Celephaïs'. The story calls it billowy, and it leads outward toward the horizon, where the sea meets the sky. The voyage is long: for several days the ships glide over the waves until they come to that horizon, and there they do not stop but rise into the blue above the water. Below the keel the crew can see strange lands, rivers and cities of great beauty, lying in a sunshine that never seems to fade. The sea is therefore not only a body of water but a road into the sky. Its extent is never measured in the story, and it is simply the route by which a dreamer can reach the clouds and the city of Serannian. In the story a voyage over it does not feel like sailing at all, but like a gentle drift that the dreamer accepts without question.",
+  "zh": "在《塞勒菲斯》中，塞勒纳利亚海是塞勒菲斯的帆船离开港口后驶入的水域。故事称它波涛起伏，它通向地平线，那里海与天相接。航程很长：船只在波浪间滑行了好几天，才抵达那条地平线。到了那里，它们并不停下，而是升入水面之上的蓝色之中。在龙骨之下，船员们可以看到奇异的土地、河流与美丽的城市，它们沐浴在似乎永远不会褪去的阳光里。因此，这片海不仅是水域，也是通往天空的道路。故事从未量度它的广阔，它只是梦者抵达云端与塞兰尼安城的路线。在故事里，驶过它的航程并不像航行，倒像是梦者毫不怀疑地接受的一种轻柔漂流。"
+ },
+ "facts": [
+  {
+   "en": "The galleys sail out into the billowy Cerenarian Sea that leads to the sky.",
+   "zh": "帆船驶入波涛起伏、通向天空的塞勒纳利亚海。",
+   "work": "celephais",
+   "quote": "out into the billowy Cerenarian Sea that leads to the sky"
+  },
+  {
+   "en": "The galley reaches the place where the sea meets the sky.",
+   "zh": "帆船抵达海与天相接的地方。",
+   "work": "celephais",
+   "quote": "where the sea meets the sky"
+  },
+  {
+   "en": "The galley floats in the blue of the sky among fleecy clouds.",
+   "zh": "帆船漂浮在蓝天之中，周围是絮状的云。",
+   "work": "celephais",
+   "quote": "floated easily in the blue of the sky among fleecy clouds tinted with rose"
+  }
+ ],
+ "checked": "2026-12-11"
+}

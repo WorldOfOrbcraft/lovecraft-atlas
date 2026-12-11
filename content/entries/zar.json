@@ -1,0 +1,32 @@
+{
+ "id": "zar",
+ "summary": {
+  "en": "Zar is the first land the White Ship passes in 'The White Ship', a terraced shore where the dreams and thoughts of beauty dwell.",
+  "zh": "扎尔是《白船》中白船最先经过的土地，那是一片布满阶地的岸边，美的梦与思想栖居于此。"
+ },
+ "body": {
+  "en": "Zar is the first land the White Ship reaches in 'The White Ship'. Basil Elton sees its lordly terraces rising from the sea, dotted with trees and with the gleaming white roofs and colonnades of strange temples. The bearded man who guides the ship tells him that this is where the dreams and thoughts of beauty dwell, the ones that come to men once and then are forgotten. Basil recognises among its sights things he had glimpsed through the mists beyond the horizon or in the phosphorescent depths of the sea. The land holds the visions of young poets who died in want before the world could learn of what they dreamed. Yet no one may set foot on its sloping meadows, for those who do may never return to their native shore. The White Ship sails on without landing, leaving Zar behind as a sight of beauty and warning.",
+  "zh": "扎尔是《白船》中白船最先抵达的土地。巴兹尔·埃尔顿看见它巍峨的阶地从海中升起，点缀着树木，还有奇异神殿闪亮的白色屋顶与柱廊。引导这艘船的留须男子告诉他，这里是美的梦与思想的栖居之地，那些曾经来到人间又被遗忘的东西都在这里。巴兹尔认出了其中的许多景象，它们他曾在地平线外的雾里，或在海水发光的深处隐约见过。这里还保存着年轻诗人的幻象，他们在世人了解他们所梦所见之前就已贫困而死。然而没有人能踏上它倾斜的草地，因为踏上的人便再也回不到故乡的海岸。白船没有靠岸，就这样驶离，把扎尔留在身后，它既是美的景象，也是一道警告。"
+ },
+ "facts": [
+  {
+   "en": "The Land of Zar is where the dreams and thoughts of beauty dwell.",
+   "zh": "扎尔之地是美的梦与思想栖居之处。",
+   "work": "white-ship",
+   "quote": "the Land of Zar, where dwell all the dreams and thoughts of beauty"
+  },
+  {
+   "en": "Whoever treads its meadows may never return to his native shore.",
+   "zh": "踏上它草地的人可能再也回不到故乡的海岸。",
+   "work": "white-ship",
+   "quote": "may nevermore return to his native shore"
+  },
+  {
+   "en": "The ship sails away from the templed terraces of Zar.",
+   "zh": "白船驶离了扎尔布满神殿的阶地。",
+   "work": "white-ship",
+   "quote": "As the White Ship sailed silently away from the templed terraces of Zar"
+  }
+ ],
+ "checked": "2026-12-11"
+}

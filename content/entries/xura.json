@@ -1,0 +1,32 @@
+{
+ "id": "xura",
+ "summary": {
+  "en": "Xura is the Land of Pleasures Unattained that the White Ship passes in 'The White Ship', a blossoming coast that carries the smell of plague.",
+  "zh": "苏拉是《白船》中白船驶过的“未得之乐之地”，一片繁花似锦的海岸，却带着瘟疫的气味。"
+ },
+ "body": {
+  "en": "Xura is a land in 'The White Ship' that the voyage passes after Zar and before the Land of Fancy. Its coast is gay with blossoms of every color, with groves and bowers beneath a high sun, and the sound of song and laughter drifts from beyond the trees. Basil is drawn toward it and urges the rowers on, eager to reach the scene. Then a wind blows over the flowery meadows and brings a heavy stench of plague-stricken towns and uncovered cemeteries. The bearded man speaks only when the ship is already sailing madly away, naming the land as the Land of Pleasures Unattained. Xura thus appears as a paradise that is also a grave, and the voyage passes it without a landing.",
+  "zh": "苏拉是《白船》中的一个地方，航程在扎尔之后、幻想之地之前经过它。它的海岸开满各色的花，高悬的太阳下是林荫与凉亭，树林那边不断飘来歌声与笑声。巴兹尔被它吸引，催促桨手加快速度，急于抵达那个地方。接着，一阵风吹过开花的草地，带来了瘟疫城镇与暴露的墓地那种沉重的腐臭。留须男子直到船已经疯狂地驶离时才开口，说出这片土地的名字：未得之乐之地。因此，苏拉是一处既像乐园又像坟墓的地方，航程经过了它，却没有靠岸。"
+ },
+ "facts": [
+  {
+   "en": "This is Xura, the Land of Pleasures Unattained.",
+   "zh": "这里是苏拉，未得之乐之地。",
+   "work": "white-ship",
+   "quote": "This is Xura, the Land of Pleasures Unattained"
+  },
+  {
+   "en": "A wind brings the smell of plague-stricken towns.",
+   "zh": "一阵风带来了瘟疫城镇的气味。",
+   "work": "white-ship",
+   "quote": "the lethal, charnel odour of plague-stricken towns"
+  },
+  {
+   "en": "The coast is gay with blossoms of every hue.",
+   "zh": "海岸开满了各色的花。",
+   "work": "white-ship",
+   "quote": "a pleasant coast gay with blossoms of every hue"
+  }
+ ],
+ "checked": "2026-12-11"
+}

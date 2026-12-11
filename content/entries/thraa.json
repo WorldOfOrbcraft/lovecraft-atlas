@@ -1,0 +1,26 @@
+{
+ "id": "thraa",
+ "summary": {
+  "en": "Thraa is one of the towns the shepherd folk built on the river Ai in Mnar, whose travelers marveled at the domes of Sarnath.",
+  "zh": "锡拉是牧羊人在姆纳尔的艾河边建起的城镇之一，它的旅人曾惊叹于萨尔纳斯的穹顶。"
+ },
+ "body": {
+  "en": "Thraa is a town on the river Ai in 'The Doom That Came to Sarnath'. It was among the first towns built by the dark shepherd folk who came to Mnar after many eons. Its travelers were regular visitors to Sarnath, and they marveled at the shining domes that crowned the city's houses, which no other city had. The story also gives a small glimpse of Thraa's craft. At the great feast, the pearls of the wave-washed Mtal were dissolved in the vinegar of Thraa, an odd delicacy for the rich. Thraa is therefore a place of trade and of skilled artisans, a town that stood between the lake and the wider world without ever being the center of power.",
+  "zh": "锡拉是《降临萨尔纳斯的灾殃》中艾河边的一座城镇。它是牧羊人在经历无数岁月后来到姆纳尔时最早建起的城镇之一。它的旅人常去萨尔纳斯，惊叹于那里屋顶上闪亮的穹顶，那是别的城市所没有的。故事还透露了锡拉的一点手艺：盛宴上，被海浪冲刷过的米塔尔的珍珠，被溶解在锡拉的醋里，成为富人的一道奇食。因此，锡拉是一座贸易与工匠之城，位于湖与外部世界之间，却从未成为权力的中心。"
+ },
+ "facts": [
+  {
+   "en": "Travelers from Thraa marveled at the shining domes of Sarnath.",
+   "zh": "锡拉的旅人惊叹于萨尔纳斯闪亮的穹顶。",
+   "work": "sarnath",
+   "quote": "travelers from Thraa and Ilarnek and Kadatheron marveled at the shining domes"
+  },
+  {
+   "en": "At the feast, pearls were dissolved in the vinegar of Thraa.",
+   "zh": "在盛宴上，珍珠被溶解在锡拉的醋里。",
+   "work": "sarnath",
+   "quote": "pearls from wave-washed Mtal dissolved in the vinegar of Thraa"
+  }
+ ],
+ "checked": "2026-12-11"
+}

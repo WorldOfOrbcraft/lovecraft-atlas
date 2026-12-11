@@ -1,0 +1,26 @@
+{
+ "id": "abdul-alhazred",
+ "summary": {
+  "en": "Abdul Alhazred is the mad Arab poet who dreamed of the Nameless City and wrote the Necronomicon.",
+  "zh": "阿卜杜勒·阿尔哈兹莱德是疯狂的阿拉伯诗人，他梦见无名之城，并写下了《死灵之书》。"
+ },
+ "body": {
+  "en": "Abdul Alhazred is the mad Arab poet whom the stories name as the author of the Necronomicon. In The Nameless City, he dreams of the ruined city in the desert and writes the couplet that the narrator later repeats: That is not dead which can eternal lie. In The Festival, a passage attributed to him describes caverns where dead thoughts live and where worms are taught to walk. In The Dunwich Horror, the Latin Necronomicon is said to be his, in the translation of Olaus Wormius. The text presents him as the source of much of the hidden lore that the stories share. He is described only through the books and dreams that bear his name.",
+  "zh": "阿卜杜勒·阿尔哈兹莱德是疯狂的阿拉伯诗人，故事把他称为《死灵之书》的作者。在《无名之城》中，他梦见沙漠里的废墟之城，并写下叙述者后来重复的那两句诗：“那不死的，能永恒地沉睡。”在《节日》中，归在他名下的一段文字描写了死去的思想仍在生活的洞穴，以及被教着行走的蠕虫。在《敦威治恐怖事件》里，拉丁文的《死灵之书》据说出自他的手笔，由奥拉斯·沃尔米乌斯译出。原文把他描写为许多隐秘知识的来源。他只通过那些以他名字为题的书与梦境被人提起。"
+ },
+ "facts": [
+  {
+   "en": "Alhazred dreams of the Nameless City and sings the couplet about death.",
+   "zh": "阿尔哈兹莱德梦见无名之城，并唱出那段关于死亡的诗句。",
+   "work": "nameless-city",
+   "quote": "It was of this place that Abdul Alhazred the mad poet dreamed"
+  },
+  {
+   "en": "The Latin Necronomicon is the mad Arab Alhazred's book in Wormius' translation.",
+   "zh": "拉丁文的《死灵之书》是疯狂的阿拉伯人阿尔哈兹莱德的书，经沃尔米乌斯译出。",
+   "work": "dunwich",
+   "quote": "of the mad Arab Alhazred in Olaus Wormius' Latin"
+  }
+ ],
+ "checked": "2026-12-11"
+}

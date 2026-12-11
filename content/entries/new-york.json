@@ -1,0 +1,32 @@
+{
+ "id": "new-york",
+ "summary": {
+  "en": "Three stories set in New York, from a Cool Air rooming-house to a night walk in Greenwich in He and the Red Hook district of Brooklyn.",
+  "zh": "三篇以纽约为背景的故事：从《冷气》中的寄宿公寓，到《他》中格林尼治的夜行，再到布鲁克林的红钩区。"
+ },
+ "body": {
+  "en": "New York is the real city in which three of these stories are set. In Cool Air, the narrator rents a room in a rooming-house on West Fourteenth Street, a shabby brownstone of Spanish lodgers and noisy street-cars. He finds it more bearable than the other houses he has tried, and the house's strange occupant, Doctor Muñoz, lives on the floor above him. The story uses the street's noise and midday glare to make its horror sharper.\n\nIn He, the narrator comes to New York hoping for poetry in its old streets. He is disappointed by the squalor and foreign crowds, and he begins to walk the older quarters at night, especially the Greenwich section, where he seeks forgotten courts and lanes. He decides the city is dead and full of unsuspected horrors. A cloaked guide leads him through a network of hidden alleys to a house where an old man reveals scenes of earlier times and then a vision of a vast alien city.\n\nIn The Horror at Red Hook, the setting moves across the river to Brooklyn, where the waterfront is a squalid district of brick houses and dark alleys. The detective Malone works there, and the underworld of the city hides cults, smuggling, and secret passages beneath the streets. Taken together, the three stories present New York as an old city whose quiet corners conceal danger.",
+  "zh": "纽约是其中三篇故事真实的背景城市。在《冷气》中，叙述者在西第十四街一座寄宿公寓里租了一间房。这是一座破旧的褐石建筑，住着西班牙裔房客，街上电车声不断。相比他试过的其他房子，它让人勉强能住下去，而这栋房子里古怪的住户穆尼奥斯医生就住在他楼上。故事借街道的喧嚣与正午的强光，衬托出恐怖的锐利。\n\n在《他》中，叙述者来到纽约，本想在古老的街巷里寻找诗意。他很快对这里的破败与外国人群感到失望，于是开始在夜里漫步于老城区，尤其是格林尼治一带，寻找被遗忘的庭院与小巷。他认定这座城市已经死去，充满了人们未曾察觉的恐怖。一个披着斗篷的向导带他穿过隐秘的巷道，来到一座老宅，老人在那里让他看见过去的场景，随后又看见一座庞大而异样的城市。\n\n在《红钩区的恐怖》中，场景转到河对岸的布鲁克林，那里的滨水街区布满砖房和暗巷。探员马隆在那里工作，故事中的城市地下世界藏着教团、走私与街道之下的秘密通道。三篇故事合起来，把纽约写成一座古老的城市，它安静的角落里藏着危险。"
+ },
+ "facts": [
+  {
+   "en": "The narrator of Cool Air rents a room in a house on West Fourteenth Street.",
+   "zh": "《冷气》的叙述者在西第十四街的一座房子里租了一间房。",
+   "work": "cool-air",
+   "quote": "Fourteenth Street which disgusted me much less than the others I had"
+  },
+  {
+   "en": "In He, the narrator hopes to find poetry in the teeming labyrinths of ancient streets.",
+   "zh": "《他》中，叙述者希望在纽约古老而拥挤的街巷迷宫中找到诗意。",
+   "work": "he",
+   "quote": "teeming labyrinths of ancient streets that twist endlessly from"
+  },
+  {
+   "en": "The narrator of He says the city is dead and full of unsuspected horrors.",
+   "zh": "《他》的叙述者说，这座城市已经死去，并充满了未知的恐怖。",
+   "work": "he",
+   "quote": "full of unsuspected horrors"
+  }
+ ],
+ "checked": "2026-12-11"
+}

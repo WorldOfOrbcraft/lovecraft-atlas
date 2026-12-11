@@ -1,0 +1,26 @@
+{
+ "id": "wilbur-whateley",
+ "summary": {
+  "en": "Wilbur Whateley is the unnaturally fast-growing son of Lavinia who seeks the Necronomicon and brings the Dunwich horror.",
+  "zh": "威尔伯·惠特利是拉维尼娅的儿子，发育异常迅速，他去寻找《死灵之书》，并引发了敦威治恐怖事件。"
+ },
+ "body": {
+  "en": "Wilbur Whateley is born at the Whateley farmhouse in Dunwich in February 1913, to Lavinia Whateley, an albino woman with no known husband. He grows at an unnatural pace, walks at seven months and talks at eleven months. Dogs hate him, and he carries a pistol to cross the countryside. As a child he runs up Sentinel Hill ahead of his mother, and he helps his grandfather with the rebuilt rooms and the books. After Old Whateley dies in 1924 he continues the cattle buying with the family's gold. In the winter after the summer of 1927 he travels to Arkham to borrow the Necronomicon from Miskatonic University. Armitage refuses him, and in August 1928 he himself is torn apart by a watchdog in the library. The story presents him as the source of the monstrous horror.",
+  "zh": "威尔伯·惠特利于1913年2月在敦威治的惠特利农舍出生，母亲是拉维尼娅·惠特利，一个白化病女人，没有人知道孩子的父亲是谁。他以不自然的速度长大，七个月就能走路，十一个月就会说话。狗都憎恨他，他穿越乡间时只能带着手枪。小时候，他跑在母亲前面登上哨兵山，还帮祖父整修房间和整理书籍。1924年老惠特利去世后，他继续用家族的金币买牛。1927年夏天之后的那个冬天，他前往阿卡姆，想从米斯卡托尼克大学借《死灵之书》，被阿米蒂奇拒绝。1928年8月，威尔伯本人在图书馆里被看门狗撕碎。故事把他描写为这场怪物灾祸的根源。"
+ },
+ "facts": [
+  {
+   "en": "Wilbur is born on Candlemas in 1913 at the Whateley farm.",
+   "zh": "威尔伯于1913年圣烛节在惠特利农场出生。",
+   "work": "dunwich",
+   "quote": "that Wilbur Whateley was born at 5"
+  },
+  {
+   "en": "His mother is one of the decadent Whateleys, a deformed albino woman.",
+   "zh": "他的母亲是堕落的惠特利家族成员，一个畸形的白化病女人。",
+   "work": "dunwich",
+   "quote": "was one of the decadent Whateleys, a somewhat deformed, unattractive"
+  }
+ ],
+ "checked": "2026-12-11"
+}

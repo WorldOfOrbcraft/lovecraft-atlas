@@ -1,0 +1,32 @@
+{
+ "id": "basil-elton",
+ "summary": {
+  "en": "Basil Elton is the keeper of the North Point light in 'The White Ship', who narrates his voyage and returns to find the light failed.",
+  "zh": "巴兹尔·埃尔顿是《白船》中北角灯塔的看守人，他讲述自己的航行，回来时却发现灯塔的灯已经熄灭。"
+ },
+ "body": {
+  "en": "Basil Elton narrates 'The White Ship' as the keeper of the North Point light, the lighthouse his father and grandfather kept before him. He has spent his life listening to the ocean, which tells him tales of far shores and of ways both past and future. A bearded man beckons him from a White Ship that comes out of the South under the full moon, and Basil walks out to it on a bridge of moonbeams. He sails past the Lands of Zar, Thalarion and Xura without landing, and he stays for aeons in the Land of Fancy before his longing for Cathuria draws him on. The voyage ends in a crash at the basalt pillars.",
+  "zh": "巴兹尔·埃尔顿在《白船》中以北角灯塔看守人的身份讲述自己的故事，这座灯塔是他的父亲与祖父先前看守的。他一生都在倾听大海，大海向他讲述遥远海岸的故事，以及过去与未来的种种道路。一个留须男子在满月之下从南方驶来的白船上向他招手，巴兹尔踏着月光铺成的桥走上了船。他驶过扎尔、塔拉里昂与苏拉，都没有上岸，在幻想之地住了许多个纪元，之后对卡苏利亚的渴望又把他拉走。航程在西方玄武岩柱处以一场撞击告终。"
+ },
+ "facts": [
+  {
+   "en": "He is keeper of the North Point light, which his father and grandfather kept.",
+   "zh": "他是北角灯塔的看守人，这座灯塔曾由他的父亲与祖父看管。",
+   "work": "white-ship",
+   "quote": "I am Basil Elton, keeper of the North Point light that my father and grandfather kept before me"
+  },
+  {
+   "en": "He feels as though he were the last man on the planet.",
+   "zh": "他常常觉得自己像是这个星球上最后的人。",
+   "work": "white-ship",
+   "quote": "as though I were the last man on our planet"
+  },
+  {
+   "en": "He wakes on the platform of his lighthouse after the crash.",
+   "zh": "撞击之后，他醒来时身在灯塔的平台上。",
+   "work": "white-ship",
+   "quote": "beheld myself upon the platform of that lighthouse"
+  }
+ ],
+ "checked": "2026-12-11"
+}

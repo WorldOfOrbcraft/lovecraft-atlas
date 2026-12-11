@@ -1,0 +1,26 @@
+{
+ "id": "noton",
+ "summary": {
+  "en": "Noton is one of the two peaks that enclose Olathoë in 'Polaris', and the narrow pass behind it is the enemy's possible route.",
+  "zh": "诺顿峰是《北极星》中环绕奥拉索埃的两座山峰之一，其背后的狭窄山口是敌人可能的进路。"
+ },
+ "body": {
+  "en": "Noton is a peak in 'Polaris' that stands beside the marble city of Olathoë on the plateau of Sarkia. It is one of the two peaks between which the city lies, the other being Kadiphonek. Its importance in the story lies in the pass behind it. A narrow way runs there, and the dreamer's commander fears that the Inutos might use it to come round unseen and take the citadel while the garrison is unprepared. That fear is the reason the dreamer is sent to a tower, from which he is meant to watch the approaches. Noton is seen in the dreamer's visions as a fixed point in the landscape, the peak against which the city and its defense are set. The story never describes the peak's shape or height.",
+  "zh": "诺顿峰是《北极星》中的一座山峰，紧邻高原萨基亚上的大理石城奥拉索埃。城市正位于它与卡迪福内克峰之间。它在故事中的重要性来自山峰背后的山口。那里有一条狭窄的通道，统帅担心伊努托人可能借此悄悄绕过，在守军毫无准备时夺取要塞。正因为这份担心，梦者才被派到瞭望塔上，负责监视通往城市的各条路径。在梦者的幻象中，诺顿峰是景观里固定不变的参照，城市与防务都是以它为依托来确定的。"
+ },
+ "facts": [
+  {
+   "en": "Noton is named as the peak behind which a narrow pass runs.",
+   "zh": "诺顿峰被点名为背后有一条狭窄山口的山峰。",
+   "work": "polaris",
+   "quote": "by the narrow pass behind the peak Noton"
+  },
+  {
+   "en": "The commander fears the Inutos could use this pass to surprise the garrison.",
+   "zh": "统帅担心伊努托人可能借此山口突袭守军。",
+   "work": "polaris",
+   "quote": "Should the Inutos attempt to gain the citadel by the narrow pass behind the peak Noton"
+  }
+ ],
+ "checked": "2026-12-11"
+}

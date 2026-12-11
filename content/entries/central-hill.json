@@ -1,0 +1,32 @@
+{
+ "id": "central-hill",
+ "summary": {
+  "en": "The church-crowned hill at the heart of Kingsport, where the rite of The Festival begins in a crypt beneath the church.",
+  "zh": "金斯波特中心的教堂山，《节日》中的仪式就始于山顶教堂下的墓穴。"
+ },
+ "body": {
+  "en": "Central Hill is the high ground at the heart of Kingsport, crowned by a great white church. In The Festival, the narrator sees its spire from the road's crest, and on the night of the rite the cloaked crowds converge on the hilltop from every street. They enter the church and go down through a trapdoor in the vault before the pulpit, into a spiral stair cut into the rock beneath the hill.\n\nIn The Silver Key, Randolph Carter remembers a glimpse of the Congregational steeple on Central Hill, with its little round windows blazing in the last light. He is then told that the old white church had long been torn down to make room for a hospital, and that the paper had reported strange burrows or passages found in the rocky hill beneath.",
+  "zh": "中央山是金斯波特中心的高地，山顶矗立着一座大白教堂。在《节日》中，叙述者从路的山脊望见教堂的尖顶。仪式当夜，披着斗篷的人群从每条街巷涌向山顶。他们走进教堂，从祭坛前墓穴中的活板门下去，沿着凿进山下岩石的螺旋石阶向下。\n\n在《银钥匙》中，伦道夫·卡特回忆起中央山上那座公理会教堂的尖顶，小小的圆窗在残照里闪着光。之后他得知，那座旧白教堂早已拆除，为一家医院腾出了地方，而报纸曾报道，在山下的岩石中发现了奇怪的通道。"
+ },
+ "facts": [
+  {
+   "en": "The church-crowned hill is the peak at the centre of the old town.",
+   "zh": "这座教堂山是古镇中心的高地。",
+   "work": "festival",
+   "quote": "dizzy church-crowned central peak"
+  },
+  {
+   "en": "The crowd goes into the church and down into the vaults beneath it.",
+   "zh": "人群走进教堂，从祭坛前的活板门下到墓穴之中。",
+   "work": "festival",
+   "quote": "the trapdoor of the vaults which yawned loathsomely open just before the pulpit"
+  },
+  {
+   "en": "The old white church has been torn down to make room for a hospital.",
+   "zh": "旧白教堂已经拆除，为一家医院腾出了地方。",
+   "work": "silver-key",
+   "quote": "been torn down to make room for the Congregational Hospital"
+  }
+ ],
+ "checked": "2026-12-11"
+}

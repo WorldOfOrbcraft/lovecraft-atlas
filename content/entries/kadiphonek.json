@@ -1,0 +1,26 @@
+{
+ "id": "kadiphonek",
+ "summary": {
+  "en": "Kadiphonek is the other peak between which Olathoë lies in 'Polaris', named beside Noton as the city's frame.",
+  "zh": "卡迪福内克峰是《北极星》中奥拉索埃所夹的另一座山峰，与诺顿峰并列构成城市的边框。"
+ },
+ "body": {
+  "en": "Kadiphonek appears in 'Polaris' only as one of the two peaks that enclose the marble city of Olathoë. The story describes the city as resting in a hollow between these peaks, on the plateau of Sarkia, and it names Kadiphonek beside Noton each time the city's position is given. Noton is the peak linked to the narrow pass that the enemy might use, while Kadiphonek simply completes the frame. The text does not say how high the peak is, what it looks like, or whether any route crosses it. What it does tell us is that the two peaks together form the setting in which the dreamer, asleep, keeps returning to watch the city lying still between them. Kadiphonek is therefore a landmark rather than a place of action, and its role is to define where Olathoë is.",
+  "zh": "卡迪福内克峰在《北极星》中只以一种身份出现：它是夹住大理石城奥拉索埃的两座山峰之一。故事写这座城坐落于萨基亚高原上两峰之间的低谷中，每次说到城市的位置，都把它与诺顿峰并列。诺顿峰与敌人可能利用的狭窄山口相连，而卡迪福内克峰则只是完成了这个边框。文本没有说它有多高、模样如何，也没有说是否有路线翻越它。它告诉我们的是，两座山峰合起来构成了梦者在睡梦中反复回望的场景：城市静静地躺在它们之间。因此，卡迪福内克峰是一个地标，而不是行动的场所，它的作用是确定奥拉索埃的位置。"
+ },
+ "facts": [
+  {
+   "en": "Olathoë lies between Noton and Kadiphonek.",
+   "zh": "奥拉索埃位于诺顿峰与卡迪福内克峰之间。",
+   "work": "polaris",
+   "quote": "betwixt the peaks of Noton and Kadiphonek"
+  },
+  {
+   "en": "The city lies in a hollow between strange peaks.",
+   "zh": "这座城位于奇异山峰之间的低谷中。",
+   "work": "polaris",
+   "quote": "a hollow betwixt strange peaks"
+  }
+ ],
+ "checked": "2026-12-11"
+}
