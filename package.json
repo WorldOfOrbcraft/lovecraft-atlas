@@ -16,7 +16,7 @@
     "size": "bun scripts/size.ts"
   },
   "dependencies": {
-    "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.15.9.tgz",
+    "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.17.0.tgz",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
