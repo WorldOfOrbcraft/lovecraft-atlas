@@ -23,10 +23,14 @@ bun run data        # build-geo: needs the raw Census and Natural Earth files in
 bun scripts/build-fiction.ts   # outlines of fictional places and the Dreamlands sheet
 bun run content     # build the content pack, index, entry files and search index
 bun run dev
-bun run check       # typecheck, content rules, tests
-bun run build:vercel
-bun scripts/size.ts # first-screen JS, Brotli
-bun scripts/smoke.ts
+bun run check       # typecheck, content rules, tests, vercel.json up to date with site.config.mjs
+bun run build:vercel  # build, then orbcraft-site precompress
+bun run size        # first-screen JS, Brotli
+bun run smoke       # orbcraft-site smoke: every route, desktop and phone, screenshots in .local/shots
+bun run site        # orbcraft-site check: vercel.json, .vercelignore, docs/licensing.md
+bun run serve       # orbcraft-site serve: dist/ as vercel.json says
 ```
 
-Built on `@dajiaohuang/orbcraft` 0.15.9 (vendored in `vendor/`).
+vercel.json is written from `site.config.mjs` (`bun run vercel`); do not edit it by hand.
+
+Built on `@dajiaohuang/orbcraft` 0.17.0 (vendored in `vendor/`).

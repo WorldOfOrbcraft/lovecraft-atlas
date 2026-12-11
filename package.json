@@ -8,12 +8,16 @@
     "data": "bun scripts/build-geo.ts",
     "content": "bun scripts/build-content.ts",
     "build": "tsc --noEmit && vite build",
-    "build:vercel": "bun run build && bun scripts/precompress.ts",
+    "build:vercel": "bun run build && orbcraft-site precompress",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.scripts.json",
     "test": "bun test tests",
-    "check": "bun run typecheck && bun scripts/check-content.ts && bun run test",
-    "size": "bun scripts/size.ts"
+    "check": "bun run typecheck && bun scripts/check-content.ts && bun run test && orbcraft-site vercel --check",
+    "size": "bun scripts/size.ts",
+    "vercel": "orbcraft-site vercel",
+    "serve": "orbcraft-site serve",
+    "smoke": "orbcraft-site smoke",
+    "site": "orbcraft-site check"
   },
   "dependencies": {
     "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.17.0.tgz",

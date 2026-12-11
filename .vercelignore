@@ -1,10 +1,9 @@
 node_modules
-.local
+/.local
 /data
-content
-docs
-tests
+/content
+/docs
+/tests
 dist
 *.log
-scripts/*
-!scripts/precompress.ts
+/scripts
