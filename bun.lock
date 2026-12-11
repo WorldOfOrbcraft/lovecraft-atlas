@@ -5,7 +5,7 @@
     "": {
       "name": "lovecraft-atlas",
       "dependencies": {
-        "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.17.0.tgz",
+        "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.20.0.tgz",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
       },
@@ -21,7 +21,7 @@
     },
   },
   "packages": {
-    "@dajiaohuang/orbcraft": ["@dajiaohuang/orbcraft@vendor/dajiaohuang-orbcraft-0.17.0.tgz", { "dependencies": { "@mapbox/martini": "^0.2.0", "@types/d3-geo": "^3.1.0", "@types/geojson": "^7946.0.16", "d3-geo": "3.1.2", "d3-geo-projection": "4.0.0", "diff": "^9.0.0", "earcut": "^3.2.4" }, "peerDependencies": { "3d-tiles-renderer": "^0.5.4", "@openglobus/og": "^0.28.7", "@types/three": "^0.184.0", "cesium": "^1.147.0", "geotiff": "^3.0.5", "maplibre-gl": "^6.19.0", "pmtiles": "^4.5.0", "procedural-planets": "0.5.1", "react": ">=19.2.0 <20", "three": "^0.184.0", "three-globe": "^2.45.6" }, "optionalPeers": ["3d-tiles-renderer", "@openglobus/og", "@types/three", "cesium", "geotiff", "maplibre-gl", "pmtiles", "procedural-planets", "react", "three", "three-globe"], "bin": { "orbcraft-compat": "scripts/itowns-compat.mjs", "orbcraft-assets": "scripts/assets.mjs", "orbcraft-phone-perf": "scripts/phone-perf.mjs", "orbcraft-site": "scripts/site.mjs" } }, "sha512-dcNOE7dhByM2/x7eHeF3sGQ2J+R93VyMsgQpqoQHedNlf5GVwCbI41Vp/jwWOU31Uhhk0dK4oZ7/PWqxbj1V0g=="],
+    "@dajiaohuang/orbcraft": ["@dajiaohuang/orbcraft@vendor/dajiaohuang-orbcraft-0.20.0.tgz", { "dependencies": { "@mapbox/martini": "^0.2.0", "@types/d3-geo": "^3.1.0", "@types/geojson": "^7946.0.16", "d3-geo": "3.1.2", "d3-geo-projection": "4.0.0", "diff": "^9.0.0", "earcut": "^3.2.4" }, "peerDependencies": { "3d-tiles-renderer": "^0.5.4", "@openglobus/og": "^0.28.7", "@types/three": "^0.184.0", "cesium": "^1.147.0", "geotiff": "^3.0.5", "maplibre-gl": "^6.19.0", "pmtiles": "^4.5.0", "procedural-planets": "0.5.1", "react": ">=19.2.0 <20", "three": "^0.184.0", "three-globe": "^2.45.6" }, "optionalPeers": ["3d-tiles-renderer", "@openglobus/og", "@types/three", "cesium", "geotiff", "maplibre-gl", "pmtiles", "procedural-planets", "react", "three", "three-globe"], "bin": { "orbcraft-compat": "scripts/itowns-compat.mjs", "orbcraft-assets": "scripts/assets.mjs", "orbcraft-phone-perf": "scripts/phone-perf.mjs", "orbcraft-site": "scripts/site.mjs" } }, "sha512-8aVFGlPdCkVa63A2CvapLzQh8eC5+Figyjh4v8tPkSLK1/ZJxrjiUn7BZDlN44NSdtIyO2RXccnVNHNRmSlyzQ=="],
 
     "@esbuild/aix-ppc64": ["@esbuild/aix-ppc64@0.28.2", "", { "os": "aix", "cpu": "ppc64" }, "sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ=="],
 

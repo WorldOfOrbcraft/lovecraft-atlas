@@ -1,11 +1,11 @@
-// Loads the map's binary assets (gzipped by the build scripts; Vite only hashes them):
+// Loads the map's binary assets (stored gzip-9 by storeCompressed in the build, plain in dev; fetchBytes reads both):
 //   newengland.bin  real towns, counties and states (US Census, measured) as one arc topology with levels of detail
 //   context.bin     neighbouring states and provinces, lakes and rivers (Natural Earth, measured)
 //   world.bin       the world's land (Natural Earth, measured)
 //   fiction.bin     the site's outlines of the stories' country and its Dreamlands sheet (illustrative)
 //   lines.bin       the site's rivers and roads of both (illustrative)
 import { decodeRecordLayers, decodeRecords, decodeRegionTopology, type DecodedRegions, type RecordGeometry, type RegionLayer } from '@dajiaohuang/orbcraft/content'
-import { readMaybeGzip } from '@dajiaohuang/orbcraft/data/stream'
+import { fetchBytes } from '@dajiaohuang/orbcraft/data/bytes'
 import type { LineString } from 'geojson'
 import type { L } from '../i18n'
 import newEnglandUrl from '../generated/newengland.bin?url'
@@ -14,11 +14,7 @@ import worldUrl from '../generated/world.bin?url'
 import fictionUrl from '../generated/fiction.bin?url'
 import linesUrl from '../generated/lines.bin?url'
 
-async function bytes(url: string): Promise<ArrayBuffer> {
-  const response = await fetch(url)
-  if (!response.ok) throw Error(`${url}: HTTP ${response.status}`)
-  return readMaybeGzip(response.body, { maximumEncodedBytes: 8 << 20, maximumBytes: 32 << 20 })
-}
+const bytes = (url: string) => fetchBytes(url)
 const once = <T>(load: () => Promise<T>) => { let p: Promise<T> | null = null; return () => (p ??= load()) }
 
 export interface ContextRecord { geometry: RecordGeometry; kind: 'neighbour' | 'lake' | 'river' | 'land'; name?: L; rank?: number }

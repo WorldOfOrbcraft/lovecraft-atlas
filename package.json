@@ -13,14 +13,14 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.scripts.json",
     "test": "bun test tests",
     "check": "bun run typecheck && bun scripts/check-content.ts && bun run test && orbcraft-site vercel --check",
-    "size": "bun scripts/size.ts",
+    "size": "orbcraft-site size",
     "vercel": "orbcraft-site vercel",
     "serve": "orbcraft-site serve",
     "smoke": "orbcraft-site smoke",
     "site": "orbcraft-site check"
   },
   "dependencies": {
-    "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.17.0.tgz",
+    "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.20.0.tgz",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

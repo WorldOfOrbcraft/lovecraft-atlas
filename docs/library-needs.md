@@ -48,3 +48,15 @@ Newest first. Each item says what this site does meanwhile.
    (`about` gives closed bounds, `more-than` moves the older bound to the amount). Wanted: `about` with `openOlder`
    (or `more-than` with a stated known limit) that resolves to the stored interval. Meanwhile: that event keeps its
    interval without a relative statement; the two others carry one.
+
+## After Orbcraft 0.20.0 (2026-12-12)
+
+6 is adopted: the Dreamlands frame is `plane` + `metric: false` + nature `editorial` (no `unit: 'site unit'`). The
+build scripts' gzip and the page's inflating loader are replaced by `storeCompressed()` and `fetchBytes`, and
+scripts/size.ts by `firstScreen` / `orbcraft-site size`. Still open:
+
+- 7: `RelativeTime.openFar` (0.20) can now state "when the world was young"; the event has not been given it yet.
+- `fetchBytes` has no size limits; the old loader capped encoded and decoded bytes (`readMaybeGzip`'s
+  `maximumEncodedBytes` / `maximumBytes`). An option to pass them would keep that guard.
+- `firstScreen.include` without a manifest matches files only by pattern; a chunk name (`'MapPage'`) silently matches
+  nothing.

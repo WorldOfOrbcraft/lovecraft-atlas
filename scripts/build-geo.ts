@@ -6,7 +6,6 @@
 //   context.bin     orbcraft.records/v1: neighbouring states and provinces, lakes and rivers of the region
 //                   (Natural Earth 1:10m) and the world's land (Natural Earth 1:50m) for the globe. Measured data.
 // The sources are read, never modified; simplification is display-only and happens on copies.
-import { gzipSync } from 'node:zlib'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import type { FeatureCollection, Geometry, MultiPolygon, Polygon, Position } from 'geojson'
 import {
@@ -109,10 +108,9 @@ topology.layers.push(states)
 const tolerances = [0.0005, 0.002, 0.008, 0.03]
 const detail = rankRegionTopology(topology, tolerances)
 const bytes = encodeRegionTopology(topology, { digits: 5, detail })
-const packed = gzipSync(bytes, { level: 9 })
-writeFileSync(`${OUT}/newengland.bin`, packed)
+writeFileSync(`${OUT}/newengland.bin`, bytes)
 const stats = topologyStats(topology)
-console.log(`newengland.bin: ${towns.length} towns, ${counties.regions.length} counties, ${states.regions.length} states; ${JSON.stringify(stats)}; ${bytes.length} B, gzip ${packed.length} B`)
+console.log(`newengland.bin: ${towns.length} towns, ${counties.regions.length} counties, ${states.regions.length} states; ${JSON.stringify(stats)}; ${bytes.length} B`)
 console.log('detail', detail.stats.map(s => `${s.tolerance}: ${s.points} pts`).join(', '))
 
 if (process.argv.includes('--check')) {
@@ -168,14 +166,12 @@ const regional = context.length
 const world: ContextRecord[] = []
 for (const f of await read('ne_50m_land')) if (f.geometry) world.push({ geometry: roundGeometry(f.geometry) as RecordGeometry, kind: 'land', rank: Number((f.properties as Record<string, number>).scalerank ?? 0) })
 const contextBytes = encodeRecords(context, { digits: 4 })
-const contextPacked = gzipSync(contextBytes, { level: 9 })
-writeFileSync(`${OUT}/context.bin`, contextPacked)
-console.log(`context.bin: ${regional} regional records (${context.filter(c => c.kind === 'lake').length} lakes, ${context.filter(c => c.kind === 'river').length} rivers); ${contextBytes.length} B, gzip ${contextPacked.length} B`)
+writeFileSync(`${OUT}/context.bin`, contextBytes)
+console.log(`context.bin: ${regional} regional records (${context.filter(c => c.kind === 'lake').length} lakes, ${context.filter(c => c.kind === 'river').length} rivers); ${contextBytes.length} B`)
 // The world's land at about 1 km (two decimal places), for the globe and the sea sites of the stories.
 const worldBytes = encodeRecords(world, { digits: 2 })
-const worldPacked = gzipSync(worldBytes, { level: 9 })
-writeFileSync(`${OUT}/world.bin`, worldPacked)
-console.log(`world.bin: ${world.length} land polygons; ${worldBytes.length} B, gzip ${worldPacked.length} B`)
+writeFileSync(`${OUT}/world.bin`, worldBytes)
+console.log(`world.bin: ${world.length} land polygons; ${worldBytes.length} B`)
 
 // Interior points of the US Census town polygons that real places of the stories name (content/places.json 'census').
 const census: Record<string, [number, number]> = {}
