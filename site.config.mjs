@@ -7,7 +7,7 @@ import { defineSite } from '@dajiaohuang/orbcraft/site'
 
 export default defineSite({
   routes: ['/', '/entries/arkham', '/works/dunwich', '/search', '/timeline', '/about'],
-  firstScreen: { from: 'html', include: [/\/MapPage-[^/]*\.js$/], budget: 160 * 1024 },
+  firstScreen: { from: 'html', include: ['MapPage'], budget: 160 * 1024 },
   vercel: {
     buildCommand: 'bun run build:vercel',
     framework: null,
