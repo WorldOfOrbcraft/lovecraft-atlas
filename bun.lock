@@ -5,7 +5,7 @@
     "": {
       "name": "lovecraft-atlas",
       "dependencies": {
-        "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.22.0.tgz",
+        "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.23.0.tgz",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
       },
@@ -21,7 +21,7 @@
     },
   },
   "packages": {
-    "@dajiaohuang/orbcraft": ["@dajiaohuang/orbcraft@vendor/dajiaohuang-orbcraft-0.22.0.tgz", { "dependencies": { "@mapbox/martini": "^0.2.0", "@types/d3-geo": "^3.1.0", "@types/geojson": "^7946.0.16", "d3-geo": "3.1.2", "d3-geo-projection": "4.0.0", "diff": "^9.0.0", "earcut": "^3.2.4" }, "peerDependencies": { "3d-tiles-renderer": "^0.5.4", "@openglobus/og": "^0.28.7", "@types/three": "^0.184.0", "cesium": "^1.147.0", "geotiff": "^3.0.5", "maplibre-gl": "^6.19.0", "pmtiles": "^4.5.0", "procedural-planets": "0.5.1", "react": ">=19.2.0 <20", "three": "^0.184.0", "three-globe": "^2.45.6" }, "optionalPeers": ["3d-tiles-renderer", "@openglobus/og", "@types/three", "cesium", "geotiff", "maplibre-gl", "pmtiles", "procedural-planets", "react", "three", "three-globe"], "bin": { "orbcraft-compat": "scripts/itowns-compat.mjs", "orbcraft-assets": "scripts/assets.mjs", "orbcraft-phone-perf": "scripts/phone-perf.mjs", "orbcraft-site": "scripts/site.mjs" } }, "sha512-BhMDiUZHUwns96P4tiLEMba8Q5zYmGNoP4BPRsOSleWVPxiBr8anaK3C5Cq0KXuTOsEJPmPGjjGPuYPfURonFA=="],
+    "@dajiaohuang/orbcraft": ["@dajiaohuang/orbcraft@vendor/dajiaohuang-orbcraft-0.23.0.tgz", { "dependencies": { "@types/d3-geo": "^3.1.0", "@types/geojson": "^7946.0.16", "d3-geo": "3.1.2", "d3-geo-projection": "4.0.0", "diff": "^9.0.0", "earcut": "^3.2.4" }, "peerDependencies": { "3d-tiles-renderer": "^0.5.4", "@openglobus/og": "^0.28.7", "@types/three": "^0.184.0", "cesium": "^1.147.0", "geotiff": "^3.0.5", "maplibre-gl": "^6.19.0", "pmtiles": "^4.5.0", "procedural-planets": "0.5.1", "react": ">=19.2.0 <20", "three": "^0.184.0", "three-globe": "^2.45.6" }, "optionalPeers": ["3d-tiles-renderer", "@openglobus/og", "@types/three", "cesium", "geotiff", "maplibre-gl", "pmtiles", "procedural-planets", "react", "three", "three-globe"], "bin": { "orbcraft-produce": "scripts/produce.mjs", "orbcraft-compat": "scripts/itowns-compat.mjs", "orbcraft-assets": "scripts/assets.mjs", "orbcraft-phone-perf": "scripts/phone-perf.mjs", "orbcraft-site": "scripts/site.mjs" } }, "sha512-YZTtx29G+QyoIqPYH4QM8nVGUGdXKdUkAoDbb+ytyQs9AEZfi1/6wmt6CKv2EGLBVxOnyb/R61vbidpsV3KdJg=="],
 
     "@esbuild/aix-ppc64": ["@esbuild/aix-ppc64@0.28.2", "", { "os": "aix", "cpu": "ppc64" }, "sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ=="],
 
@@ -74,8 +74,6 @@
     "@esbuild/win32-ia32": ["@esbuild/win32-ia32@0.28.2", "", { "os": "win32", "cpu": "ia32" }, "sha512-YmJbfTlvU7Sdn9BB+4PRES4oB6pxgS37MAONj+hBr/cpXS1aBPKXxNnDbu+QCWPj0o9dgyxeq79g6c5P8KeuYA=="],
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
-
-    "@mapbox/martini": ["@mapbox/martini@0.2.0", "", {}, "sha512-7hFhtkb0KTLEls+TRw/rWayq5EeHtTaErgm/NskVoXmtgAQu/9D299aeyj6mzAR/6XUnYRp2lU+4IcrYRFjVsQ=="],
 
     "@rollup/rollup-android-arm-eabi": ["@rollup/rollup-android-arm-eabi@4.70.2", "", { "os": "android", "cpu": "arm" }, "sha512-t2ZuK7AkeKqvSJFy2O48RnHVSCap7dx8B6F4WX31qNixIzjA5W/6y8biD/TYzQIUS1RGXULS9aN/QTladNYvBg=="],
 
