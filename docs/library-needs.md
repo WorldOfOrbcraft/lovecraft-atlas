@@ -60,3 +60,9 @@ scripts/size.ts by `firstScreen` / `orbcraft-site size`. Still open:
   `maximumEncodedBytes` / `maximumBytes`). An option to pass them would keep that guard.
 - `firstScreen.include` without a manifest matches files only by pattern; a chunk name (`'MapPage'`) silently matches
   nothing.
+
+## After Orbcraft 0.23.0 (2026-12-15)
+
+Nothing new to delete: the map uses `mountMapView` without its own wheel, key or pinch code, and the site has no own
+geometry, gzip, server or localisation copies. Still open: size limits on `fetchBytes`, and chunk names in
+`firstScreen.include` without a manifest.
