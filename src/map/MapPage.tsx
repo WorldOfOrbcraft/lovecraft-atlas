@@ -8,13 +8,13 @@ import { invertPoint, matchZoom, normalizeCamera, visiblePointProjector, type Ca
 import { azimuthalEqualAreaChoice, conicConformalChoice, conicEqualAreaChoice, equalEarthChoice, mercatorChoice, orthographicChoice, stereographicChoice,
   transverseMercatorChoice } from '@dajiaohuang/orbcraft/projections/catalog'
 import { afterFirstPaint, mapPath, mountMapView, planeCameras, prepareMapCanvas, type MapViewFrame } from '@dajiaohuang/orbcraft/view'
-import { createRegionPainter, drawPlaneRegions, drawRegions, type RegionLabelRequest, type RegionPainter, type RegionPaintStyle } from '@dajiaohuang/orbcraft/overlays'
+import { createRegionPainter, drawPlaneRegions, drawRegions, type RegionPainter } from '@dajiaohuang/orbcraft/overlays'
 import { pathPicker, pickPoint } from '@dajiaohuang/orbcraft/overlays/pick'
-import { labelMarkers, layoutLabels, nudgeOffsets, pointLabelCandidates, POINTS_FIRST, regionLabelAnchors, regionLabelCandidates, shrinkOrShift, withFallbacks,
-  type LabelRequest, type PlacedLabel } from '@dajiaohuang/orbcraft/labels'
+import { addCurvedLineLabels, createMapLabels, drawCurvedLabel, drawMapLabel, shrinkOrShift, type MapLabels, type PlacedLabel, type MapLabelData } from '@dajiaohuang/orbcraft/labels'
 import { graticule } from '@dajiaohuang/orbcraft/guides'
 import type { Region, RegionLayer } from '@dajiaohuang/orbcraft/content'
 import type { GeoProjection } from 'd3-geo'
+import type { LabelProjection, LabelProjector } from '@dajiaohuang/orbcraft/labels'
 import { t, tr, useLang, type Lang } from '../i18n'
 import { navigate } from '../nav'
 import { A, Notice } from '../shell'
@@ -48,12 +48,17 @@ const DREAM_FILL: Record<string, string> = {
   land: '#2a2440', valley: '#33304f', hills: '#3a3350', jungle: '#25363a', island: '#302a4a', water: '#18233f', sea: 'rgba(30,45,90,0.35)',
 }
 const TOWN_FONT = 'italic 10.5px system-ui, sans-serif'
+// Places first, then the rivers' names (along their lines), then the town names.
+const LABEL_ORDER = ['point', 'line', 'region', 'graticule']
+const FONT_RIVER = 'italic 11.5px Georgia, serif'
 const FONT_REAL = 'italic 600 12px system-ui, sans-serif', FONT_STORY = '600 12.5px Georgia, serif'
 const FICTION_FILL: Record<string, string> = { township: 'rgba(216,178,90,0.10)', town: 'rgba(216,178,90,0.22)', heath: 'rgba(170,120,200,0.30)' }
 
 interface Drawn { id: string; x: number; y: number; radius: number; on: boolean; real: boolean; basis?: Item['basis'] }
-interface LabelText { text: string; real: boolean; town?: boolean }
-interface Marks { points: Drawn[]; labels: PlacedLabel<LabelText>[] }
+/** What a place label carries back from the layout: whether the place is a real one (its colour and font). */
+interface PlaceLabel { real: boolean }
+type Labels = MapLabels<PlaceLabel>
+interface Marks { points: Drawn[]; labels: PlacedLabel<MapLabelData<PlaceLabel>>[] }
 interface Painters { towns: RegionPainter; counties: RegionPainter; states: RegionPainter }
 interface Data { index: AtlasIndex | null; painters: Painters | null; context: ContextRecord[] | null; world: ContextRecord[] | null; fiction: { earth: RegionLayer; dream: RegionLayer } | null; lines: LineRecord[] | null }
 interface Picked { kind: 'item'; id: string }
@@ -180,11 +185,12 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
     return null
   }
 
-  // The places in view and their label requests, before anything is drawn. Their labels and the town names go into
-  // one layout (./labels, placeLabels): story places first, the selected and hovered place before the rest, then by rank.
-  function layoutPoints(ctx: CanvasRenderingContext2D, project: (p: [number, number]) => [number, number] | null, width: number, height: number, zoom: number, items: Item[], s: typeof state.current, dream: boolean): { points: Drawn[]; requests: LabelRequest<LabelText>[] } {
+  // The places in view, and their names and markers in the frame's label set (createMapLabels of ./labels), before anything
+  // is drawn. Their names, the town names the painter hands over and the rivers' names along their lines go into one
+  // layout: story places first, the selected and hovered place before the rest, then by rank. A river's name runs along
+  // its line (addCurvedLineLabels), so the river's own place carries no second name unless it is selected.
+  function layoutPoints(ctx: CanvasRenderingContext2D, project: (p: [number, number]) => [number, number] | null, width: number, height: number, zoom: number, items: Item[], s: typeof state.current, dream: boolean, labels: Labels, lined: Set<string>): Drawn[] {
     const points: Drawn[] = []
-    const requests: LabelRequest<LabelText>[] = []
     const minorZoom = dream ? 3 : 7.2
     for (const item of items.slice().sort((a, b) => (a.rank ?? 9) - (b.rank ?? 9))) {
       if (!item.point) continue
@@ -198,25 +204,44 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
       const real = item.layer === 'real'
       const radius = on ? 5.5 : rank <= 1 ? 4.5 : 3.5
       points.push({ id: item.id, x, y, radius, on, real, basis: item.basis })
-      if (rank <= 2 || on || zoom >= minorZoom) {
-        const text = tr(item.name, s.lang)
-        ctx.font = real ? FONT_REAL : FONT_STORY
-        const w = ctx.measureText(text).width + 4
-        requests.push({ kind: 'point', priority: on ? 1 : 0, width: w, height: 14, candidates: pointLabelCandidates(x, y, w, 14, { offset: radius + 2 }), data: { text, real } })
-      }
+      if ((rank <= 2 || on || zoom >= minorZoom) && (on || !lined.has(item.id))) {
+        const text = tr(item.name, s.lang), font = real ? FONT_REAL : FONT_STORY
+        ctx.font = font
+        labels.point(x, y, ctx.measureText(text).width + 4, 14, text, { priority: on ? 1 : 0, offset: radius + 2, marker: radius, font, id: item.id, source: { real } })
+      } else labels.marker(x, y, radius)
     }
-    return { points, requests }
+    return points
+  }
+
+  // The rivers' names along their lines, where there is room for the whole name. The drawn courses are rough at the scale of a
+  // glyph (build-fiction refines them with roughness), and text set on them would zigzag: the lettering follows a smoothed
+  // copy of each course, made once (the drawn line is not changed).
+  const smoothed = new WeakMap<LineRecord, [number, number][]>()
+  function courseOf(line: LineRecord): [number, number][] {
+    let course = smoothed.get(line)
+    if (!course) {
+      const points = line.geometry.coordinates as [number, number][], n = points.length, radius = Math.max(3, Math.min(12, Math.round(n / 30)))
+      course = points.map((_, i) => {
+        if (i === 0 || i === n - 1) return points[i]!
+        const k = Math.min(radius, i, n - 1 - i)
+        let x = 0, y = 0
+        for (let j = i - k; j <= i + k; j++) { x += points[j]![0]; y += points[j]![1] }
+        return [x / (2 * k + 1), y / (2 * k + 1)] as [number, number]
+      })
+      smoothed.set(line, course)
+    }
+    return course
+  }
+  function nameRivers(ctx: CanvasRenderingContext2D, labels: Labels, lines: LineRecord[], project: LabelProjection | LabelProjector, lang: Lang): void {
+    ctx.font = FONT_RIVER
+    addCurvedLineLabels(labels, lines.map(line => ({ id: line.id, text: tr(line.name, lang), line: courseOf(line) })), project,
+      { measure: glyph => ctx.measureText(glyph).width, height: 12, font: FONT_RIVER })
   }
 
   // Labels keep clear of each other and of the bottom-left corner, and prefer places that cover no other marker:
-  // each marker under a candidate costs more than the next place round the point (town names too). The markers are
-  // the layout's own (labelMarkers, orbcraft 0.25): a grid index of the discs instead of a scan of every marker.
-  function placeLabels(points: Drawn[], requests: LabelRequest<LabelText>[], width: number, height: number): PlacedLabel<LabelText>[] {
-    const discs = new Float64Array(points.length * 3)
-    points.forEach((p, i) => { discs[3 * i] = p.x; discs[3 * i + 1] = p.y; discs[3 * i + 2] = p.radius })
-    return layoutLabels(requests, {
-      width, height, gap: 4, keepOut: [[0, height - 30, 360, height]], order: POINTS_FIRST, markers: labelMarkers(discs, { cost: 8 }),
-    })
+  // each marker under a candidate costs more than the next place round the point (town names too).
+  function placeLabels(labels: Labels, width: number, height: number): PlacedLabel<MapLabelData<PlaceLabel>>[] {
+    return labels.layout({ width, height, gap: 4, keepOut: [[0, height - 30, 360, height]], order: LABEL_ORDER, markerCost: 8 })
   }
 
   function drawPoints(ctx: CanvasRenderingContext2D, { points, labels }: Marks, dream: boolean) {
@@ -234,17 +259,13 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
       if (on) { ctx.beginPath(); ctx.arc(x, y, r + 3.5, 0, Math.PI * 2); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke() }
     }
     drawn.current.points = points
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
+    ctx.lineJoin = 'round'
     for (const label of labels) {
-      const { x, y, request: { data } } = label
-      if (data!.town) continue
-      ctx.font = data!.real ? FONT_REAL : FONT_STORY
-      ctx.lineWidth = 3; ctx.strokeStyle = C.halo; ctx.lineJoin = 'round'
-      ctx.strokeText(data!.text, x, y)
-      ctx.fillStyle = data!.real ? C.real : dream ? C.dreamLabel : C.label
-      ctx.fillText(data!.text, x, y)
+      const { kind, source } = label.request.data!
+      if (kind === 'line') drawCurvedLabel(ctx, label, { fill: dream ? C.dreamRiver : C.miskatonic, halo: C.halo })
+      else if (kind === 'point') drawMapLabel(ctx, label, { fill: source!.real ? C.real : dream ? C.dreamLabel : C.label, halo: C.halo })
+      else drawMapLabel(ctx, label, { fill: C.townLabel })
     }
-    ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic'
   }
 
   function render(cv: HTMLCanvasElement, frame: MapViewFrame) {
@@ -277,8 +298,11 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
         for (const line of s.data.lines) if (line.plane === 'dream') path(line.geometry)
         ctx.strokeStyle = C.dreamRiver; ctx.lineWidth = 1.4; ctx.stroke()
       }
-      const { points, requests } = layoutPoints(ctx, p => proj(p) as [number, number] | null, width, height, frame.camera.zoom, items.filter(i => i.plane === 'dream'), s, true)
-      drawPoints(ctx, { points, labels: placeLabels(points, requests, width, height) }, true)
+      const labels: Labels = createMapLabels()
+      const rivers = (s.data.lines ?? []).filter(line => line.plane === 'dream')
+      const points = layoutPoints(ctx, p => proj(p) as [number, number] | null, width, height, frame.camera.zoom, items.filter(i => i.plane === 'dream'), s, true, labels, new Set(rivers.map(r => r.id)))
+      nameRivers(ctx, labels, rivers, (p: readonly [number, number]) => proj(p as [number, number]) as [number, number] | null, s.lang)
+      drawPoints(ctx, { points, labels: placeLabels(labels, width, height) }, true)
       return
     }
 
@@ -288,8 +312,10 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
     const zoom = frame.camera.zoom
     const project = visiblePointProjector(proj)
     const visible = items.filter(i => i.plane === 'earth' && (i.layer === 'real' ? s.layers.real : s.layers.fiction))
-    const { points, requests } = layoutPoints(ctx, p => project(p), width, height, zoom, visible, s, false)
-    let labels: PlacedLabel<LabelText>[] | null = null
+    const labels: Labels = createMapLabels()
+    const rivers = s.layers.fiction ? (s.data.lines ?? []).filter(line => line.plane === 'earth' && line.kind === 'river') : []
+    const points = layoutPoints(ctx, p => project(p), width, height, zoom, visible, s, false, labels, new Set(rivers.map(r => r.id)))
+    nameRivers(ctx, labels, rivers, proj, s.lang)
     ctx.fillStyle = C.ocean; ctx.fillRect(0, 0, width, height)
     ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = C.sphere; ctx.fill()
     if (s.data.world) {
@@ -305,19 +331,12 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
       if (s.layers.towns && zoom >= 6.2) p.counties.draw(ctx, proj, { fill: () => null, stroke: C.county, strokeWidth: 0.8 })
       if (s.layers.towns && zoom >= 7.6) p.towns.draw(ctx, proj, {
         fill: () => null, stroke: C.town, strokeWidth: 0.6,
-        // Town names join the places' layout (labelLayout): each may sit round its anchors, move aside or shrink
-        // (withFallbacks), and the painter draws the ones placed.
+        // Town names join the frame's label set (labels.regions): each may sit round its anchors or move aside (shifted, never
+        // shrunk: the names are drawn at their own size), and the page draws the ones placed.
         ...(zoom >= 8.6 ? {
-          label: (r: { name: { en: string } }) => r.name.en, labelMinSize: 46, font: TOWN_FONT, labelColor: C.townLabel,
-          labelCandidates: (region, size, to) => regionLabelCandidates(p.towns.labelAnchors(region.id, regionLabelAnchors), to, size.width, size.height,
-            { minSize: 46, offsets: nudgeOffsets(size.width, size.height) }),
-          labelLayout: towns => {
-            const own = new Map<LabelRequest<LabelText>, RegionLabelRequest>()
-            for (const town of towns) own.set(withFallbacks<LabelText>({ ...town, data: { text: town.data.text, real: true, town: true } }, shrinkOrShift(town.height, { scales: [] })), town)
-            labels = placeLabels(points, [...requests, ...own.keys()], width, height)
-            return labels.flatMap(l => own.has(l.request) ? [{ request: own.get(l.request)!, x: l.x, y: l.y }] : [])
-          },
-        } satisfies Partial<RegionPaintStyle> : {}),
+          label: (r: { name: { en: string } }) => r.name.en, labelMinSize: 46, font: TOWN_FONT,
+          ...labels.regions(p.towns, { font: TOWN_FONT, minSize: 46, fallbacks: height => shrinkOrShift(height, { scales: [] }) }),
+        } : {}),
       })
       if (s.data.context) {
         ctx.beginPath(); for (const r of s.data.context) if (r.kind === 'lake') path(r.geometry)
@@ -347,7 +366,7 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
         ctx.strokeStyle = line.kind === 'river' ? C.miskatonic : C.pike; ctx.lineWidth = line.kind === 'river' ? 1.8 : 1.1; ctx.stroke(); ctx.setLineDash([])
       }
     }
-    drawPoints(ctx, { points, labels: labels ?? placeLabels(points, requests, width, height) }, false)
+    drawPoints(ctx, { points, labels: placeLabels(labels, width, height) }, false)
   }
 
   async function changeProjection(next: ProjectionId) {
