@@ -95,3 +95,32 @@ geometry, gzip, server or localisation copies. Still open: size limits on `fetch
 - Budgets closed: `firstScreen.budget` (160 KiB) is gone; `orbcraft-site size` reports (first screen 127.8 KiB).
 - Still open: `locateOnSphere` for the story towns (moves places, needs constraints from checked texts), `TimeAxis` on
   the timeline page, curved labels for the Miskatonic.
+
+## After Orbcraft 0.26.0 (2026-12-15)
+
+Adopted, and site code deleted:
+
+- One label set (`createMapLabels` of `./labels`): the story places and the Dreamlands names (`labels.point`, each marker
+  in the set), the painter's town names (`labels.regions(painter, {fallbacks})`, shifted never shrunk) and the rivers'
+  names go into one `labels.layout` with `markerCost: 8`. The page's request type, `pointLabelCandidates` calls,
+  `labelMarkers` discs, `withFallbacks` / `regionLabelCandidates` / `labelLayout` hand-over and the two-step "places first,
+  towns round them" bookkeeping are gone; the page draws what the layout returns (`drawMapLabel`, `drawCurvedLabel`), so
+  town names now sit above the story places' areas instead of under them.
+- Curved river names (`addCurvedLineLabels`): the Miskatonic on the New England sheet, and Skai, Oukranos, Naraxa and Ai
+  on the Dreamlands sheet. The rivers were already named entries; their own place no longer carries a second name unless
+  it is selected. The drawn courses are rough at the scale of a glyph (build-fiction refines them with roughness), so
+  the lettering follows a moving-average copy of each course (made once, the drawn line and the data are not changed).
+  Wanted from the library: a `smooth` option for `curvedLineLabelCandidates` (the lettering of any refined line has this
+  need).
+- `TimeAxis` (`./react/content`) on the timeline page: the events as markers on a story lane and a history lane, on a log
+  scale in years before 1950, each marker a link to its entry; wheel and drag zoom and pan it. The page's own list stays,
+  with the stories' own phrases ("when the world was young"), which `TimeText` would replace with computed figures.
+
+Not done:
+
+- `locateOnSphere` for the story towns: the evidence gives no distance from a real place, only directions ("hills to the
+  north", "west of Arkham", "south of Dunwich") and distances between fictional places ("four miles from the village");
+  a solve would need distances we would have to make up, so the towns keep their derived or chosen positions and notes.
+- `roundingGuard` across layers (library need 2) waits for the library; nothing in the site changes.
+
+Open (library): the smoothing above.
