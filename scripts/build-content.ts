@@ -58,10 +58,11 @@ for (const ev of events) for (const p of ev.places) if (!placeIds.has(p)) proble
 // "Ten thousand years before the story": kept as said (orbcraft.model relative time), anchored on the story's present;
 // the stored bounds above are its reading (the amount give or take half the stated range).
 function relative(when: EventIn['when']): { relative?: RelativeTime } {
-  // An open older end ("when the world was young") has no relative reading with these bounds: kept as an interval.
-  if (when.agoOlder === undefined || when.open) return {}
+  // An open older end ("when the world was young") is the same reading with its far end open (openFar, 0.20.0):
+  // the stored older bound is then the latest known limit, as the interval's openOlder says.
+  if (when.agoOlder === undefined) return {}
   const younger = when.agoYounger ?? when.agoOlder
-  return { relative: { anchor: { value: bp(when.present!) }, direction: 'before', amount: (when.agoOlder + younger) / 2, approx: when.approx ? 'about' : 'exact', tolerance: (when.agoOlder - younger) / 2, ...(when.label ? { wording: when.label } : {}) } }
+  return { relative: { anchor: { value: bp(when.present!) }, direction: 'before', amount: (when.agoOlder + younger) / 2, approx: when.approx ? 'about' : 'exact', tolerance: (when.agoOlder - younger) / 2, ...(when.open ? { openFar: true } : {}), ...(when.label ? { wording: when.label } : {}) } }
 }
 const bp = (year: number) => 1950 - year
 function interval(when: EventIn['when']): { older: number; younger: number } {
