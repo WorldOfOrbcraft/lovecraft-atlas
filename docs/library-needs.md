@@ -66,3 +66,19 @@ scripts/size.ts by `firstScreen` / `orbcraft-site size`. Still open:
 Nothing new to delete: the map uses `mountMapView` without its own wheel, key or pinch code, and the site has no own
 geometry, gzip, server or localisation copies. Still open: size limits on `fetchBytes`, and chunk names in
 `firstScreen.include` without a manifest.
+
+## After Orbcraft 0.24.0 (2026-12-15)
+
+- 4 is met: the towns painter hands its names to the page (`labelLayout`, with candidates round its anchors from
+  `labelCandidates` + `regionLabelCandidates` + `nudgeOffsets`, and `withFallbacks(shrinkOrShift(h, {scales: []}))`
+  to move aside), and one `layoutLabels` call with `order: POINTS_FIRST` places story-place and town labels together.
+  `placedLabelBoxes` → `labelKeepOut` is gone. Town names are shifted, never shrunk, because the painter draws them at
+  its font size.
+- 7 is met: "when the world was young" carries `RelativeTime` `about` 11,500 ± 500 with `openFar: true`, whose reading
+  is the stored 12,000–11,000 years before the story with the older end open.
+- `fetchBytes` limits are back: `maximumEncodedBytes` 4 MiB and `maximumBytes` 8 MiB (the largest asset is 580 KB
+  decoded).
+- `firstScreen.include: ['MapPage']` matches the chunk (0.21): `orbcraft-site size` counts it (126.5 of 160 KiB).
+- Still open, 3: the `hits` argument of `layoutLabels`' `cost` queries placed labels only, not markers, so it does not
+  replace the count of covered markers. Wanted: obstacles (rectangles or discs with a cost) in the layout's index.
+  Meanwhile: the `cost` function in `MapPage.tsx`, now applied to town names as well.
