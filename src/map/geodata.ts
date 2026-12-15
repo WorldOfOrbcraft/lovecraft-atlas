@@ -14,7 +14,7 @@ import worldUrl from '../generated/world.bin?url'
 import fictionUrl from '../generated/fiction.bin?url'
 import linesUrl from '../generated/lines.bin?url'
 
-const bytes = (url: string) => fetchBytes(url, { maximumBytes: 8 * 1024 * 1024 })
+const bytes = (url: string) => fetchBytes(url, { maximumEncodedBytes: 4 * 1024 * 1024, maximumBytes: 8 * 1024 * 1024 })
 const once = <T>(load: () => Promise<T>) => { let p: Promise<T> | null = null; return () => (p ??= load()) }
 
 export interface ContextRecord { geometry: RecordGeometry; kind: 'neighbour' | 'lake' | 'river' | 'land'; name?: L; rank?: number }
