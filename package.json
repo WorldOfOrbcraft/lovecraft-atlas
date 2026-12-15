@@ -20,7 +20,7 @@
     "site": "orbcraft-site check"
   },
   "dependencies": {
-    "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.25.0.tgz",
+    "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.26.0.tgz",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
