@@ -6,9 +6,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { invertPoint, matchZoom, normalizeCamera, registerProjection, visiblePointProjector, type Camera, type ProjectionId } from '@dajiaohuang/orbcraft'
 import { afterFirstPaint, mapPath, mountMapView, planeCameras, prepareMapCanvas, type MapViewFrame } from '@dajiaohuang/orbcraft/view'
-import { createRegionPainter, drawPlaneRegions, drawRegions, type RegionPainter } from '@dajiaohuang/orbcraft/overlays'
+import { createRegionPainter, drawPlaneRegions, drawRegions, type RegionLabelRequest, type RegionPainter, type RegionPaintStyle } from '@dajiaohuang/orbcraft/overlays'
 import { pathPicker, pickPoint } from '@dajiaohuang/orbcraft/overlays/pick'
-import { layoutLabels, placedLabelBoxes, pointLabelCandidates, type LabelRequest, type PlacedLabel } from '@dajiaohuang/orbcraft/labels'
+import { layoutLabels, nudgeOffsets, pointLabelCandidates, POINTS_FIRST, regionLabelAnchors, regionLabelCandidates, shrinkOrShift, withFallbacks,
+  type LabelRequest, type PlacedLabel } from '@dajiaohuang/orbcraft/labels'
 import { graticule } from '@dajiaohuang/orbcraft/guides'
 import type { Region, RegionLayer } from '@dajiaohuang/orbcraft/content'
 import type { GeoProjection } from 'd3-geo'
@@ -26,10 +27,16 @@ const PROJECTIONS: { id: ProjectionId; zh: string; en: string }[] = [
   { id: 'conic-equal-area', zh: '等积圆锥', en: 'Conic equal-area' },
   { id: 'equal-earth', zh: '等面积世界', en: 'Equal Earth' },
   { id: 'azimuthal-equal-area', zh: '方位等积', en: 'Azimuthal' },
+  { id: 'conic-conformal', zh: '等角圆锥', en: 'Conic conformal' },
+  { id: 'transverse-mercator', zh: '横轴墨卡托', en: 'Transverse Mercator' },
+  { id: 'stereographic', zh: '球极平面', en: 'Stereographic' },
 ]
 const LAZY: Partial<Record<ProjectionId, () => Promise<{ definition: Parameters<typeof registerProjection>[0] }>>> = {
   'conic-equal-area': () => import('@dajiaohuang/orbcraft/projections/conic-equal-area'),
   'azimuthal-equal-area': () => import('@dajiaohuang/orbcraft/projections/azimuthal-equal-area'),
+  'conic-conformal': () => import('@dajiaohuang/orbcraft/projections/conic-conformal'),
+  'transverse-mercator': () => import('@dajiaohuang/orbcraft/projections/transverse-mercator'),
+  'stereographic': () => import('@dajiaohuang/orbcraft/projections/stereographic'),
 }
 const registered = new Set<ProjectionId>(['orthographic', 'mercator', 'equal-earth', 'equirectangular'])
 const EARTH_LIMITS = { min: -0.5, max: 11 }
@@ -50,11 +57,12 @@ const C = {
 const DREAM_FILL: Record<string, string> = {
   land: '#2a2440', valley: '#33304f', hills: '#3a3350', jungle: '#25363a', island: '#302a4a', water: '#18233f', sea: 'rgba(30,45,90,0.35)',
 }
+const TOWN_FONT = 'italic 10.5px system-ui, sans-serif'
 const FONT_REAL = 'italic 600 12px system-ui, sans-serif', FONT_STORY = '600 12.5px Georgia, serif'
 const FICTION_FILL: Record<string, string> = { township: 'rgba(216,178,90,0.10)', town: 'rgba(216,178,90,0.22)', heath: 'rgba(170,120,200,0.30)' }
 
 interface Drawn { id: string; x: number; y: number; radius: number; on: boolean; real: boolean; basis?: Item['basis'] }
-interface LabelText { text: string; real: boolean }
+interface LabelText { text: string; real: boolean; town?: boolean }
 interface Marks { points: Drawn[]; labels: PlacedLabel<LabelText>[] }
 interface Painters { towns: RegionPainter; counties: RegionPainter; states: RegionPainter }
 interface Data { index: AtlasIndex | null; painters: Painters | null; context: ContextRecord[] | null; world: ContextRecord[] | null; fiction: { earth: RegionLayer; dream: RegionLayer } | null; lines: LineRecord[] | null }
@@ -182,9 +190,9 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
     return null
   }
 
-  // The places in view and where their labels go, before anything is drawn, so that the town labels drawn under them
-  // keep clear of them. One layout (./labels): the selected and hovered place first, then by rank.
-  function layoutPoints(ctx: CanvasRenderingContext2D, project: (p: [number, number]) => [number, number] | null, width: number, height: number, zoom: number, items: Item[], s: typeof state.current, dream: boolean): Marks {
+  // The places in view and their label requests, before anything is drawn. Their labels and the town names go into
+  // one layout (./labels, placeLabels): story places first, the selected and hovered place before the rest, then by rank.
+  function layoutPoints(ctx: CanvasRenderingContext2D, project: (p: [number, number]) => [number, number] | null, width: number, height: number, zoom: number, items: Item[], s: typeof state.current, dream: boolean): { points: Drawn[]; requests: LabelRequest<LabelText>[] } {
     const points: Drawn[] = []
     const requests: LabelRequest<LabelText>[] = []
     const minorZoom = dream ? 3 : 7.2
@@ -207,18 +215,21 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
         requests.push({ kind: 'point', priority: on ? 1 : 0, width: w, height: 14, candidates: pointLabelCandidates(x, y, w, 14, { offset: radius + 2 }), data: { text, real } })
       }
     }
-    // Labels keep clear of each other and of the bottom-left corner, and prefer places that cover no other marker:
-    // each marker under a candidate costs more than the next place round the point.
+    return { points, requests }
+  }
+
+  // Labels keep clear of each other and of the bottom-left corner, and prefer places that cover no other marker:
+  // each marker under a candidate costs more than the next place round the point (town names too).
+  function placeLabels(points: Drawn[], requests: LabelRequest<LabelText>[], width: number, height: number): PlacedLabel<LabelText>[] {
     const covers = (x: number, y: number, w: number, h: number) => {
       let n = 0
       for (const p of points) if (Math.abs(p.x - x) < w / 2 + p.radius && Math.abs(p.y - y) < h / 2 + p.radius) n++
       return n
     }
-    const labels = layoutLabels(requests, {
-      width, height, gap: 4, keepOut: [[0, height - 30, 360, height]],
+    return layoutLabels(requests, {
+      width, height, gap: 4, keepOut: [[0, height - 30, 360, height]], order: POINTS_FIRST,
       cost: (x, y, cost, request) => cost + 8 * covers(x, y, request.width, request.height),
     })
-    return { points, labels }
   }
 
   function drawPoints(ctx: CanvasRenderingContext2D, { points, labels }: Marks, dream: boolean) {
@@ -237,7 +248,9 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
     }
     drawn.current.points = points
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
-    for (const { x, y, request: { data } } of labels) {
+    for (const label of labels) {
+      const { x, y, request: { data } } = label
+      if (data!.town) continue
       ctx.font = data!.real ? FONT_REAL : FONT_STORY
       ctx.lineWidth = 3; ctx.strokeStyle = C.halo; ctx.lineJoin = 'round'
       ctx.strokeText(data!.text, x, y)
@@ -277,7 +290,8 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
         for (const line of s.data.lines) if (line.plane === 'dream') path(line.geometry)
         ctx.strokeStyle = C.dreamRiver; ctx.lineWidth = 1.4; ctx.stroke()
       }
-      drawPoints(ctx, layoutPoints(ctx, p => proj(p) as [number, number] | null, width, height, frame.camera.zoom, items.filter(i => i.plane === 'dream'), s, true), true)
+      const { points, requests } = layoutPoints(ctx, p => proj(p) as [number, number] | null, width, height, frame.camera.zoom, items.filter(i => i.plane === 'dream'), s, true)
+      drawPoints(ctx, { points, labels: placeLabels(points, requests, width, height) }, true)
       return
     }
 
@@ -287,7 +301,8 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
     const zoom = frame.camera.zoom
     const project = visiblePointProjector(proj)
     const visible = items.filter(i => i.plane === 'earth' && (i.layer === 'real' ? s.layers.real : s.layers.fiction))
-    const marks = layoutPoints(ctx, p => project(p), width, height, zoom, visible, s, false)
+    const { points, requests } = layoutPoints(ctx, p => project(p), width, height, zoom, visible, s, false)
+    let labels: PlacedLabel<LabelText>[] | null = null
     ctx.fillStyle = C.ocean; ctx.fillRect(0, 0, width, height)
     ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = C.sphere; ctx.fill()
     if (s.data.world) {
@@ -303,7 +318,19 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
       if (s.layers.towns && zoom >= 6.2) p.counties.draw(ctx, proj, { fill: () => null, stroke: C.county, strokeWidth: 0.8 })
       if (s.layers.towns && zoom >= 7.6) p.towns.draw(ctx, proj, {
         fill: () => null, stroke: C.town, strokeWidth: 0.6,
-        ...(zoom >= 8.6 ? { label: (r: { name: { en: string } }) => r.name.en, labelMinSize: 46, font: 'italic 10.5px system-ui, sans-serif', labelColor: C.townLabel, labelKeepOut: placedLabelBoxes(marks.labels, 2) } : {}),
+        // Town names join the places' layout (labelLayout): each may sit round its anchors, move aside or shrink
+        // (withFallbacks), and the painter draws the ones placed.
+        ...(zoom >= 8.6 ? {
+          label: (r: { name: { en: string } }) => r.name.en, labelMinSize: 46, font: TOWN_FONT, labelColor: C.townLabel,
+          labelCandidates: (region, size, to) => regionLabelCandidates(p.towns.labelAnchors(region.id, regionLabelAnchors), to, size.width, size.height,
+            { minSize: 46, offsets: nudgeOffsets(size.width, size.height) }),
+          labelLayout: towns => {
+            const own = new Map<LabelRequest<LabelText>, RegionLabelRequest>()
+            for (const town of towns) own.set(withFallbacks<LabelText>({ ...town, data: { text: town.data.text, real: true, town: true } }, shrinkOrShift(town.height, { scales: [] })), town)
+            labels = placeLabels(points, [...requests, ...own.keys()], width, height)
+            return labels.flatMap(l => own.has(l.request) ? [{ request: own.get(l.request)!, x: l.x, y: l.y }] : [])
+          },
+        } satisfies Partial<RegionPaintStyle> : {}),
       })
       if (s.data.context) {
         ctx.beginPath(); for (const r of s.data.context) if (r.kind === 'lake') path(r.geometry)
@@ -333,7 +360,7 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
         ctx.strokeStyle = line.kind === 'river' ? C.miskatonic : C.pike; ctx.lineWidth = line.kind === 'river' ? 1.8 : 1.1; ctx.stroke(); ctx.setLineDash([])
       }
     }
-    drawPoints(ctx, marks, false)
+    drawPoints(ctx, { points, labels: labels ?? placeLabels(points, requests, width, height) }, false)
   }
 
   async function changeProjection(next: ProjectionId) {
