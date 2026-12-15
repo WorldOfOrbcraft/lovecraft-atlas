@@ -82,3 +82,16 @@ geometry, gzip, server or localisation copies. Still open: size limits on `fetch
 - Still open, 3: the `hits` argument of `layoutLabels`' `cost` queries placed labels only, not markers, so it does not
   replace the count of covered markers. Wanted: obstacles (rectangles or discs with a cost) in the layout's index.
   Meanwhile: the `cost` function in `MapPage.tsx`, now applied to town names as well.
+
+## After Orbcraft 0.25.0 (2026-12-15)
+
+- 3 is met: `LabelLayoutOptions.markers` with `labelMarkers(discs, {cost: 8})` (`./labels`) replaces the page's
+  `covers` scan of every marker in the `cost` hook; each covered marker still costs 8, through the layout's own grid
+  index of the discs. (A disc now counts when it meets the label's box; the old count used a square round the marker.)
+- The projection menu takes the library's choices (`./projections/catalog`); the site's `PROJECTIONS`, `LAZY` and
+  `registerProjection` bookkeeping are gone.
+- The entry page's placement badge is `PlacementBadge` (`./react/model`) with the site's words (`relabel`) and notes;
+  "not drawn" has no library basis and stays the site's line.
+- Budgets closed: `firstScreen.budget` (160 KiB) is gone; `orbcraft-site size` reports (first screen 127.8 KiB).
+- Still open: `locateOnSphere` for the story towns (moves places, needs constraints from checked texts), `TimeAxis` on
+  the timeline page, curved labels for the Miskatonic.
