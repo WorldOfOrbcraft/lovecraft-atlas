@@ -4,11 +4,13 @@
 // Coordinates are east-positive longitude and north-positive latitude in degrees.
 // Dreamlands: the site's own plane sheet of the lands of the early dream stories (illustrative throughout).
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { invertPoint, matchZoom, normalizeCamera, registerProjection, visiblePointProjector, type Camera, type ProjectionId } from '@dajiaohuang/orbcraft'
+import { invertPoint, matchZoom, normalizeCamera, visiblePointProjector, type Camera, type ProjectionId } from '@dajiaohuang/orbcraft'
+import { azimuthalEqualAreaChoice, conicConformalChoice, conicEqualAreaChoice, equalEarthChoice, mercatorChoice, orthographicChoice, stereographicChoice,
+  transverseMercatorChoice } from '@dajiaohuang/orbcraft/projections/catalog'
 import { afterFirstPaint, mapPath, mountMapView, planeCameras, prepareMapCanvas, type MapViewFrame } from '@dajiaohuang/orbcraft/view'
 import { createRegionPainter, drawPlaneRegions, drawRegions, type RegionLabelRequest, type RegionPainter, type RegionPaintStyle } from '@dajiaohuang/orbcraft/overlays'
 import { pathPicker, pickPoint } from '@dajiaohuang/orbcraft/overlays/pick'
-import { layoutLabels, nudgeOffsets, pointLabelCandidates, POINTS_FIRST, regionLabelAnchors, regionLabelCandidates, shrinkOrShift, withFallbacks,
+import { labelMarkers, layoutLabels, nudgeOffsets, pointLabelCandidates, POINTS_FIRST, regionLabelAnchors, regionLabelCandidates, shrinkOrShift, withFallbacks,
   type LabelRequest, type PlacedLabel } from '@dajiaohuang/orbcraft/labels'
 import { graticule } from '@dajiaohuang/orbcraft/guides'
 import type { Region, RegionLayer } from '@dajiaohuang/orbcraft/content'
@@ -21,24 +23,12 @@ import { loadContext, loadFiction, loadLines, loadNewEngland, loadWorld, type Co
 
 type Sheet = 'earth' | 'dream'
 type Layers = { real: boolean; towns: boolean; fiction: boolean; grid: boolean }
-const PROJECTIONS: { id: ProjectionId; zh: string; en: string }[] = [
-  { id: 'orthographic', zh: '球面', en: 'Globe' },
-  { id: 'mercator', zh: '墨卡托', en: 'Mercator' },
-  { id: 'conic-equal-area', zh: '等积圆锥', en: 'Conic equal-area' },
-  { id: 'equal-earth', zh: '等面积世界', en: 'Equal Earth' },
-  { id: 'azimuthal-equal-area', zh: '方位等积', en: 'Azimuthal' },
-  { id: 'conic-conformal', zh: '等角圆锥', en: 'Conic conformal' },
-  { id: 'transverse-mercator', zh: '横轴墨卡托', en: 'Transverse Mercator' },
-  { id: 'stereographic', zh: '球极平面', en: 'Stereographic' },
-]
-const LAZY: Partial<Record<ProjectionId, () => Promise<{ definition: Parameters<typeof registerProjection>[0] }>>> = {
-  'conic-equal-area': () => import('@dajiaohuang/orbcraft/projections/conic-equal-area'),
-  'azimuthal-equal-area': () => import('@dajiaohuang/orbcraft/projections/azimuthal-equal-area'),
-  'conic-conformal': () => import('@dajiaohuang/orbcraft/projections/conic-conformal'),
-  'transverse-mercator': () => import('@dajiaohuang/orbcraft/projections/transverse-mercator'),
-  'stereographic': () => import('@dajiaohuang/orbcraft/projections/stereographic'),
-}
-const registered = new Set<ProjectionId>(['orthographic', 'mercator', 'equal-earth', 'equirectangular'])
+// The library's projection choices (./projections/catalog, 0.25 round): names and loaders (each extended one is a chunk
+// of its own, registered when chosen). The globe keeps the site's short label.
+const PROJECTIONS = [
+  { ...orthographicChoice, label: { zh: '球面', en: 'Globe' } },
+  mercatorChoice, conicEqualAreaChoice, equalEarthChoice, azimuthalEqualAreaChoice, conicConformalChoice, transverseMercatorChoice, stereographicChoice,
+].map(choice => ({ label: choice.name, ...choice }))
 const EARTH_LIMITS = { min: -0.5, max: 11 }
 const DREAM_LIMITS = { min: 0.6, max: 6.5 }
 const EARTH_HOME: Camera = { longitude: -71.5, latitude: 42.6, zoom: 5.4 }
@@ -219,16 +209,13 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
   }
 
   // Labels keep clear of each other and of the bottom-left corner, and prefer places that cover no other marker:
-  // each marker under a candidate costs more than the next place round the point (town names too).
+  // each marker under a candidate costs more than the next place round the point (town names too). The markers are
+  // the layout's own (labelMarkers, orbcraft 0.25): a grid index of the discs instead of a scan of every marker.
   function placeLabels(points: Drawn[], requests: LabelRequest<LabelText>[], width: number, height: number): PlacedLabel<LabelText>[] {
-    const covers = (x: number, y: number, w: number, h: number) => {
-      let n = 0
-      for (const p of points) if (Math.abs(p.x - x) < w / 2 + p.radius && Math.abs(p.y - y) < h / 2 + p.radius) n++
-      return n
-    }
+    const discs = new Float64Array(points.length * 3)
+    points.forEach((p, i) => { discs[3 * i] = p.x; discs[3 * i + 1] = p.y; discs[3 * i + 2] = p.radius })
     return layoutLabels(requests, {
-      width, height, gap: 4, keepOut: [[0, height - 30, 360, height]], order: POINTS_FIRST,
-      cost: (x, y, cost, request) => cost + 8 * covers(x, y, request.width, request.height),
+      width, height, gap: 4, keepOut: [[0, height - 30, 360, height]], order: POINTS_FIRST, markers: labelMarkers(discs, { cost: 8 }),
     })
   }
 
@@ -365,8 +352,7 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
 
   async function changeProjection(next: ProjectionId) {
     try {
-      const lazy = LAZY[next]
-      if (lazy && !registered.has(next)) { registerProjection((await lazy()).definition); registered.add(next) }
+      await PROJECTIONS.find(p => p.id === next)!.load()
     } catch (e) { setError(String(e)); return }
     const c = state.current.cameras.earth
     state.current.cameras.earth = normalizeCamera({ ...c, zoom: matchZoom(projection, next, c) }, next, EARTH_LIMITS)
@@ -405,7 +391,7 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
         {sheet === 'earth' && (
           <label className="select">{t('投影', 'Projection', l)}
             <select value={projection} onChange={e => void changeProjection(e.target.value as ProjectionId)}>
-              {PROJECTIONS.map(p => <option key={p.id} value={p.id}>{t(p.zh, p.en, l)}</option>)}
+              {PROJECTIONS.map(p => <option key={p.id} value={p.id}>{t(p.label.zh, p.label.en, l)}</option>)}
             </select>
           </label>
         )}

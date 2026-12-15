@@ -1,16 +1,26 @@
 import { useEffect, useState } from 'react'
+import { PlacementBadge } from '@dajiaohuang/orbcraft/react/model'
 import { t, tr, useLang } from '../i18n'
 import { A } from '../shell'
 import { loadDetail, loadIndex, type AtlasIndex, type EntryDetail } from '../content/data'
 import { kindName } from './EntriesPage'
 import { Prose } from './text'
 
-const BASIS: Record<string, [string, string, string, string]> = {
-  stated: ['原文给出位置', 'Position stated in the text', '坐标或方位由故事原文直接给出。', 'The story itself gives the position or the coordinates.'],
-  derived: ['据原文推定', 'Derived from the text', '原文给出方向、距离或相对关系，本站据此推定位置。', 'The story gives directions, distances or neighbours; the site derives the position from them.'],
-  assumed: ['本站所定', 'The site’s choice', '原文线索很少，位置为本站安排，仅作示意。', 'The story gives few clues; the position is the site’s own arrangement, for illustration only.'],
-  unplaced: ['未画出', 'Not drawn', '原文没有可用的位置，地图上不画出。', 'The story gives no usable position, so the map does not draw it.'],
+// The site's bases as the library's placement bases (0.25 round): the badge is PlacementBadge (./react/model) with the
+// site's words (a registry's relabel) and its explanation of each as the note. "Not drawn" has no library basis and
+// stays the site's own line.
+const PLACEMENT_BASIS = { stated: 'stated', derived: 'inferred', assumed: 'schematic' } as const
+const BASIS_REGISTRY = { relabel: { placementBases: {
+  stated: { zh: '原文给出位置', en: 'Position stated in the text' },
+  inferred: { zh: '据原文推定', en: 'Derived from the text' },
+  schematic: { zh: '本站所定', en: 'The site’s choice' },
+} } }
+const BASIS_NOTE = {
+  stated: { zh: '坐标或方位由故事原文直接给出。', en: 'The story itself gives the position or the coordinates.' },
+  derived: { zh: '原文给出方向、距离或相对关系，本站据此推定位置。', en: 'The story gives directions, distances or neighbours; the site derives the position from them.' },
+  assumed: { zh: '原文线索很少，位置为本站安排，仅作示意。', en: 'The story gives few clues; the position is the site’s own arrangement, for illustration only.' },
 }
+const UNPLACED = ['未画出', 'Not drawn', '原文没有可用的位置，地图上不画出。', 'The story gives no usable position, so the map does not draw it.'] as const
 
 export default function EntryPage({ id }: { id: string }) {
   const l = useLang()
@@ -47,7 +57,10 @@ export default function EntryPage({ id }: { id: string }) {
           {item?.kind === 'place' && item.basis && (
             <section className={`placement ${item.layer}`}>
               <h2>{item.layer === 'real' ? t('位置（真实地理）', 'Position (real geography)', l) : t('位置与依据（推定）', 'Placement and evidence (inferred)', l)}</h2>
-              {item.layer !== 'real' && <p className="badge">{t(BASIS[item.basis]![0], BASIS[item.basis]![1], l)} — {t(BASIS[item.basis]![2], BASIS[item.basis]![3], l)}</p>}
+              {item.layer !== 'real' && (item.basis === 'unplaced'
+                ? <p className="badge">{t(UNPLACED[0], UNPLACED[1], l)} — {t(UNPLACED[2], UNPLACED[3], l)}</p>
+                : <p className="badge"><PlacementBadge placement={{ basis: PLACEMENT_BASIS[item.basis], note: BASIS_NOTE[item.basis] }} language={l}
+                  registry={BASIS_REGISTRY} showNote /></p>)}
               {detail.note && <p>{tr(detail.note, l)}</p>}
               {item.point && <p className="muted">{item.plane === 'earth' ? `${Math.abs(item.point[1]).toFixed(3)}°${item.point[1] >= 0 ? 'N' : 'S'}, ${Math.abs(item.point[0]).toFixed(3)}°${item.point[0] >= 0 ? 'E' : 'W'}` : `${t('梦境平面图', 'Dreamlands sheet', l)} x ${item.point[0]}, y ${item.point[1]}`}{detail.source ? ` · ${detail.source}` : ''}</p>}
               {detail.evidence && detail.evidence.length > 0 && (
