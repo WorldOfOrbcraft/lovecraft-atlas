@@ -22,7 +22,7 @@ import { t, tr, useLang, type Lang } from '../i18n'
 import { navigate } from '@dajiaohuang/orbcraft/react/shell'
 import { A, Notice } from '../shell'
 import { loadIndex, type AtlasIndex, type Item } from '../content/data'
-import { loadContext, loadFiction, loadLines, loadNewEngland, loadWorld, type ContextRecord, type LineRecord } from './geodata'
+import { loadContext, loadEssexWater, loadFiction, loadLines, loadNewEngland, loadWorld, type ContextRecord, type LineRecord } from './geodata'
 
 type Sheet = 'earth' | 'dream'
 type Layers = { real: boolean; towns: boolean; fiction: boolean; grid: boolean }
@@ -32,7 +32,8 @@ const PROJECTIONS = [
   { ...orthographicChoice, label: { zh: '球面', en: 'Globe' } },
   mercatorChoice, conicEqualAreaChoice, equalEarthChoice, azimuthalEqualAreaChoice, conicConformalChoice, transverseMercatorChoice, stereographicChoice,
 ].map(choice => ({ label: choice.name, ...choice }))
-const EARTH_LIMITS = { min: -0.5, max: 11 }
+const ESSEX_WATER_ZOOM = 8.5
+const EARTH_LIMITS = { min: -0.5, max: 12.5 }
 const DREAM_LIMITS = { min: 0.6, max: 6.5 }
 const EARTH_HOME: Camera = { longitude: -71.5, latitude: 42.6, zoom: 5.4 }
 const DREAM_HOME: Camera = { longitude: -14, latitude: 3, zoom: 2.75 }
@@ -71,7 +72,7 @@ interface PlaceLabel { real: boolean }
 type Labels = MapLabels<PlaceLabel>
 interface Marks { points: Drawn[]; labels: PlacedLabel<MapLabelData<PlaceLabel>>[] }
 interface Painters { towns: RegionPainter; counties: RegionPainter; states: RegionPainter }
-interface Data { index: AtlasIndex | null; painters: Painters | null; context: ContextRecord[] | null; world: ContextRecord[] | null; fiction: { earth: RegionLayer; dream: RegionLayer } | null; lines: LineRecord[] | null }
+interface Data { index: AtlasIndex | null; painters: Painters | null; context: ContextRecord[] | null; essexWater?: ContextRecord[]; world: ContextRecord[] | null; fiction: { earth: RegionLayer; dream: RegionLayer } | null; lines: LineRecord[] | null }
 interface Picked { kind: 'item'; id: string }
 interface RealPick { kind: 'real'; name: string; detail: string }
 
@@ -81,6 +82,7 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
   const canvas = useRef<HTMLCanvasElement>(null)
   const controls = useRef<HTMLElement>(null)
   const [data, setData] = useState<Data>({ index: null, painters: null, context: null, world: null, fiction: null, lines: null })
+  const [showEssexWater, setShowEssexWater] = useState(false)
   const [sheet, setSheet] = useState<Sheet>(initialSheet)
   useEffect(() => { setSheet(initialSheet) }, [initialSheet])
   useEffect(() => { setSelected(focus ? { kind: 'item', id: focus } : null) }, [focus])
@@ -125,13 +127,23 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
     return () => stop.abort()
   }, [])
 
+  useEffect(() => {
+    if (!showEssexWater || sheet !== 'earth' || !layers.real) return
+    let active = true
+    loadEssexWater().then(essexWater => {
+      if (active) setData(d => d.essexWater ? d : { ...d, essexWater })
+    }, e => { if (active) setError(String(e)) })
+    return () => { active = false }
+  }, [showEssexWater, sheet, layers.real])
+
   // Centre on an entry given in the address (?focus=id), switching to its sheet.
   useEffect(() => {
     if (!data.index || !focus) return
     const item = data.index.items.find(i => i.id === focus)
     if (item?.point && item.plane) {
-      const zoom = item.plane === 'earth' ? (Math.abs(item.point[0] + 71.5) < 3 && Math.abs(item.point[1] - 42.5) < 2 ? 8.2 : 3.2) : 3.6
+      const zoom = item.rank === 5 ? 11.8 : item.plane === 'earth' ? (Math.abs(item.point[0] + 71.5) < 3 && Math.abs(item.point[1] - 42.5) < 2 ? 8.2 : 3.2) : 3.6
       state.current.cameras[item.plane] = { longitude: item.point[0], latitude: item.point[1], zoom }
+      if (item.plane === 'earth') setShowEssexWater(zoom >= ESSEX_WATER_ZOOM)
       if (item.plane !== state.current.sheet) setSheet(item.plane)
       else view.current?.setCamera(state.current.cameras[item.plane])
     }
@@ -149,7 +161,10 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
           : { camera: s.cameras.dream, projection: 'equirectangular', cameras: DREAM_CAMERAS, zoomLimits: DREAM_LIMITS, refineDelayMs: 140 }
       },
       render: frame => render(cv, frame),
-      onCameraChange: camera => { state.current.cameras[state.current.sheet] = camera },
+      onCameraChange: camera => {
+        state.current.cameras[state.current.sheet] = camera
+        if (state.current.sheet === 'earth') setShowEssexWater(camera.zoom >= ESSEX_WATER_ZOOM)
+      },
       onPick: pixel => {
         const hit = pick(pixel)
         setSelected(hit)
@@ -215,7 +230,7 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
       if (x < -20 || y < -20 || x > width + 20 || y > height + 20) continue
       const on = item.id === s.selected || item.id === s.hovered
       const rank = item.rank ?? 3
-      if (!on && rank >= 4 && zoom < minorZoom) continue
+      if (!on && rank >= 4 && zoom < (rank === 5 ? 9.5 : minorZoom)) continue
       const real = item.layer === 'real'
       const radius = on ? 5.5 : rank <= 1 ? 4.5 : 3.5
       points.push({ id: item.id, x, y, radius, on, real, basis: item.basis })
@@ -342,6 +357,11 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
       if (s.data.context) {
         ctx.beginPath(); for (const r of s.data.context) if (r.kind === 'lake') path(r.geometry)
         ctx.fillStyle = EARTH_THEME.region.water; ctx.fill()
+        if (zoom >= ESSEX_WATER_ZOOM && s.data.essexWater) {
+          ctx.beginPath()
+          for (const r of s.data.essexWater) path(r.geometry)
+          ctx.fillStyle = EARTH_THEME.ocean; ctx.fill()
+        }
         ctx.beginPath(); for (const r of s.data.context) if (r.kind === 'river' && (zoom >= 5 || (r.rank ?? 9) <= 6)) path(r.geometry)
         ctx.strokeStyle = EARTH_THEME.line.river.stroke; ctx.lineWidth = 0.9; ctx.stroke()
       }
@@ -377,10 +397,12 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
         hovered: s.hovered ? layer.regions.find(r => r.ref === s.hovered)?.id ?? null : null,
       })
       if (s.data.lines) for (const line of s.data.lines) {
-        if (line.plane !== 'earth') continue
+        if (line.plane !== 'earth' || zoom < (line.minZoom ?? 0)) continue
         ctx.beginPath(); path(line.geometry)
         if (line.kind === 'road') ctx.setLineDash([3, 3])
-        ctx.strokeStyle = line.kind === 'river' ? C.miskatonic : EARTH_THEME.line.road.stroke; ctx.lineWidth = line.kind === 'river' ? 1.8 : 1.1; ctx.stroke(); ctx.setLineDash([])
+        ctx.strokeStyle = line.kind === 'river' ? C.miskatonic : line.minZoom ? C.fiction : EARTH_THEME.line.road.stroke
+        ctx.lineWidth = line.kind === 'river' || line.id === s.selected ? 1.8 : 1.1
+        ctx.stroke(); ctx.setLineDash([])
       }
     }
     drawPoints(ctx, { points, labels: placeLabels(labels, width, height) }, false)
@@ -447,7 +469,7 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
           ) : sheet === 'dream' ? (
             <div><h2>{t('梦境平面图', 'The Dreamlands sheet', l)}</h2><p>{t('这张平面图把 1930 年以前梦境故事中的土地排在一起。原文很少交代彼此方位，图上的位置大多为本站所定；每个地点的条目说明哪些来自原文、哪些是本站安排。', 'This sheet sets out the lands of the dream stories published by 1930. The stories rarely say how they lie to one another, so most positions are the site’s own arrangement; each place’s entry says what the text states and what the site chose.', l)}</p><PlacementKey lang={l} /></div>
           ) : (
-            <div><h2>{t('新英格兰与世界', 'New England and the world', l)}</h2><p>{t('真实的城镇、县、州界来自美国人口普查局，水系与世界陆地来自 Natural Earth。故事中的虚构城镇按原文描述推定位置，并非指认任何真实城镇；点开地点可看依据段落。', 'Real towns, counties and states are from the US Census Bureau; water and the world’s land from Natural Earth. The fictional towns of the stories are placed by inference from the texts and identify no real town; open a place to see the passages it rests on.', l)}</p><PlacementKey lang={l} /></div>
+            <div><h2>{t('新英格兰与世界', 'New England and the world', l)}</h2><p>{t('美国人口普查局提供镇、县、州界及埃塞克斯县局部水系（放大后可见）。区域水系与世界陆地来自 Natural Earth。故事中的虚构城镇按原文描述推定位置，并非指认任何真实城镇；点开地点可看依据段落。', 'US Census data supply town, county and state boundaries and detailed Essex County water at close zoom. Natural Earth supplies regional water and world land. The fictional towns of the stories are placed by inference from the texts and identify no real town; open a place to see the passages it rests on.', l)}</p><PlacementKey lang={l} /></div>
           )}
         {readout && <p className="readout">{sheet === 'earth' ? `${Math.abs(readout[1]).toFixed(3)}°${readout[1] >= 0 ? 'N' : 'S'} ${Math.abs(readout[0]).toFixed(3)}°${readout[0] >= 0 ? 'E' : 'W'}` : `x ${readout[0].toFixed(1)} · y ${readout[1].toFixed(1)}`}</p>}
         {loading && !error && <StateMessage kind="loading">{t('地图数据载入中…', 'Loading map data…', l)}</StateMessage>}

@@ -1,0 +1,19 @@
+{
+ "id": "kingsport-arrival",
+ "summary": {
+  "en": "Opening approach: the route follows the order of landmarks from the road crest through Back Street and Circle Court, then behind the Market House and into Green Lane.",
+  "zh": "开篇进城段：路线按原作顺序从山脊经后街、环形庭院，绕至市场公所后方进入绿巷。"
+ },
+ "body": {
+  "en": "Illustrative location within Kingsport. Opening approach: the route follows the order of landmarks from the road crest through Back Street and Circle Court, then behind the Market House and into Green Lane.",
+  "zh": "金斯波特内的示意定位。开篇进城段：路线按原作顺序从山脊经后街、环形庭院，绕至市场公所后方进入绿巷。"
+ },
+ "facts": [
+  {
+   "en": "Opening approach: the route follows the order of landmarks from the road crest through Back Street and Circle Court, then behind the Market House and into Green Lane.",
+   "zh": "开篇进城段：路线按原作顺序从山脊经后街、环形庭院，绕至市场公所后方进入绿巷。",
+   "work": "festival",
+   "quote": "through Back Street to Circle Court"
+  }
+ ]
+}

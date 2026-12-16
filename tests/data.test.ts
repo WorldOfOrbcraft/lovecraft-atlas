@@ -1,3 +1,5 @@
+import type { ContextRecord } from '../src/map/geodata'
+import { geoArea } from 'd3-geo'
 // Tests of what the build delivers: the geodata decode to what they claim, search and the timeline work in both
 // languages, and the three natures of statement stay apart.
 import { describe, expect, test } from 'bun:test'
@@ -79,4 +81,13 @@ describe('content', () => {
     expect(deep).toContain('sarnath-doom')
     expect(deep).not.toContain('salem-1692')
   })
+})
+
+test('Essex water polygons take the local side of the globe', () => {
+  const water = decodeRecords<ContextRecord>(readFileSync('src/generated/essex-water.bin'))
+  expect(water.length).toBeGreaterThan(1000)
+  for (const record of water) {
+    expect(record.kind).toBe('essex-water')
+    expect(geoArea(record.geometry)).toBeLessThan(0.001)
+  }
 })

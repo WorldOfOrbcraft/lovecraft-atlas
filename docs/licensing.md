@@ -98,6 +98,7 @@ Consequences for the atlas, stated on the pages concerned:
   domain.” Used for the neighbouring states and provinces, lakes and rivers (1:10m), the world's land (1:50m)
   and the Chinese names of counties (1:10m admin-2 `NAME_ZH`). Credited on the map and the sources page
   (“Made with Natural Earth”).
+- US Census Bureau, [2024 TIGER/Line Area Hydrography, Essex County, Massachusetts](https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_25009_areawater.zip), county FIPS 25009 (accessed 2026-12-16). Public-domain federal data. At close zoom the atlas shows modern lake, river and bay polygons intersecting the coastal study window. The fictional walks use separate illustrative geometry and carry their own textual evidence.
 - The data are read from `data/raw` (not committed) by `scripts/build-geo.ts`, which selects and simplifies
   them for display into `src/generated`; the downloaded files are kept unchanged. Simplification is for display
   only and is labelled as such; it does not change the source data.
