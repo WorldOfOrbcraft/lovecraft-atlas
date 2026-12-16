@@ -17,6 +17,8 @@ short quotation) or *illustrative* (the site's own drawing or placement).
 
 ## Working on it
 
+For the detailed Essex water layer, extract the [2024 TIGER/Line Essex Area Hydrography archive](https://www2.census.gov/geo/tiger/TIGER2024/AREAWATER/tl_2024_25009_areawater.zip) into `data/raw/census` before running `bun run data`.
+
 ```sh
 bun install
 bun run data        # build-geo: needs the raw Census and Natural Earth files in data/raw (not committed)

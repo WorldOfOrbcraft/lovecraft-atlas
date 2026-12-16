@@ -2108,6 +2108,325 @@
     "en": "A city of a hundred carved gates, dimly remembered by Carter; position is the site's.",
     "zh": "有百座雕门的城，卡特只依稀记得；位置为本站所定。"
    }
+  },
+  {
+   "id": "kingsport-road-crest",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "hill",
+   "rank": 5,
+   "name": {
+    "en": "Road crest above Kingsport",
+    "zh": "金斯波特外的山脊"
+   },
+   "point": [
+    -70.823,
+    42.582
+   ],
+   "basis": "assumed",
+   "works": [
+    "festival"
+   ],
+   "evidence": [
+    {
+     "work": "festival",
+     "quote": "Then beyond the hill"
+    }
+   ],
+   "note": {
+    "en": "Illustrative location within Kingsport. Opening approach: the narrator first sees the town from the crest and then descends the seaward slope.",
+    "zh": "金斯波特内的示意定位。开篇进城段：叙述者从山脊初见金斯波特，随后沿向海的斜坡下行。"
+   }
+  },
+  {
+   "id": "kingsport-road-burying-ground",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "cemetery",
+   "rank": 5,
+   "name": {
+    "en": "Burying ground by the approach road",
+    "zh": "进城道路旁的墓地"
+   },
+   "point": [
+    -70.822,
+    42.589
+   ],
+   "basis": "assumed",
+   "works": [
+    "festival"
+   ],
+   "evidence": [
+    {
+     "work": "festival",
+     "quote": "Beside the road at its crest a still higher summit rose"
+    }
+   ],
+   "note": {
+    "en": "Illustrative location within Kingsport. Opening approach: the roadside cemetery occupies a summit higher than the road crest.",
+    "zh": "金斯波特内的示意定位。开篇进城段：路旁墓地位于一处比道路山脊更高的山顶。"
+   }
+  },
+  {
+   "id": "kingsport-back-street",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "street",
+   "rank": 5,
+   "name": {
+    "en": "Back Street",
+    "zh": "后街"
+   },
+   "point": [
+    -70.812,
+    42.579
+   ],
+   "basis": "assumed",
+   "works": [
+    "festival"
+   ],
+   "evidence": [
+    {
+     "work": "festival",
+     "quote": "through Back Street to Circle Court"
+    }
+   ],
+   "note": {
+    "en": "Illustrative location within Kingsport. Opening approach: the narrator takes Back Street to Circle Court after entering the town.",
+    "zh": "金斯波特内的示意定位。开篇进城段：叙述者进城后沿后街走到环形庭院。"
+   }
+  },
+  {
+   "id": "kingsport-circle-court",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "square",
+   "rank": 5,
+   "name": {
+    "en": "Circle Court",
+    "zh": "环形庭院"
+   },
+   "point": [
+    -70.805,
+    42.574
+   ],
+   "basis": "assumed",
+   "works": [
+    "festival"
+   ],
+   "evidence": [
+    {
+     "work": "festival",
+     "quote": "the one full flagstone pavement"
+    }
+   ],
+   "note": {
+    "en": "Illustrative location within Kingsport. Opening approach: the narrator crosses the flagstone paving on the way from Circle Court toward Green Lane.",
+    "zh": "金斯波特内的示意定位。开篇进城段：叙述者由环形庭院前往绿巷，途中穿过石板铺地。"
+   }
+  },
+  {
+   "id": "kingsport-market-house",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "building",
+   "rank": 5,
+   "name": {
+    "en": "Market House",
+    "zh": "市场公所"
+   },
+   "point": [
+    -70.8,
+    42.569
+   ],
+   "basis": "assumed",
+   "works": [
+    "festival"
+   ],
+   "evidence": [
+    {
+     "work": "festival",
+     "quote": "Green Lane leads off behind the Market House"
+    }
+   ],
+   "note": {
+    "en": "Illustrative location within Kingsport. Opening approach: Green Lane branches behind the Market House.",
+    "zh": "金斯波特内的示意定位。开篇进城段：绿巷从市场公所后方岔出。"
+   }
+  },
+  {
+   "id": "kingsport-green-lane",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "street",
+   "rank": 5,
+   "name": {
+    "en": "Green Lane",
+    "zh": "绿巷"
+   },
+   "point": [
+    -70.798,
+    42.573
+   ],
+   "basis": "assumed",
+   "works": [
+    "festival"
+   ],
+   "evidence": [
+    {
+     "work": "festival",
+     "quote": "the seventh house on the left in Green Lane"
+    }
+   ],
+   "note": {
+    "en": "Illustrative location within Kingsport. Opening approach: the narrator counts seven houses on the left along Green Lane to locate the family home.",
+    "zh": "金斯波特内的示意定位。开篇进城段：叙述者沿绿巷数到左侧第七间屋，找到祖宅。"
+   }
+  },
+  {
+   "id": "kingsport-ancestral-house",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "building",
+   "rank": 5,
+   "name": {
+    "en": "Ancestral house on Green Lane",
+    "zh": "绿巷祖宅"
+   },
+   "point": [
+    -70.796,
+    42.568
+   ],
+   "basis": "assumed",
+   "works": [
+    "festival"
+   ],
+   "evidence": [
+    {
+     "work": "festival",
+     "quote": "all built before 1650"
+    }
+   ],
+   "note": {
+    "en": "Illustrative location within Kingsport. Opening approach: the seventh house on the left has a projecting upper storey and dates to before 1650 in the story. The house is also the narrator’s starting point for the procession.",
+    "zh": "金斯波特内的示意定位。开篇及夜间游行段：左侧第七间屋的二层向外突出，故事称它建于 1650 年之前。此处也是叙述者加入游行的起点。"
+   }
+  },
+  {
+   "id": "kingsport-hilltop-square",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "square",
+   "rank": 5,
+   "name": {
+    "en": "Central Hill square",
+    "zh": "中央山山顶广场"
+   },
+   "point": [
+    -70.788,
+    42.578
+   ],
+   "basis": "assumed",
+   "works": [
+    "festival"
+   ],
+   "evidence": [
+    {
+     "work": "festival",
+     "quote": "a half-paved square"
+    }
+   ],
+   "note": {
+    "en": "Illustrative location within Kingsport. Night procession: the church stands beside a partly paved square and churchyard at the top of Central Hill.",
+    "zh": "金斯波特内的示意定位。夜间游行段：中央山顶的教堂毗邻半铺石面的广场和墓园。"
+   }
+  },
+  {
+   "id": "kingsport-harbor",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "harbour",
+   "rank": 5,
+   "name": {
+    "en": "Kingsport Harbor",
+    "zh": "金斯波特港"
+   },
+   "point": [
+    -70.777,
+    42.571
+   ],
+   "basis": "assumed",
+   "works": [
+    "festival"
+   ],
+   "evidence": [
+    {
+     "work": "festival",
+     "quote": "found half-frozen in Kingsport Harbor at dawn"
+    }
+   ],
+   "note": {
+    "en": "Illustrative location within Kingsport. Night procession and closing account: the harbor is visible from beyond the churchyard, and the narrator is found there at dawn. The story leaves the intervening route uncertain.",
+    "zh": "金斯波特内的示意定位。夜间游行及结尾：从墓园外可望见港湾，黎明时叙述者在那里被发现。两地之间的行经路线不明。"
+   }
+  },
+  {
+   "id": "kingsport-arrival",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "route",
+   "rank": 5,
+   "name": {
+    "en": "Walk into Kingsport",
+    "zh": "步行进入金斯波特"
+   },
+   "point": [
+    -70.807,
+    42.575
+   ],
+   "basis": "assumed",
+   "works": [
+    "festival"
+   ],
+   "evidence": [
+    {
+     "work": "festival",
+     "quote": "through Back Street to Circle Court"
+    }
+   ],
+   "note": {
+    "en": "Illustrative location within Kingsport. Opening approach: the route follows the order of landmarks from the road crest through Back Street and Circle Court, then behind the Market House and into Green Lane.",
+    "zh": "金斯波特内的示意定位。开篇进城段：路线按原作顺序从山脊经后街、环形庭院，绕至市场公所后方进入绿巷。"
+   }
+  },
+  {
+   "id": "kingsport-procession",
+   "plane": "earth",
+   "layer": "fictional",
+   "type": "route",
+   "rank": 5,
+   "name": {
+    "en": "Procession to Central Hill",
+    "zh": "前往中央山的游行路线"
+   },
+   "point": [
+    -70.793,
+    42.571
+   ],
+   "basis": "assumed",
+   "works": [
+    "festival"
+   ],
+   "evidence": [
+    {
+     "work": "festival",
+     "quote": "all the travelers were converging"
+    }
+   ],
+   "note": {
+    "en": "Illustrative location within Kingsport. Night procession: the route connects the ancestral house to the hilltop church. The particular intervening streets are unspecified.",
+    "zh": "金斯波特内的示意定位。夜间游行段：路线连接祖宅和山顶教堂，中间经过哪些街巷不详。"
+   }
   }
  ]
 }

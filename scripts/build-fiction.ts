@@ -92,7 +92,7 @@ function line(points: Position[], maxSegment: number, roughness: number, seed: s
   }
   return { type: 'LineString', coordinates: out.map(([x, y]) => [Math.round(x! * f) / f, Math.round(y! * f) / f]) }
 }
-interface LineRecord { geometry: LineString; id: string; plane: 'earth' | 'dream'; kind: 'river' | 'road'; name: { en: string; zh: string } }
+interface LineRecord { geometry: LineString; id: string; plane: 'earth' | 'dream'; kind: 'river' | 'road'; minZoom?: number; name: { en: string; zh: string } }
 const lines: LineRecord[] = [
   { id: 'miskatonic', plane: 'earth', kind: 'river', name: { en: 'Miskatonic River', zh: '米斯卡托尼克河' }, geometry: line([[-72.44, 42.66], [-72.37, 42.625], [-72.2, 42.66], [-71.9, 42.7], [-71.6, 42.665], [-71.35, 42.645], [-71.12, 42.648], [-71.03, 42.61], [-70.985, 42.598], [-70.9, 42.59], [-70.83, 42.58], [-70.79, 42.569], [-70.765, 42.562]], 0.004, 0.3, 'miskatonic', 1e5) },
   { id: 'aylesbury-pike', plane: 'earth', kind: 'road', name: { en: 'Aylesbury pike', zh: '艾尔斯伯里大路' }, geometry: line([[-72.2, 42.45], [-72.3, 42.51], [-72.31, 42.535], [-72.34, 42.57], [-72.36, 42.6]], 0.004, 0.15, 'pike', 1e5) },
@@ -101,6 +101,23 @@ const lines: LineRecord[] = [
   { id: 'naraxa', plane: 'dream', kind: 'river', name: { en: 'Naraxa', zh: '纳拉克萨河' }, geometry: line([[-40, 10], [-44, 6], [-48, 4], [-53, 2]], 0.4, 0.3, 'naraxa', 1e3) },
   { id: 'river-ai', plane: 'dream', kind: 'river', name: { en: 'Ai', zh: '艾河' }, geometry: line([[47, 16], [42, 12], [38, 9], [35, 6], [33.5, 2]], 0.4, 0.3, 'ai', 1e3) },
 ]
+// The text fixes waypoint order, leaving the waypoints' coordinates and intervening streets illustrative.
+const places = JSON.parse(readFileSync('content/places.json', 'utf8')).places as {
+  id: string; name: LineRecord['name']; point?: Position
+}[]
+const placeById = new Map(places.map(place => [place.id, place]))
+function addWalk(id: string, waypoints: string[]) {
+  const route = placeById.get(id)
+  if (!route) throw Error(`Missing route entry: ${id}`)
+  const coordinates = waypoints.map(waypoint => {
+    const point = placeById.get(waypoint)?.point
+    if (!point) throw Error(`Missing route waypoint: ${waypoint}`)
+    return point
+  })
+  lines.push({ id, plane: 'earth', kind: 'road', minZoom: 9.5, name: route.name, geometry: { type: 'LineString', coordinates } })
+}
+addWalk('kingsport-arrival', ['kingsport-road-crest', 'kingsport-back-street', 'kingsport-circle-court', 'kingsport-market-house', 'kingsport-green-lane', 'kingsport-ancestral-house'])
+addWalk('kingsport-procession', ['kingsport-ancestral-house', 'kingsport-procession', 'central-hill'])
 const lineBytes = encodeRecords(lines)
 output('lines.bin', lineBytes)
 console.log(`lines.bin: ${lines.length} lines, ${lines.reduce((s, l) => s + l.geometry.coordinates.length, 0)} points; ${lineBytes.length} B`)

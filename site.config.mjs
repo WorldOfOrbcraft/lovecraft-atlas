@@ -17,6 +17,7 @@ export default defineSite({
     routes: [
       { path: '/?lang=en', name: 'map-earth', text: 'New England', canvas: true },
       { path: '/?focus=arkham&lang=en', name: 'map-arkham', text: 'Arkham', canvas: true },
+      { path: '/?focus=kingsport-arrival&lang=en', name: 'map-kingsport-walk', text: 'Walk into Kingsport', canvas: true },
       { path: '/?sheet=dream&lang=zh', name: 'map-dream', text: '梦境平面图', canvas: true },
       { path: '/entries/arkham?lang=en', name: 'entry-arkham', text: 'Placement and evidence' },
       { path: '/entries/celephais?lang=zh', name: 'entry-celephais', text: '塞勒菲斯' },

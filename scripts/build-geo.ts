@@ -13,6 +13,7 @@ import {
   rankRegionTopology, topologyStats, type Region, type RegionLayer,
 } from '@dajiaohuang/orbcraft/content'
 import { roundingGuardWith } from '@dajiaohuang/orbcraft/content/repair'
+import { rewindForD3 } from '@dajiaohuang/orbcraft'
 import { readShapefile } from '@dajiaohuang/orbcraft/data/shapefile'
 
 const RAW = 'data/raw'
@@ -170,12 +171,32 @@ for (const name of ['ne_10m_rivers_lake_centerlines', 'ne_10m_rivers_north_ameri
     context.push({ geometry: roundGeometry(f.geometry) as RecordGeometry, kind: 'river', name: p.name ? { en: String(p.name), zh: (p.name_zh as string) || undefined } : undefined, rank: Number(p.scalerank ?? 9) })
   }
 }
+// Essex County's detailed modern water polygons across the fictional coast and its inland approaches.
+const waterBase = `${RAW}/census/tl_2024_25009_areawater`
+const essexWater = readShapefile({
+  shp: readFileSync(`${waterBase}.shp`), dbf: readFileSync(`${waterBase}.dbf`),
+  cpg: readFileSync(`${waterBase}.cpg`, 'utf8'), prj: readFileSync(`${waterBase}.prj`, 'utf8'),
+}, { values: 'text' })
+if (essexWater.projection?.kind !== 'geographic' || essexWater.orphanHoles) throw Error('Invalid Essex hydrography geometry')
+const waterRecords: ContextRecord[] = []
+const waterTypes = new Set(['H2030', 'H2040', 'H2051'])
+for (const { geometry, properties } of essexWater.features) {
+  if (!geometry || (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon')) continue
+  const { MTFCC, FULLNAME } = properties as Record<string, string>
+  if (!waterTypes.has(MTFCC!)) continue
+  const [west, south, east, north] = boxOf(geometry)
+  if (east! < -71.05 || west! > -70.73 || north! < 42.47 || south! > 42.69) continue
+  waterRecords.push({ kind: 'essex-water', geometry: rewindForD3(roundGeometry(geometry)), ...(FULLNAME ? { name: { en: FULLNAME } } : {}) })
+}
 const regional = context.length
 const world: ContextRecord[] = []
 for (const f of await read('ne_50m_land')) if (f.geometry) world.push({ geometry: roundGeometry(f.geometry) as RecordGeometry, kind: 'land', rank: Number((f.properties as Record<string, number>).scalerank ?? 0) })
 const contextBytes = encodeRecords(context, { digits: 4 })
 output(`${OUT}/context.bin`, contextBytes)
 console.log(`context.bin: ${regional} regional records (${context.filter(c => c.kind === 'lake').length} lakes, ${context.filter(c => c.kind === 'river').length} rivers); ${contextBytes.length} B`)
+const waterBytes = encodeRecords(waterRecords, { digits: 5 })
+output(`${OUT}/essex-water.bin`, waterBytes)
+console.log(`essex-water.bin: ${waterRecords.length} water polygons; ${waterBytes.length} B`)
 // The world's land at about 1 km (two decimal places), for the globe and the sea sites of the stories.
 const worldBytes = encodeRecords(world, { digits: 2 })
 output(`${OUT}/world.bin`, worldBytes)
