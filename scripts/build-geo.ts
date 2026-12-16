@@ -12,11 +12,19 @@ import {
   buildRegionTopology, checkRegionTopology, interiorPoint, type RecordGeometry, dissolveTopologyLayer, encodeRecords, encodeRegionTopology,
   rankRegionTopology, topologyStats, type Region, type RegionLayer,
 } from '@dajiaohuang/orbcraft/content'
+import { roundingGuardWith } from '@dajiaohuang/orbcraft/content/repair'
 import { readShapefile } from '@dajiaohuang/orbcraft/data/shapefile'
 
 const RAW = 'data/raw'
 const OUT = 'src/generated'
-mkdirSync(OUT, { recursive: true })
+const verify = process.argv.includes('--check')
+if (!verify) mkdirSync(OUT, { recursive: true })
+function output(path: string, bytes: Uint8Array | string) {
+  if (!verify) writeFileSync(path, bytes)
+  else if (!Buffer.from(typeof bytes === 'string' ? new TextEncoder().encode(bytes) : bytes).equals(readFileSync(path))) {
+    throw Error(`${path} differs from committed data`)
+  }
+}
 
 const STATES: Record<string, { code: string; en: string; zh: string }> = {
   '09': { code: 'CT', en: 'Connecticut', zh: '康涅狄格州' },
@@ -107,8 +115,8 @@ topology.layers.push(states)
 // Display levels of detail, in degrees (about 50 m, 200 m, 800 m, 3 km).
 const tolerances = [0.0005, 0.002, 0.008, 0.03]
 const detail = rankRegionTopology(topology, tolerances)
-const bytes = encodeRegionTopology(topology, { digits: 5, detail })
-writeFileSync(`${OUT}/newengland.bin`, bytes)
+const bytes = encodeRegionTopology(topology, { digits: 5, detail, verify: roundingGuardWith({ parents: 'layer', baseline: true }) })
+output(`${OUT}/newengland.bin`, bytes)
 const stats = topologyStats(topology)
 console.log(`newengland.bin: ${towns.length} towns, ${counties.regions.length} counties, ${states.regions.length} states; ${JSON.stringify(stats)}; ${bytes.length} B`)
 console.log('detail', detail.stats.map(s => `${s.tolerance}: ${s.points} pts`).join(', '))
@@ -166,11 +174,11 @@ const regional = context.length
 const world: ContextRecord[] = []
 for (const f of await read('ne_50m_land')) if (f.geometry) world.push({ geometry: roundGeometry(f.geometry) as RecordGeometry, kind: 'land', rank: Number((f.properties as Record<string, number>).scalerank ?? 0) })
 const contextBytes = encodeRecords(context, { digits: 4 })
-writeFileSync(`${OUT}/context.bin`, contextBytes)
+output(`${OUT}/context.bin`, contextBytes)
 console.log(`context.bin: ${regional} regional records (${context.filter(c => c.kind === 'lake').length} lakes, ${context.filter(c => c.kind === 'river').length} rivers); ${contextBytes.length} B`)
 // The world's land at about 1 km (two decimal places), for the globe and the sea sites of the stories.
 const worldBytes = encodeRecords(world, { digits: 2 })
-writeFileSync(`${OUT}/world.bin`, worldBytes)
+output(`${OUT}/world.bin`, worldBytes)
 console.log(`world.bin: ${world.length} land polygons; ${worldBytes.length} B`)
 
 // Interior points of the US Census town polygons that real places of the stories name (content/places.json 'census').
@@ -182,7 +190,7 @@ for (const town of towns) if (wanted.has(town.name.en) && town.attributes?.state
   const point = interiorPoint(rings)
   if (point) census[town.name.en] = [round(point[0]!), round(point[1]!)]
 }
-writeFileSync('content/census-points.json', JSON.stringify(census, null, 1) + '\n')
+output('content/census-points.json', JSON.stringify(census, null, 1) + '\n')
 console.log('census points', census)
 
 export type { MultiPolygon }

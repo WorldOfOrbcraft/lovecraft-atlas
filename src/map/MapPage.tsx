@@ -1,3 +1,6 @@
+import { LayerToggles, Legend, MapButton, ProjectionSelect } from '@dajiaohuang/orbcraft/react/map-ui'
+import { StateMessage } from '@dajiaohuang/orbcraft/react/ui'
+import { mergeTheme, themeFor, watchColorScheme } from '@dajiaohuang/orbcraft/themes'
 // The atlas map, on two sheets.
 // Earth: the real New England (US Census towns, counties and states, Natural Earth water and the world's land:
 // measured) under the places of the stories as this site places them (illustrative), each layer switchable.
@@ -16,7 +19,7 @@ import type { Region, RegionLayer } from '@dajiaohuang/orbcraft/content'
 import type { GeoProjection } from 'd3-geo'
 import type { LabelProjection, LabelProjector } from '@dajiaohuang/orbcraft/labels'
 import { t, tr, useLang, type Lang } from '../i18n'
-import { navigate } from '../nav'
+import { navigate } from '@dajiaohuang/orbcraft/react/shell'
 import { A, Notice } from '../shell'
 import { loadIndex, type AtlasIndex, type Item } from '../content/data'
 import { loadContext, loadFiction, loadLines, loadNewEngland, loadWorld, type ContextRecord, type LineRecord } from './geodata'
@@ -37,19 +40,27 @@ const DREAM_HOME: Camera = { longitude: -14, latitude: 3, zoom: 2.75 }
 // pixels per unit; panning keeps the middle of the view on the sheet.
 const DREAM_CAMERAS = planeCameras({ extent: [-100, -70, 70, 75], unitWidth: 360 })
 
+const EARTH_THEME = mergeTheme(themeFor('darkTerrain', 'dark'), {
+  background: '#0b1416', ocean: '#10201f',
+  region: { land: '#22302b', water: '#123036', stroke: { stroke: 'rgba(214,226,200,0.45)' } },
+  graticule: { stroke: 'rgba(220,235,220,0.09)', width: 0.7 },
+  label: { place: { fill: '#f2ead6', halo: 'rgba(8,14,14,0.85)' }, region: { fill: 'rgba(214,226,200,0.6)' } },
+  line: { river: { stroke: 'rgba(110,170,180,0.55)' }, road: { stroke: 'rgba(216,178,90,0.7)' } },
+})
+const DREAM_THEME = mergeTheme(EARTH_THEME, {
+  background: '#0d1426', region: { stroke: { stroke: 'rgba(200,180,255,0.5)' } },
+  label: { place: { fill: '#efe6ff' } }, line: { river: { stroke: 'rgba(150,190,255,0.75)' } },
+})
 const C = {
-  ocean: '#0b1416', sphere: '#10201f', land: '#22302b', ne: '#2b3a32', neighbour: '#1d2925', water: '#123036', river: 'rgba(110,170,180,0.55)',
-  border: 'rgba(214,226,200,0.45)', county: 'rgba(214,226,200,0.22)', town: 'rgba(214,226,200,0.12)', grid: 'rgba(220,235,220,0.09)',
-  fiction: '#d8b25a', fictionFill: 'rgba(216,178,90,0.16)', miskatonic: 'rgba(120,200,210,0.9)', pike: 'rgba(216,178,90,0.7)',
-  real: '#bfe0e6', label: '#f2ead6', halo: 'rgba(8,14,14,0.85)', townLabel: 'rgba(214,226,200,0.6)',
-  dreamSea: '#0d1426', dreamLand: '#2a2440', dreamEdge: 'rgba(200,180,255,0.5)', dreamRiver: 'rgba(150,190,255,0.75)', dreamLabel: '#efe6ff',
+  ne: '#2b3a32', neighbour: '#1d2925', county: 'rgba(214,226,200,0.22)', town: 'rgba(214,226,200,0.12)',
+  fiction: '#d8b25a', fictionFill: 'rgba(216,178,90,0.16)', miskatonic: 'rgba(120,200,210,0.9)', real: '#bfe0e6',
 }
 const DREAM_FILL: Record<string, string> = {
   land: '#2a2440', valley: '#33304f', hills: '#3a3350', jungle: '#25363a', island: '#302a4a', water: '#18233f', sea: 'rgba(30,45,90,0.35)',
 }
 const TOWN_FONT = 'italic 10.5px system-ui, sans-serif'
 // Places first, then the rivers' names (along their lines), then the town names.
-const LABEL_ORDER = ['point', 'line', 'region', 'graticule']
+const LABEL_ORDER = ['point', 'line', 'region', 'hydrography', 'graticule']
 const FONT_RIVER = 'italic 11.5px Georgia, serif'
 const FONT_REAL = 'italic 600 12px system-ui, sans-serif', FONT_STORY = '600 12.5px Georgia, serif'
 const FICTION_FILL: Record<string, string> = { township: 'rgba(216,178,90,0.10)', town: 'rgba(216,178,90,0.22)', heath: 'rgba(170,120,200,0.30)' }
@@ -68,8 +79,11 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
   const l = useLang()
   const host = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
+  const controls = useRef<HTMLElement>(null)
   const [data, setData] = useState<Data>({ index: null, painters: null, context: null, world: null, fiction: null, lines: null })
   const [sheet, setSheet] = useState<Sheet>(initialSheet)
+  useEffect(() => { setSheet(initialSheet) }, [initialSheet])
+  useEffect(() => { setSelected(focus ? { kind: 'item', id: focus } : null) }, [focus])
   const [projection, setProjection] = useState<ProjectionId>('orthographic')
   const [layers, setLayers] = useState<Layers>({ real: true, towns: true, fiction: true, grid: true })
   const [selected, setSelected] = useState<Picked | RealPick | null>(focus ? { kind: 'item', id: focus } : null)
@@ -159,12 +173,13 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
       },
     })
     view.current = v
-    return () => { v.dispose(); view.current = null }
+    const unwatch = watchColorScheme(() => v.invalidate(), host.current)
+    return () => { unwatch(); v.dispose(); view.current = null }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => { view.current?.setCamera(state.current.cameras[sheet]) }, [sheet])
-  useEffect(() => { view.current?.invalidate() }, [projection, layers, data, selected, l])
+  useEffect(() => { view.current?.invalidate() }, [projection, layers, data, selected, l, settingsOpen])
 
   function pick(pixel: [number, number], hoverOnly = false): Picked | RealPick | null {
     const s = state.current
@@ -214,34 +229,19 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
   }
 
   // The rivers' names along their lines, where there is room for the whole name. The drawn courses are rough at the scale of a
-  // glyph (build-fiction refines them with roughness), and text set on them would zigzag: the lettering follows a smoothed
-  // copy of each course, made once (the drawn line is not changed).
-  const smoothed = new WeakMap<LineRecord, [number, number][]>()
-  function courseOf(line: LineRecord): [number, number][] {
-    let course = smoothed.get(line)
-    if (!course) {
-      const points = line.geometry.coordinates as [number, number][], n = points.length, radius = Math.max(3, Math.min(12, Math.round(n / 30)))
-      course = points.map((_, i) => {
-        if (i === 0 || i === n - 1) return points[i]!
-        const k = Math.min(radius, i, n - 1 - i)
-        let x = 0, y = 0
-        for (let j = i - k; j <= i + k; j++) { x += points[j]![0]; y += points[j]![1] }
-        return [x / (2 * k + 1), y / (2 * k + 1)] as [number, number]
-      })
-      smoothed.set(line, course)
-    }
-    return course
-  }
   function nameRivers(ctx: CanvasRenderingContext2D, labels: Labels, lines: LineRecord[], project: LabelProjection | LabelProjector, lang: Lang): void {
     ctx.font = FONT_RIVER
-    addCurvedLineLabels(labels, lines.map(line => ({ id: line.id, text: tr(line.name, lang), line: courseOf(line) })), project,
-      { measure: glyph => ctx.measureText(glyph).width, height: 12, font: FONT_RIVER })
+    addCurvedLineLabels(labels, lines.map(line => ({ id: line.id, text: tr(line.name, lang), line: line.geometry.coordinates as [number, number][] })), project,
+      { measure: glyph => ctx.measureText(glyph).width, height: 12, font: FONT_RIVER, smooth: 10 })
   }
 
   // Labels keep clear of each other and of the bottom-left corner, and prefer places that cover no other marker:
   // each marker under a candidate costs more than the next place round the point (town names too).
   function placeLabels(labels: Labels, width: number, height: number): PlacedLabel<MapLabelData<PlaceLabel>>[] {
-    return labels.layout({ width, height, gap: 4, keepOut: [[0, height - 30, 360, height]], order: LABEL_ORDER, markerCost: 8 })
+    const panel = controls.current
+    const keepOut: [number, number, number, number][] = [[0, height - 30, 360, height]]
+    if (panel) keepOut.push([panel.offsetLeft, panel.offsetTop, panel.offsetLeft + panel.offsetWidth, panel.offsetTop + panel.offsetHeight])
+    return labels.layout({ width, height, gap: 4, keepOut, order: LABEL_ORDER, markerCost: 8 })
   }
 
   function drawPoints(ctx: CanvasRenderingContext2D, { points, labels }: Marks, dream: boolean) {
@@ -249,7 +249,7 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
       ctx.beginPath()
       if (real) ctx.rect(x - r + 0.5, y - r + 0.5, 2 * r - 1, 2 * r - 1)
       else ctx.arc(x, y, r, 0, Math.PI * 2)
-      const colour = real ? C.real : dream ? C.dreamLabel : C.fiction
+      const colour = real ? C.real : dream ? DREAM_THEME.label.place.fill : C.fiction
       if (basis === 'stated') { ctx.fillStyle = colour; ctx.fill() }
       else {
         ctx.fillStyle = 'rgba(8,12,14,0.65)'; ctx.fill()
@@ -262,9 +262,10 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
     ctx.lineJoin = 'round'
     for (const label of labels) {
       const { kind, source } = label.request.data!
-      if (kind === 'line') drawCurvedLabel(ctx, label, { fill: dream ? C.dreamRiver : C.miskatonic, halo: C.halo })
-      else if (kind === 'point') drawMapLabel(ctx, label, { fill: source!.real ? C.real : dream ? C.dreamLabel : C.label, halo: C.halo })
-      else drawMapLabel(ctx, label, { fill: C.townLabel })
+      if (kind === 'hydrography') drawCurvedLabel(ctx, label, { fill: C.real, halo: EARTH_THEME.label.place.halo })
+      else if (kind === 'line') drawCurvedLabel(ctx, label, { fill: dream ? DREAM_THEME.line.river.stroke : C.miskatonic, halo: EARTH_THEME.label.place.halo })
+      else if (kind === 'point') drawMapLabel(ctx, label, { fill: source!.real ? C.real : dream ? DREAM_THEME.label.place.fill : EARTH_THEME.label.place.fill, halo: EARTH_THEME.label.place.halo })
+      else drawMapLabel(ctx, label, { fill: EARTH_THEME.label.region.fill })
     }
   }
 
@@ -276,7 +277,7 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
     if (s.sheet === 'dream') {
       const proj = frame.projection
       drawn.current.projection = proj
-      ctx.fillStyle = C.dreamSea; ctx.fillRect(0, 0, width, height)
+      ctx.fillStyle = DREAM_THEME.background; ctx.fillRect(0, 0, width, height)
       const path = mapPath({ projection: proj }, ctx)
       if (s.layers.grid) {
         ctx.beginPath()
@@ -288,7 +289,7 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
       if (s.data.fiction) {
         drawn.current.regions = drawPlaneRegions(ctx, proj, s.data.fiction.dream, {
           fill: region => DREAM_FILL[String(region.attributes?.kind ?? 'land')] ?? DREAM_FILL.land!,
-          stroke: C.dreamEdge, strokeWidth: 0.9,
+          stroke: DREAM_THEME.region.stroke.stroke, strokeWidth: 0.9,
           selected: s.selected ? s.data.fiction.dream.regions.find(r => r.ref === s.selected)?.id ?? null : null,
           hovered: s.hovered ? s.data.fiction.dream.regions.find(r => r.ref === s.hovered)?.id ?? null : null,
         })
@@ -296,7 +297,7 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
       if (s.data.lines) {
         ctx.beginPath()
         for (const line of s.data.lines) if (line.plane === 'dream') path(line.geometry)
-        ctx.strokeStyle = C.dreamRiver; ctx.lineWidth = 1.4; ctx.stroke()
+        ctx.strokeStyle = DREAM_THEME.line.river.stroke; ctx.lineWidth = 1.4; ctx.stroke()
       }
       const labels: Labels = createMapLabels()
       const rivers = (s.data.lines ?? []).filter(line => line.plane === 'dream')
@@ -316,10 +317,10 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
     const rivers = s.layers.fiction ? (s.data.lines ?? []).filter(line => line.plane === 'earth' && line.kind === 'river') : []
     const points = layoutPoints(ctx, p => project(p), width, height, zoom, visible, s, false, labels, new Set(rivers.map(r => r.id)))
     nameRivers(ctx, labels, rivers, proj, s.lang)
-    ctx.fillStyle = C.ocean; ctx.fillRect(0, 0, width, height)
-    ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = C.sphere; ctx.fill()
+    ctx.fillStyle = EARTH_THEME.background; ctx.fillRect(0, 0, width, height)
+    ctx.beginPath(); path({ type: 'Sphere' }); ctx.fillStyle = EARTH_THEME.ocean; ctx.fill()
     if (s.data.world) {
-      ctx.beginPath(); for (const r of s.data.world) path(r.geometry); ctx.fillStyle = C.land; ctx.fill()
+      ctx.beginPath(); for (const r of s.data.world) path(r.geometry); ctx.fillStyle = EARTH_THEME.region.land; ctx.fill()
     }
     if (s.layers.real && s.data.context) {
       ctx.beginPath(); for (const r of s.data.context) if (r.kind === 'neighbour') path(r.geometry)
@@ -327,7 +328,7 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
     }
     if (s.layers.real && s.data.painters) {
       const p = s.data.painters
-      p.states.draw(ctx, proj, { fill: () => C.ne, stroke: C.border, strokeWidth: 1 })
+      p.states.draw(ctx, proj, { fill: () => C.ne, stroke: EARTH_THEME.region.stroke.stroke, strokeWidth: 1 })
       if (s.layers.towns && zoom >= 6.2) p.counties.draw(ctx, proj, { fill: () => null, stroke: C.county, strokeWidth: 0.8 })
       if (s.layers.towns && zoom >= 7.6) p.towns.draw(ctx, proj, {
         fill: () => null, stroke: C.town, strokeWidth: 0.6,
@@ -340,15 +341,31 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
       })
       if (s.data.context) {
         ctx.beginPath(); for (const r of s.data.context) if (r.kind === 'lake') path(r.geometry)
-        ctx.fillStyle = C.water; ctx.fill()
+        ctx.fillStyle = EARTH_THEME.region.water; ctx.fill()
         ctx.beginPath(); for (const r of s.data.context) if (r.kind === 'river' && (zoom >= 5 || (r.rank ?? 9) <= 6)) path(r.geometry)
-        ctx.strokeStyle = C.river; ctx.lineWidth = 0.9; ctx.stroke()
+        ctx.strokeStyle = EARTH_THEME.line.river.stroke; ctx.lineWidth = 0.9; ctx.stroke()
       }
+    }
+    if (zoom >= 8.5 && s.layers.real && s.data.context) {
+      const measured = s.data.context.flatMap((record, index) => {
+        if (record.kind !== 'river' || !record.name) return []
+        const geometry = record.geometry
+        const lines = geometry.type === 'LineString' ? [geometry.coordinates]
+          : geometry.type === 'MultiLineString' ? geometry.coordinates : []
+        return lines.map((line, part) => ({
+          id: `natural-earth-${index}-${part}`, text: tr(record.name, s.lang),
+          line: line as [number, number][], priority: 10 - Math.min(record.rank ?? 9, 9),
+        }))
+      })
+      ctx.font = FONT_RIVER
+      addCurvedLineLabels(labels, measured, proj, {
+        kind: 'hydrography', measure: glyph => ctx.measureText(glyph).width, height: 12, font: FONT_RIVER, smooth: 6,
+      })
     }
     if (s.layers.grid) {
       const step = zoom >= 7 ? 0.5 : zoom >= 4.5 ? 2 : 15
       ctx.beginPath(); for (const line of graticule({ step: [step, step], precision: Math.min(1, step / 4) })) path(line)
-      ctx.strokeStyle = C.grid; ctx.lineWidth = 0.7; ctx.stroke()
+      ctx.strokeStyle = EARTH_THEME.graticule.stroke; ctx.lineWidth = 0.7; ctx.stroke()
     }
     drawn.current.regions = []
     if (s.layers.fiction && s.data.fiction) {
@@ -363,16 +380,13 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
         if (line.plane !== 'earth') continue
         ctx.beginPath(); path(line.geometry)
         if (line.kind === 'road') ctx.setLineDash([3, 3])
-        ctx.strokeStyle = line.kind === 'river' ? C.miskatonic : C.pike; ctx.lineWidth = line.kind === 'river' ? 1.8 : 1.1; ctx.stroke(); ctx.setLineDash([])
+        ctx.strokeStyle = line.kind === 'river' ? C.miskatonic : EARTH_THEME.line.road.stroke; ctx.lineWidth = line.kind === 'river' ? 1.8 : 1.1; ctx.stroke(); ctx.setLineDash([])
       }
     }
     drawPoints(ctx, { points, labels: placeLabels(labels, width, height) }, false)
   }
 
-  async function changeProjection(next: ProjectionId) {
-    try {
-      await PROJECTIONS.find(p => p.id === next)!.load()
-    } catch (e) { setError(String(e)); return }
+  function changeProjection(next: ProjectionId) {
     const c = state.current.cameras.earth
     state.current.cameras.earth = normalizeCamera({ ...c, zoom: matchZoom(projection, next, c) }, next, EARTH_LIMITS)
     state.current.projection = next
@@ -384,7 +398,7 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
     state.current.sheet = next
     setSheet(next)
     setSelected(null)
-    history.replaceState(null, '', next === 'dream' ? '/?sheet=dream' : '/')
+    navigate(next === 'dream' ? '/?sheet=dream' : '/', { replace: true, scroll: false })
   }
   function home() {
     state.current.cameras[sheet] = sheet === 'earth' ? normalizeCamera({ ...EARTH_HOME, zoom: matchZoom('orthographic', projection, EARTH_HOME) }, projection, EARTH_LIMITS) : DREAM_HOME
@@ -392,53 +406,55 @@ export default function MapPage({ sheet: initialSheet, focus }: { sheet: Sheet; 
   }
 
   const sel = useMemo(() => selected?.kind === 'item' ? data.index?.items.find(i => i.id === selected.id) ?? null : null, [data.index, selected])
-  const toggle = (key: keyof Layers) => setLayers(prev => ({ ...prev, [key]: !prev[key] }))
+  const gridLayer = { id: 'grid', label: t('网格', 'Grid', l) }
+  const layerOptions = sheet === 'earth' ? [
+    { id: 'real', label: t('真实地理（实测）', 'Real geography (measured)', l) },
+    { id: 'towns', label: t('县与镇界', 'Counties and towns', l) },
+    { id: 'fiction', label: t('故事地点（推定）', 'Story places (inferred)', l) },
+    gridLayer,
+  ] : [gridLayer]
+  function clearSelection() {
+    setSelected(null)
+    navigate(sheet === 'dream' ? '/?sheet=dream' : '/', { replace: true, scroll: false })
+  }
   const loading = !data.index || !data.fiction || (sheet === 'earth' && !data.painters)
 
   return (
-    <main className="map-page">
+    <div className="map-page">
       <div className="map-host" ref={host}>
         <canvas ref={canvas} aria-label={t('交互地图：拖动平移，滚轮或双指缩放', 'Interactive map: drag to pan, wheel or pinch to zoom', l)} role="img" />
       </div>
-      <section className="map-controls" aria-label={t('地图设置', 'Map settings', l)}>
+      <section className="map-controls" ref={controls} aria-label={t('地图设置', 'Map settings', l)}>
         <div className="seg" role="group" aria-label={t('图幅', 'Sheet', l)}>
           <button type="button" className={sheet === 'earth' ? 'on' : ''} onClick={() => changeSheet('earth')}>{t('新英格兰与世界', 'New England & world', l)}</button>
           <button type="button" className={sheet === 'dream' ? 'on' : ''} onClick={() => changeSheet('dream')}>{t('梦境平面', 'Dreamlands', l)}</button>
         </div>
-        <button type="button" className="more" aria-expanded={settingsOpen} onClick={() => setSettingsOpen(o => !o)}>{settingsOpen ? t('收起设置', 'Hide settings', l) : t('投影与图层…', 'Projection & layers…', l)}</button>
-        {settingsOpen && <>
+        <button type="button" className="more" aria-controls="map-settings" aria-expanded={settingsOpen} onClick={() => setSettingsOpen(o => !o)}>{settingsOpen ? t('收起设置', 'Hide settings', l) : t('投影与图层…', 'Projection & layers…', l)}</button>
+        {settingsOpen && <div id="map-settings" className="map-settings">
         {sheet === 'earth' && (
-          <label className="select">{t('投影', 'Projection', l)}
-            <select value={projection} onChange={e => void changeProjection(e.target.value as ProjectionId)}>
-              {PROJECTIONS.map(p => <option key={p.id} value={p.id}>{t(p.label.zh, p.label.en, l)}</option>)}
-            </select>
-          </label>
+          <ProjectionSelect choices={PROJECTIONS} value={projection} language={l} grouped={false}
+            onChange={choice => changeProjection(choice.id)} labels={{ projection: t('投影', 'Projection', l) }} />
         )}
-        <fieldset className="layers">
-          <legend>{t('图层', 'Layers', l)}</legend>
-          {sheet === 'earth' && <label><input type="checkbox" checked={layers.real} onChange={() => toggle('real')} />{t('真实地理（实测）', 'Real geography (measured)', l)}</label>}
-          {sheet === 'earth' && <label><input type="checkbox" checked={layers.towns} onChange={() => toggle('towns')} />{t('县与镇界', 'Counties and towns', l)}</label>}
-          {sheet === 'earth' && <label><input type="checkbox" checked={layers.fiction} onChange={() => toggle('fiction')} />{t('故事地点（推定）', 'Story places (inferred)', l)}</label>}
-          <label><input type="checkbox" checked={layers.grid} onChange={() => toggle('grid')} />{t('网格', 'Grid', l)}</label>
-        </fieldset>
-        <button type="button" className="home" onClick={home}>{t('复位', 'Reset view', l)}</button>
-        </>}
+        <LayerToggles layers={layerOptions} values={layers} onChange={(id, on) => setLayers(prev => ({ ...prev, [id]: on }))}
+          title={t('图层', 'Layers', l)} />
+        <MapButton label={t('复位', 'Reset view', l)} onClick={home}>{t('复位', 'Reset view', l)}</MapButton>
+        </div>}
       </section>
       <aside className="map-panel">
-        {sel ? <ItemPanel item={sel} lang={l} index={data.index!} />
+        {sel ? <ItemPanel item={sel} lang={l} index={data.index!} onClear={clearSelection} />
           : selected?.kind === 'real' ? (
             <div><p className="kicker real">{t('真实地理 · 美国人口普查局 2024', 'Real geography · US Census 2024', l)}</p><h2>{selected.name}</h2><p className="muted">{selected.detail}</p></div>
           ) : sheet === 'dream' ? (
-            <div><h2>{t('梦境平面图', 'The Dreamlands sheet', l)}</h2><p>{t('这张平面图把 1930 年以前梦境故事中的土地排在一起。原文很少交代彼此方位，图上的位置大多为本站所定；每个地点的条目说明哪些来自原文、哪些是本站安排。', 'This sheet sets out the lands of the dream stories published by 1930. The stories rarely say how they lie to one another, so most positions are the site’s own arrangement; each place’s entry says what the text states and what the site chose.', l)}</p><Legend lang={l} /></div>
+            <div><h2>{t('梦境平面图', 'The Dreamlands sheet', l)}</h2><p>{t('这张平面图把 1930 年以前梦境故事中的土地排在一起。原文很少交代彼此方位，图上的位置大多为本站所定；每个地点的条目说明哪些来自原文、哪些是本站安排。', 'This sheet sets out the lands of the dream stories published by 1930. The stories rarely say how they lie to one another, so most positions are the site’s own arrangement; each place’s entry says what the text states and what the site chose.', l)}</p><PlacementKey lang={l} /></div>
           ) : (
-            <div><h2>{t('新英格兰与世界', 'New England and the world', l)}</h2><p>{t('真实的城镇、县、州界来自美国人口普查局，水系与世界陆地来自 Natural Earth。故事中的虚构城镇按原文描述推定位置，并非指认任何真实城镇；点开地点可看依据段落。', 'Real towns, counties and states are from the US Census Bureau; water and the world’s land from Natural Earth. The fictional towns of the stories are placed by inference from the texts and identify no real town; open a place to see the passages it rests on.', l)}</p><Legend lang={l} /></div>
+            <div><h2>{t('新英格兰与世界', 'New England and the world', l)}</h2><p>{t('真实的城镇、县、州界来自美国人口普查局，水系与世界陆地来自 Natural Earth。故事中的虚构城镇按原文描述推定位置，并非指认任何真实城镇；点开地点可看依据段落。', 'Real towns, counties and states are from the US Census Bureau; water and the world’s land from Natural Earth. The fictional towns of the stories are placed by inference from the texts and identify no real town; open a place to see the passages it rests on.', l)}</p><PlacementKey lang={l} /></div>
           )}
         {readout && <p className="readout">{sheet === 'earth' ? `${Math.abs(readout[1]).toFixed(3)}°${readout[1] >= 0 ? 'N' : 'S'} ${Math.abs(readout[0]).toFixed(3)}°${readout[0] >= 0 ? 'E' : 'W'}` : `x ${readout[0].toFixed(1)} · y ${readout[1].toFixed(1)}`}</p>}
-        {loading && !error && <p className="muted" role="status">{t('地图数据载入中…', 'Loading map data…', l)}</p>}
-        {error && <p className="error" role="alert">{error}</p>}
+        {loading && !error && <StateMessage kind="loading">{t('地图数据载入中…', 'Loading map data…', l)}</StateMessage>}
+        {error && <StateMessage kind="error">{error}</StateMessage>}
         <Notice compact />
       </aside>
-    </main>
+    </div>
   )
 }
 
@@ -449,18 +465,17 @@ const BASIS: Record<string, [string, string]> = {
   unplaced: ['未画出（原文无位置）', 'not drawn (no position in the text)'],
 }
 
-function Legend({ lang }: { lang: Lang }) {
-  return (
-    <ul className="legend">
-      <li><span className="dot stated" />{t(BASIS.stated![0], BASIS.stated![1], lang)}</li>
-      <li><span className="dot derived" />{t(BASIS.derived![0], BASIS.derived![1], lang)}</li>
-      <li><span className="dot assumed" />{t(BASIS.assumed![0], BASIS.assumed![1], lang)}</li>
-      <li><span className="dot realsq" />{t('真实地点', 'real place', lang)}</li>
-    </ul>
-  )
+function PlacementKey({ lang }: { lang: Lang }) {
+  const items = [
+    { id: 'stated', kind: 'point' as const, color: C.fiction, stroke: C.fiction, label: t(BASIS.stated![0], BASIS.stated![1], lang) },
+    { id: 'derived', kind: 'point' as const, color: 'transparent', stroke: C.fiction, label: t(BASIS.derived![0], BASIS.derived![1], lang) },
+    { id: 'assumed', kind: 'point' as const, color: 'transparent', stroke: C.fiction, label: t(BASIS.assumed![0], BASIS.assumed![1], lang) },
+    { id: 'real', kind: 'point' as const, shape: 'square' as const, color: C.real, label: t('真实地点', 'real place', lang) },
+  ]
+  return <Legend items={items} className="placement-key" />
 }
 
-function ItemPanel({ item, lang, index }: { item: Item; lang: Lang; index: AtlasIndex }) {
+function ItemPanel({ item, lang, index, onClear }: { item: Item; lang: Lang; index: AtlasIndex; onClear: () => void }) {
   const works = item.works.map(id => index.works.find(w => w.id === id)).filter(Boolean)
   return (
     <div>
@@ -469,7 +484,7 @@ function ItemPanel({ item, lang, index }: { item: Item; lang: Lang; index: Atlas
       {item.summary && <p>{tr(item.summary, lang)}</p>}
       <p className="works">{works.map(w => <A key={w!.id} href={`/works/${w!.id}`}>{lang === 'zh' ? `《${w!.zh}》` : w!.en}</A>)}</p>
       <p><A href={`/entries/${item.id}`} className="button">{t('阅读条目与依据', 'Entry and evidence', lang)}</A></p>
-      <button type="button" className="link" onClick={() => navigate('/')}>{t('清除选择', 'Clear', lang)}</button>
+      <button type="button" className="link" onClick={onClear}>{t('清除选择', 'Clear', lang)}</button>
     </div>
   )
 }

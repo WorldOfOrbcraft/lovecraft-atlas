@@ -59,7 +59,7 @@ export default function TimelinePage({ span }: { span: string | null }) {
   })), [all, l])
   const workName = (w: string) => { const x = index?.works.find(v => v.id === w); return x ? (l === 'zh' ? `《${x.zh}》` : x.en) : w }
   return (
-    <main className="page">
+    <div className="page">
       <h1>{t('年表', 'Timeline', l)}</h1>
       <p>{t('故事内的年代为小说设定（非史实），只有塞勒姆审判是真实历史。远古条目的年数是故事给出的约数。', 'Dates inside the stories are fiction, not history; only the Salem trials are a real event. Figures for deep time are the round numbers the stories give.', l)}</p>
       <nav className="chips">{SPANS.map(s => <A key={s.id} href={s.id === 'all' ? '/timeline' : `/timeline?span=${s.id}`} className={s.id === current.id ? 'on' : undefined}>{t(s.zh, s.en, l)}</A>)}</nav>
@@ -80,6 +80,6 @@ export default function TimelinePage({ span }: { span: string | null }) {
           ))}
         </ol>
       )}
-    </main>
+    </div>
   )
 }

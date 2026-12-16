@@ -124,3 +124,10 @@ Not done:
 - `roundingGuard` across layers (library need 2) waits for the library; nothing in the site changes.
 
 Open (library): the smoothing above.
+
+## After Orbcraft 0.27.0
+
+- Need 2 is resolved: `roundingGuardWith({ parents: 'layer', baseline: true })` verifies the three related Census layers. `bun scripts/build-geo.ts --check` compares the generated geography and Census points to the checked-in files without writing them. This repository has no seed partition or custom ring-start function to migrate.
+- Curved fictional river labels now use the library's pixel-space smoothing. The drawn courses stay byte-identical. At local zoom, named Natural Earth rivers can also receive curved labels below the priority of story and town names, with their own colour and only while measured geography is enabled.
+- SiteShell, ProjectionSelect, LayerToggles, Legend and StateMessage use the shared style tokens. The teal and gold story palette and violet Dreamlands drawing remain the site's own.
+- The Dunwich entry adds a bilingual description of the opening route tied to the existing story source. The fictional and measured coordinates are unchanged. The story's directions and relative distances remain insufficient for a coordinate solve.
