@@ -29,12 +29,12 @@ export default function EntryPage({ id }: { id: string }) {
   const [error, setError] = useState<string | null>(null)
   useEffect(() => { loadIndex().then(setIndex, e => setError(String(e))) }, [])
   useEffect(() => { setDetail(null); loadDetail(id).then(setDetail, e => setError(String(e))) }, [id])
-  if (error) return <main className="page"><p className="error" role="alert">{t('找不到这个条目。', 'This entry could not be found.', l)}</p></main>
-  if (!index) return <main className="page"><p role="status">{t('载入中…', 'Loading…', l)}</p></main>
+  if (error) return <div className="page"><p className="error" role="alert">{t('找不到这个条目。', 'This entry could not be found.', l)}</p></div>
+  if (!index) return <div className="page"><p role="status">{t('载入中…', 'Loading…', l)}</p></div>
 
   const work = id.startsWith('work-') ? index.works.find(w => `work-${w.id}` === id) : undefined
   const item = index.items.find(i => i.id === id)
-  if (!work && !item) return <main className="page"><h1>{t('找不到这个条目', 'Entry not found', l)}</h1></main>
+  if (!work && !item) return <div className="page"><h1>{t('找不到这个条目', 'Entry not found', l)}</h1></div>
   const workName = (w: string) => { const x = index.works.find(v => v.id === w); return x ? (l === 'zh' ? `《${x.zh}》` : x.en) : w }
   const title = work ? (l === 'zh' ? `《${work.zh}》` : work.en) : tr(item!.name, l)
   document.title = `${title} · ${t('早期洛夫克拉夫特图集', 'Early Lovecraft Atlas', l)}`
@@ -46,7 +46,7 @@ export default function EntryPage({ id }: { id: string }) {
   const events = index.events.filter(e => (work ? e.work === work.id : e.places.includes(id)))
 
   return (
-    <main className="page entry">
+    <div className="page entry">
       <p className="kicker">{work ? t('作品', 'Story', l) : kindName(item!.kind, l)}{item?.layer ? ` · ${item.layer === 'real' ? t('真实地点', 'real place', l) : t('虚构', 'fictional', l)}` : ''}{item?.plane === 'dream' ? ` · ${t('梦境', 'Dreamlands', l)}` : ''}</p>
       <h1>{title}{l === 'zh' && !work && item!.name.zh ? <small> {item!.name.en}</small> : null}</h1>
       {work && <p className="meta">{t('首次发表', 'First published', l)} {work.published} · <em>{work.venue}</em> · <a href={work.text} rel="noopener">{t('公有领域原文', 'Public-domain text', l)}</a></p>}
@@ -86,6 +86,6 @@ export default function EntryPage({ id }: { id: string }) {
       {related.length > 0 && (
         <section><h2>{work ? t('故事中的条目', 'In this story', l) : t('相关条目', 'Related', l)}</h2><p className="works">{related.map(r => <A key={r.id} href={`/entries/${r.id}`}>{tr(r.name, l)}</A>)}</p></section>
       )}
-    </main>
+    </div>
   )
 }

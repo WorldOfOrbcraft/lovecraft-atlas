@@ -8,7 +8,7 @@ export default function AboutPage() {
   const [index, setIndex] = useState<AtlasIndex | null>(null)
   useEffect(() => { loadIndex().then(setIndex) }, [])
   return (
-    <main className="page prose-page">
+    <div className="page prose-page">
       <h1>{t('来源与许可', 'Sources and licence', l)}</h1>
       <h2>{t('只用美国公有领域的作品', 'Only stories in the US public domain', l)}</h2>
       <p>{t('在美国，1930 年及以前发表的作品已于 2026 年 1 月 1 日前进入公有领域（杜克大学公有领域研究中心，2026 年公有领域日）。本站只采用 H. P. 洛夫克拉夫特首次发表于 1930 年及以前的作品，逐篇核对首次发表年份；1931 年以后发表的作品（包括《印斯茅斯的阴霾》《梦寻秘境卡达斯》《疯狂山脉》等）一概不用，也不采用后来其他作者的扩写以及游戏、影视等改编的设计与商标。', 'In the United States, works published in 1930 or earlier were in the public domain by 1 January 2026 (Duke Center for the Study of the Public Domain, Public Domain Day 2026). This site uses only stories by H. P. Lovecraft first published in 1930 or earlier, each checked for its first publication; nothing published in 1931 or later (such as The Shadow over Innsmouth, The Dream-Quest of Unknown Kadath or At the Mountains of Madness) is used, nor any later writer’s additions or any design or trademark of games, films or other adaptations.', l)}</p>
@@ -26,6 +26,6 @@ export default function AboutPage() {
       <p>{t('本站为非官方、非商业的爱好者作品，无广告、无销售、无捐助链接，与任何出版方、权利人或改编作品无关联。条目由本站以自己的话写成；不托管任何封面、插图、标志或字体。', 'This is an unofficial, non-commercial fan work with no advertising, sales or donation links, and no connection with any publisher, rights holder or adaptation. Entries are written in the site’s own words; no covers, illustrations, logos or fonts are hosted.', l)}</p>
       <h2>{t('数据下载', 'Data', l)}</h2>
       <p><a href="/data/lovecraft-atlas.pack.json" download>{t('全部内容（Orbcraft 内容包 JSON）', 'All content (Orbcraft content pack, JSON)', l)}</a>。{t('地图使用 Orbcraft 渲染。', 'The map is drawn with Orbcraft.', l)} {t('地理数据：Made with Natural Earth；US Census Bureau。', 'Geography: Made with Natural Earth; US Census Bureau.', l)}</p>
-    </main>
+    </div>
   )
 }

@@ -23,7 +23,7 @@ export default function EntriesPage({ kind }: { kind: string | null }) {
       .map(i => ({ id: i.id, href: `/entries/${i.id}`, name: i.name, summary: i.summary, meta: i.kind === 'place' ? `${i.layer === 'real' ? t('真实', 'real', l) : t('虚构', 'fictional', l)} · ${i.plane === 'dream' ? t('梦境', 'Dreamlands', l) : t('地球', 'Earth', l)}` : kindName(i.kind, l) }))
   }, [index, kind, plane, l])
   return (
-    <main className="page">
+    <div className="page">
       <h1>{kind ? kindName(kind, l) : t('全部条目', 'All entries', l)}</h1>
       <nav className="chips" aria-label={t('类别', 'Kinds', l)}>
         <A href="/entries" className={!kind ? 'on' : undefined}>{t('全部', 'All', l)}</A>
@@ -41,6 +41,6 @@ export default function EntriesPage({ kind }: { kind: string | null }) {
           ))}
         </ul>
       )}
-    </main>
+    </div>
   )
 }

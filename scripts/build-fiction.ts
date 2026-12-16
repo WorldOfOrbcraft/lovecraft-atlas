@@ -4,11 +4,17 @@
 // refinement (refineRegionLayer, refineSegment), so the same seed rebuilds the same shapes.
 //   src/generated/fiction.bin  orbcraft.records/v1 region layers 'fiction' (earth) and 'dream' (plane)
 //   src/generated/lines.bin    orbcraft.records/v1 rivers and roads of both, with their plane
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import type { LineString, Polygon, Position } from 'geojson'
 import { encodeRecordLayers, encodeRecords, refineRegionLayer, refineSegment, type Region, type RegionLayer } from '@dajiaohuang/orbcraft/content'
 
 const OUT = 'src/generated'
+const verify = process.argv.includes('--check')
+function output(name: string, bytes: Uint8Array) {
+  const path = `${OUT}/${name}`
+  if (!verify) writeFileSync(path, bytes)
+  else if (!Buffer.from(bytes).equals(readFileSync(path))) throw Error(`${path} differs from committed data`)
+}
 
 // A closed ring around (cx, cy): an ellipse with radii rx, ry whose radius wobbles by a deterministic amount.
 function blob(cx: number, cy: number, rx: number, ry: number, n: number, seed: number, wobble = 0.22): Position[] {
@@ -74,7 +80,7 @@ const round = (layer: RegionLayer, f: number): RegionLayer => ({
   regions: layer.regions.map(r => ({ ...r, geometry: { type: 'Polygon', coordinates: (r.geometry as Polygon).coordinates.map(ring => ring.map(([x, y]) => [Math.round(x! * f) / f, Math.round(y! * f) / f])) } })),
 })
 const regions = encodeRecordLayers([round(earthRefined.layer, 1e5), round(dreamRefined.layer, 1e3)])
-writeFileSync(`${OUT}/fiction.bin`, regions)
+output('fiction.bin', regions)
 console.log(`fiction.bin: earth ${earthRefined.stats.verticesBefore} → ${earthRefined.stats.verticesAfter} vertices, dream ${dreamRefined.stats.verticesBefore} → ${dreamRefined.stats.verticesAfter}; ${regions.length} B`)
 
 // Lines: rivers and the Aylesbury pike, refined the same way.
@@ -96,5 +102,5 @@ const lines: LineRecord[] = [
   { id: 'river-ai', plane: 'dream', kind: 'river', name: { en: 'Ai', zh: '艾河' }, geometry: line([[47, 16], [42, 12], [38, 9], [35, 6], [33.5, 2]], 0.4, 0.3, 'ai', 1e3) },
 ]
 const lineBytes = encodeRecords(lines)
-writeFileSync(`${OUT}/lines.bin`, lineBytes)
+output('lines.bin', lineBytes)
 console.log(`lines.bin: ${lines.length} lines, ${lines.reduce((s, l) => s + l.geometry.coordinates.length, 0)} points; ${lineBytes.length} B`)

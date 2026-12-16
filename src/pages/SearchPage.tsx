@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { searchContent, type SearchIndex } from '@dajiaohuang/orbcraft/content'
 import searchUrl from '../generated/search.json?url'
 import { t, tr, useLang } from '../i18n'
-import { navigate } from '../nav'
+import { navigate } from '@dajiaohuang/orbcraft/react/shell'
 import { A } from '../shell'
 import { loadIndex, type AtlasIndex } from '../content/data'
 import { kindName } from './EntriesPage'
@@ -26,9 +26,9 @@ export default function SearchPage({ query }: { query: string }) {
     return { name: tr(i.name, l), kind: kindName(i.kind, l), href: `/entries/${i.id}`, summary: tr(i.summary, l) }
   }
   return (
-    <main className="page">
+    <div className="page">
       <h1>{t('搜索', 'Search', l)}</h1>
-      <form role="search" onSubmit={e => { e.preventDefault(); navigate(`/search?q=${encodeURIComponent(text)}`, true) }}>
+      <form role="search" onSubmit={e => { e.preventDefault(); navigate(`/search?q=${encodeURIComponent(text)}`, { replace: true, scroll: false }) }}>
         <input type="search" value={text} onChange={e => setText(e.target.value)} placeholder={t('地名、人物、作品……', 'Places, people, stories…', l)} aria-label={t('搜索', 'Search', l)} autoFocus />
         <button type="submit">{t('搜索', 'Search', l)}</button>
       </form>
@@ -37,6 +37,6 @@ export default function SearchPage({ query }: { query: string }) {
       <ul className="cards">
         {hits.map(h => { const x = label(h.ref); return <li key={h.ref}><A href={x.href}><strong>{x.name}</strong><span className="meta">{x.kind}</span>{x.summary && <span className="sum">{x.summary}</span>}</A></li> })}
       </ul>
-    </main>
+    </div>
   )
 }
