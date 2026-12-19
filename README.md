@@ -35,4 +35,4 @@ bun run serve       # orbcraft-site serve: dist/ as vercel.json says
 
 vercel.json is written from `site.config.mjs` (`bun run vercel`); do not edit it by hand.
 
-Built on `@dajiaohuang/orbcraft` 0.17.0 (vendored in `vendor/`).
+Built on `@dajiaohuang/orbcraft` (upstream GitHub release tarball; version in `package.json` and `bun.lock`).
