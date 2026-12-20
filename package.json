@@ -20,7 +20,7 @@
     "site": "orbcraft-site check"
   },
   "dependencies": {
-    "@dajiaohuang/orbcraft": "https://github.com/WorldOfOrbcraft/orbcraft/releases/download/v0.44.0/dajiaohuang-orbcraft-0.44.0.tgz",
+    "@dajiaohuang/orbcraft": "https://github.com/WorldOfOrbcraft/orbcraft/releases/download/v0.45.0/dajiaohuang-orbcraft-0.45.0.tgz",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
