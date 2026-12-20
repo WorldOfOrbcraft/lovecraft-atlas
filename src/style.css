@@ -1,4 +1,4 @@
-:root { color-scheme: dark; --oc-bg: #0b1416; --oc-surface: #111d1e; --oc-line: #23393a; --oc-text: #e8e2d2; --oc-muted: #9fb0aa; --oc-accent: #d8b25a; --sea: #78c8d2; --dream: #c8b4ff; font: 15px/1.6 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+:root { color-scheme: dark; --oc-bg: #0b1416; --oc-surface: #111d1e; --oc-surface-raised: #18292a; --oc-line: #23393a; --oc-text: #e8e2d2; --oc-muted: #9fb0aa; --oc-accent: #d8b25a; --sea: #78c8d2; --dream: #c8b4ff; font: 15px/1.6 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
 * { box-sizing: border-box; }
 html, body, #root { margin: 0; height: 100%; background: var(--oc-bg); color: var(--oc-text); }
 a { color: var(--sea); }
